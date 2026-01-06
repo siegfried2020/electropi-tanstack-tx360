@@ -1,0 +1,22 @@
+{
+  "nav.search.placeholder": "ابحث عن استراتيجية...",
+  "nav.entity.arabic": "شعار الجهة",
+  "nav.entity.english": "Entity Logo",
+  "nav.profileHello":"مرحبًا",
+  "navbar.profileAccount":"حسابي",
+  "navbar.profile":"حساب تعريفي",
+  "navbar.profileSettings":"إعدادات",
+  "":"",
+  "home.Strategy":"إدارة الاستراتيجية",
+  "home.Status":"حالة الاستراتيجية",
+  "home.All":"الكل",
+  "home.Draft":"مسودة",
+  "home.Under":"قيد الإنشاء",
+  "home.Active":"مفعلة",
+  "home.Complete":"مكتملة",
+  "home.AddCard":"إضافة استراتيجية جديدة",
+  "home.Click":"انقر لإنشاء استراتيجية تجربة عميل جديدة",
+  "home.modified":"آخر تعديل",
+  "home.percent":"نسبة تحقق الأهداف الاستراتيجية",
+  "home.Review":"استعراض"
+}

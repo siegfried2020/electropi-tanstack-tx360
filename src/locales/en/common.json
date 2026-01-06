@@ -1,0 +1,21 @@
+{
+  "nav.search.placeholder": "Find a strategy...",
+  "nav.entity.arabic": "شعار الجهة",
+  "nav.entity.english": "Entity Logo",
+  "nav.profileHello":"Hello",
+  "navbar.profileAccount":"My Account",
+  "navbar.profile":"Profile",
+  "navbar.profileSettings":"Settings",
+  "home.Strategy":"Strategy Management",
+  "home.Status":"Strategy status",
+  "home.All":"All",
+  "home.Draft":"Draft",
+  "home.Under":"Under Work",
+  "home.Active":"Active",
+  "home.Complete":"Complete",
+  "home.AddCard":"Adding a new strategy",
+  "home.Click":"Click to create a new customer experience strategy",
+  "home.modified":"Last modified",
+  "home.percent":"Percentage of achievement of strategic goals",
+  "home.Review":"review"
+}

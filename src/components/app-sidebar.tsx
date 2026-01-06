@@ -1,0 +1,169 @@
+import { Award, ChevronLeft, ChevronRight, FileText, Headphones, Heart, HelpCircle, Network, PlugIcon, Puzzle, Settings, Shield } from "lucide-react"
+import { BiNetworkChart } from 'react-icons/bi'
+import { MdOutlineRoute } from 'react-icons/md'
+import TX from '../assets/TX360.svg'
+import closed_TX from '../assets/closed-TX360.svg'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+  SidebarSeparator,
+  SidebarTrigger,
+  useSidebar,
+} from "@/components/ui/sidebar"
+import { Button } from "./ui/button"
+import { useState } from "react"
+import { FormattedMessage, useIntl } from "react-intl"
+import { useLocale } from "@/i18n/intlProviderWrapper"
+ 
+// Menu items.
+const menuItems = [
+  {
+    title: "sidebar.Strategy",
+    icon: BiNetworkChart,
+    url: "/organizational-structure",
+  },
+  {
+    title: "sidebar.Organizational",
+    icon: Network,
+    url: "/الهيكل التنظيمي",
+  },
+  {
+    title: "sidebar.Customer",
+    icon: MdOutlineRoute,
+    url: "/excellence-program",
+  },
+  {
+    title: "sidebar.Integration",
+    icon: PlugIcon,
+    url: "/system-integration",
+  },
+  {
+    title: "sidebar.Corperate",
+    icon: Heart,
+    url: "/organizational-culture",
+  },
+  {
+    title: "sidebar.General",
+    icon: Settings,
+    url: "/general-settings",
+  }
+]
+
+const menuItems2 = [
+  {
+    title: "sidebar.Privacy",
+    url: "/system-integration",
+  },
+  {
+    title: "sidebar.Terms",
+    url: "/system-integration",
+  },
+  {
+    title: "sidebar.Questions",
+    url: "/system-integration",
+  },
+]
+
+export function AppSidebar() {
+  const intl = useIntl();
+  const [activeItem, setActiveItem] = useState('/org-structure');
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const { locale } = useLocale();
+  const isRTL = locale === 'ar';
+  return (
+    <div className="relative">
+      <Sidebar collapsible="icon" className="z-0" side={isRTL ? "right" : "left"}>
+        <SidebarContent className="px-0">
+          <SidebarGroup className="px-0 py-5 gap-y-4">
+            <SidebarGroupLabel className="p-5">
+              {!isCollapsed ? (
+                <img src={TX} alt="TXhello" />
+              ) : (
+                <img src={closed_TX} alt="TXhello" className="w-5 h-5"/>
+              )}
+            </SidebarGroupLabel>
+            <SidebarSeparator className="bg-[rgba(255,255,255,0.1)]"/>
+            
+            <SidebarContent className="pe-10"> {/* Changed pr-10 to pe-10 */}
+              <SidebarMenu className="text-[rgba(255,255,255,0.8)] text-[14px] gap-5">
+                {menuItems.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton 
+                      asChild 
+                      onClick={() => setActiveItem(item.url)} 
+                      className="hover:bg-[rgba(0,207,138,1)]"
+                    >
+                      <a href={item.url}>
+                        <item.icon />
+                        <FormattedMessage id={item.title} />
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarContent>
+          </SidebarGroup>
+          
+          <SidebarSeparator className="bg-[rgba(255,255,255,0.1)]"/>
+          
+          <SidebarMenu className="text-[rgba(245,245,245,0.6)] text-[14px] gap-y-5">
+            {!isCollapsed && menuItems2.map((item) => (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton 
+                  className="hover:bg-[rgba(245,245,245,0.1)] hover:text-white" 
+                  asChild
+                >
+                  <a href={item.url}>
+                    <FormattedMessage id={item.title} />
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+            
+            <SidebarMenuItem>
+              <SidebarMenuButton 
+                className="hover:bg-[rgba(245,245,245,0.1)] hover:text-white" 
+                asChild
+              >
+                <a href="/">
+                  <Headphones/>
+                  <span>
+                    <FormattedMessage id="sidebar.Contact" />
+                  </span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+        
+        <SidebarSeparator className="bg-[rgba(255,255,255,0.1)]"/>
+        
+        {!isCollapsed ? (
+          <SidebarFooter className="text-[10px] text-center text-[rgba(245,245,245,0.6)]">
+            <p>TX360 Platform © 2025</p>
+          </SidebarFooter>
+        ) : (
+          <SidebarFooter className="text-[10px] text-[rgba(245,245,245,0.6)]">
+            <p>©2025</p>
+          </SidebarFooter>
+        )}
+      </Sidebar>
+      
+      {/* RTL-aware trigger button */}
+      <button
+        className="absolute top-4 -end-4 bg-white rounded-full p-1 border border-[rgba(229,231,235)]
+        shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)] z-50 transition-all"
+      >
+        <SidebarTrigger onClick={() => setIsCollapsed(!isCollapsed)}/> 
+      </button>
+    </div>
+  )
+}
