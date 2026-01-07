@@ -159,7 +159,7 @@ export function AppSidebar() {
       
       {/* RTL-aware trigger button */}
       <button
-        className="absolute top-4 -end-4 bg-white rounded-full p-1 border border-[rgba(229,231,235)]
+        className="max-lg:hidden absolute top-4 -end-4 bg-white rounded-full p-1 border border-[rgba(229,231,235)]
         shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)] z-50 transition-all"
       >
         <SidebarTrigger onClick={() => setIsCollapsed(!isCollapsed)}/> 
