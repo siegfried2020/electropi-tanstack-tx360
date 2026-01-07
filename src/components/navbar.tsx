@@ -28,7 +28,7 @@ export default function Navbar() {
         </div>
         
         {/* Search Bar - Center */}
-        <div className='flex-1 flex justify-center px-8'>
+        <div className='flex-1 flex justify-end'>
           <div className='py-1 px-4 border border-[rgb(199,199,199)] rounded-xl flex items-center max-w-md w-full'>
             <Search className="text-gray-400" />
             <input 

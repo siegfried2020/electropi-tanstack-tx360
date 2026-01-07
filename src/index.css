@@ -146,9 +146,9 @@
   }
 
   .category{
-    @apply bg-[rgb(243,244,246)] rounded-3xl p-2 px-5;
+    @apply bg-[rgb(243,244,246)] rounded-3xl p-2 px-5 max-md:m-1;
   }
   .grid-list-button{
-    @apply hover:bg-[rgba(255,255,255)] hover:text-[rgba(0,207,138,1)] rounded-[8px] text-3xl p-2 hover:shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)];
+    @apply sm:hover:bg-[rgba(255,255,255)] hover:text-[rgba(0,207,138,1)] rounded-[8px] text-3xl p-2 hover:shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)];
   }
 }

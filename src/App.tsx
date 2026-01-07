@@ -38,12 +38,12 @@ const ProgressBar = ({
   }, [percentage, animated]);
 
   return (
-    <div className={`${isView === 'grid'?(`w-full`):(`min-w-2xs flex flex-col items-center justify-center`)}`}> 
-      <div className='flex justify-between gap-x-2'>
+    <div className={`${isView === 'grid'?(`w-full`):(`min-w-2xs flex flex-col lg:items-center lg:justify-center`)}`}> 
+      <div className='flex justify-between gap-x-2 text-[14px] max-md:text-[11px]'>
         <div className='flex gap-x-3'>
           {showArrow && percentage > 0 && (
-          <TrendingUp/> )}
-          <h2 className='text-[14px]'><FormattedMessage id='home.percent'/></h2>
+          <TrendingUp className='w-5'/> )}
+          <h2><FormattedMessage id='home.percent'/></h2>
         </div>
         <span style={{color:`${rgba}`, fontWeight:'Bold'}}>{percentage}%</span>
       </div>
@@ -99,20 +99,22 @@ function App() {
   return (
     <div className='px-5 min-h-screen bg-gradient-to-r from-emerald-100/70 via-emerald-50/60 to-white w-full'>
       
-      <h1 className='text-2xl font-bold'><FormattedMessage id="home.Strategy"/></h1>
-      <div className='flex flex-row justify-between items-center text-[14px] mt-5'>
-        <div className='categories flex gap-x-5 text-start'>
+      <h1 className='lg:text-2xl text-xl font-bold'><FormattedMessage id="home.Strategy"/></h1>
+      <div className='flex flex-col-reverse gap-y-5 text-[14px] mt-5 lg:flex-row lg:justify-between lg:items-center'>
+        <div className='categories flex max-lg:flex-col gap-x-5 text-start'>
           <h4 className='text-rgba(54,65,83,1) p-2'><FormattedMessage id='home.Status'/>:</h4>
-          <button className='category'><FormattedMessage id='home.All'/> <span>(2)</span></button>
-          <button className='category'><FormattedMessage id='home.Draft'/> <span>(0)</span></button>
-          <button className='category'><FormattedMessage id='home.Under'/> <span>(0)</span></button>
-          <button className='category'><FormattedMessage id='home.Active'/> <span>(1)</span></button>
-          <button className='category'><FormattedMessage id='home.Complete'/> <span>(1)</span></button>
+          <div className='text-[12px] lg:text-[14px]'>
+            <button className='category'><FormattedMessage id='home.All'/> <span>(2)</span></button>
+            <button className='category'><FormattedMessage id='home.Draft'/> <span>(0)</span></button>
+            <button className='category'><FormattedMessage id='home.Under'/> <span>(0)</span></button>
+            <button className='category'><FormattedMessage id='home.Active'/> <span>(1)</span></button>
+            <button className='category'><FormattedMessage id='home.Complete'/> <span>(1)</span></button>
+          </div>
         </div>
 
         <div className='list-names grid-flex-list-icons flex gap-x-5'>
           <div className='p-2 bg-[rgba(0,207,138,1)] text-white px-5 rounded-xl'>
-            <button className='flex items-center justify-center gap-x-2 text-[16px]'><FormattedMessage id='home.AddCard'/><Plus className='w-5 h-5'/></button>
+            <button className='flex items-center justify-center gap-x-2 text-[14px] lg:text-[16px]'><FormattedMessage id='home.AddCard'/><Plus className='w-4   h-4 md:w-5 md:h-5'/></button>
           </div>
           <div className='grid-list flex gap-x-3 justify-center items-center bg-[rgba(243,244,246,1)] p-1 rounded-[8px]'>
             <div><button onClick={()=>setIsView("grid")} className='grid-list-button'><Grid className='w-4 h-4'/></button></div>
@@ -122,50 +124,55 @@ function App() {
 
       </div>
       
-      <div className={`${isView ==='grid'? (`grid grid-cols-3 gap-x-5`):(`flex flex-col gap-y-5`)} mt-20`}>
+      <div className={`${isView ==='grid'? (`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5`):(`flex flex-col gap-y-5`)} mt-20`}>
         
         {card_contents.map((content)=>(  
           <Card className={`${isView==='grid' ?(`border-[0.8px] flex flex-col gap-y-5 
-            border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-10`)
-            :(`border-[0.8px] flex flex-col w-full gap-y-5 border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-10`)}`}>
+            border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-10 `)
+            :(`border-[0.8px] flex flex-col w-full gap-y-5 border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-5`)}`}>
           
-            <CardTitle className="text-[18px] font-bold">{content.headerEn}</CardTitle>
-            <CardDescription className={`${isView==='grid' ? (`flex flex-col gap-y-5`):(`flex flex-row gap-x-3`)}`}>
+            <CardTitle className="text-[18px] font-bold max-md:text-[16px]">{isRTL ? (content.headerAr):(content.headerEn)}</CardTitle>
+            <CardDescription className={`${isView==='grid' ? (`flex flex-col gap-y-5`):(`flex flex-col lg:flex-row gap-3`)}`}>
               <div className='profile flex flex-row gap-x-3 items-center'>
                 <div className='bg-[rgba(233,249,248)] border border-[rgba(204,204,204)] p-2 rounded-full'>
                   <img src={profile} alt="profile" className='w-7 h-7'/>
                 </div>
-                <div>
+                <div className='max-md:text-[12px]'>
                   <h4>{isRTL?(content.user_professionAr):(content.user_professionEn)}</h4>
                   <h4>{isRTL?(content.user_NameAr):(content.user_NameAr)}</h4>
                 </div>
+                
+                <div className={`flex items-center gap-x-3 max-md:text-[12px] ${isView==='grid'?('hidden'):('lg:hidden')}`}>
+                  <Calendar/>
+                  <p><FormattedMessage id='home.modified'/>: {content.calender}</p>
+                </div>
               </div>
-              <div className='flex items-center gap-x-3'>
+              <div className={`flex items-center gap-x-3 ${isView==='grid'?'text-[12px] lg:text-[14px]':'max-lg:hidden'}`}>
                 <Calendar/>
                 <p><FormattedMessage id='home.modified'/>: {content.calender}</p>
               </div>
               <ProgressBar percentage={content.progress} showArrow={true} animated={true} isView={isView} rgba={content.rgba} rgbaSec={content.rgbaSec}/>
-              <CardTitle className={`${isView==='grid' ?('flex items-center gap-x-2'):('hidden')}`}>
-                <CheckCircle/> <FormattedMessage id='home.Status'/>:      
-                <span className={`${content.statusEn==='completed'?('text-[rgba(0,153,102)] rounded-2xl bg-[rgba(236,253,245)] p-2 px-3'):('hidden')}`}>{isRTL?content.statusAr :content.statusEn}</span>
-                <span className={`${content.statusEn==='Active' ?('text-[rgba(0,146,184)] rounded-2xl bg-[rgba(236,254,255)] p-2 px-3'):('hidden')}`}>{isRTL?content.statusAr :content.statusEn}</span>
+              <CardTitle className={`${isView==='grid' ?('flex items-center gap-x-2 text-[12px] lg:text-[14px]'):('hidden')}`}>
+                <CheckCircle className='max-lg:w-4'/> <FormattedMessage id='home.Status'/>:      
+                <span className={`${content.statusEn==='completed'?('text-[rgba(0,153,102)] rounded-2xl bg-[rgba(236,253,245)] p-1 px-2 lg:p-2 lg:px-3'):('hidden')}`}>{isRTL?content.statusAr :content.statusEn}</span>
+                <span className={`${content.statusEn==='Active' ?('text-[rgba(0,146,184)] rounded-2xl bg-[rgba(236,254,255)] p-1 px-2 lg:p-2 lg:px-3'):('hidden')}`}>{isRTL?content.statusAr :content.statusEn}</span>
               </CardTitle>
             
               {isView==='grid' ? (
                 <CardFooter className='border-t border-[rgba(243,244,246)] mt-2 flex p-4'>
-                  <Button className='w-full text-[rgba(54,65,83,1)] hover:text-white flex items-center justify-center font-bold bg-[rgba(243,246,246)] p-3 rounded-xl'><Eye/><FormattedMessage id='home.Review'/></Button>
+                  <Button className='w-full text-[rgba(54,65,83,1)] max-md:text-[12px] hover:text-white flex items-center justify-center font-bold bg-[rgba(243,246,246)] p-3 rounded-xl'><Eye/><FormattedMessage id='home.Review'/></Button>
                 </CardFooter>
               ):
               (
-              <CardFooter className='flex p-4 gap-x-3'>
-                <Button className='flex items-center text-[rgba(54,65,83,1)] hover:text-white justify-center font-bold bg-[rgba(243,246,246)] p-3 rounded-xl w-[160px]'><Eye/><FormattedMessage id='home.Review'/></Button>
+              <CardFooter className='flex p-0 lg:p-4 gap-x-1 sm:gap-x-3'>
+                <Button className='flex items-center max-md:text-[12px] text-[rgba(54,65,83,1)] hover:text-white justify-center font-bold bg-[rgba(243,246,246)] p-3 rounded-xl min-w-[100px]'><Eye/><FormattedMessage id='home.Review'/></Button>
                 <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Edit/></Button>
                 <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Copy/></Button>
                 <Button className='bg-[rgba(254,242,242)] hover:bg-[#9d030b] p-3 rounded-xl'><Trash2 className='text-[rgba(231,0,11,1)]'/></Button>            
               </CardFooter>
             )}
           </CardDescription>
-          <CardTitle className={`${isView==='grid' ?('hidden'):('flex items-center gap-x-2')}`}><CheckCircle/> <FormattedMessage id='home.Status'/>: 
+          <CardTitle className={`${isView==='grid' ?('hidden'):('flex max-md:text-[12px] items-center gap-x-2')}`}><CheckCircle className='max-md:w-4'/> <FormattedMessage id='home.Status'/>: 
             <span className={`${content.statusEn==='completed' ?('text-[rgba(0,153,102)] rounded-2xl bg-[rgba(236,253,245)] p-2 px-3'):('hidden')}`}>{isRTL?content.statusAr :content.statusEn}</span>
             <span className={`${content.statusEn==='Active' ?('text-[rgba(0,146,184)] rounded-2xl bg-[rgba(236,254,255)] p-2 px-3'):('hidden')}`}>{isRTL?content.statusAr :content.statusEn}</span>
           </CardTitle>
