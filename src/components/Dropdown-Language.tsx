@@ -24,9 +24,9 @@ export default function DropdownLanguage() {
         onClick={() => setIsCollapsed(!isCollapsed)} 
         className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors outline-none"
       >
-        <Globe className="w-5 h-5" />
-        <span className="font-medium">{selectedLanguage?.name}</span>
-        {!isCollapsed ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+        <Globe className="w-5 h-5 max-md:hidden" />
+        <span className="font-medium text-[12px] md:text-[14px] lg:text-[16px]">{selectedLanguage?.name}</span>
+        <ChevronDown size={20} className="max-md:hidden" />
       </DropdownMenuTrigger>
       
       <DropdownMenuContent align="end" className="w-48">

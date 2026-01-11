@@ -117,8 +117,8 @@ function App() {
             <button className='flex items-center justify-center gap-x-2 text-[14px] lg:text-[16px]'><FormattedMessage id='home.AddCard'/><Plus className='w-4   h-4 md:w-5 md:h-5'/></button>
           </div>
           <div className='grid-list flex gap-x-3 justify-center items-center bg-[rgba(243,244,246,1)] p-1 rounded-[8px]'>
-            <div><button onClick={()=>setIsView("grid")} className='grid-list-button'><Grid className='w-4 h-4'/></button></div>
-            <div><button onClick={()=>setIsView("flex")} className='grid-list-button'><List className='w-4 h-4'/></button></div>
+            <div><button onClick={()=>setIsView("grid")} className={`grid-list-button ${isView ==='grid'? ("bg-[rgba(255,255,255)] text-[rgba(0,207,138,1)] shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)]"):("")}`}><Grid className='w-4 h-4'/></button></div>
+            <div><button onClick={()=>setIsView("flex")} className={`grid-list-button ${isView ==='grid'? (""):("bg-[rgba(255,255,255)] text-[rgba(0,207,138,1)] shadow-[0_2px_4px_-2px_rgba(0,0,0,0.1),0_4px_6px_-1px_rgba(0,0,0,0.1)]")}`}><List className='w-4 h-4'/></button></div>
           </div>
         </div>
 

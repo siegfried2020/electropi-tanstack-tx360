@@ -12,12 +12,12 @@ export default function DropdownProfile() {
   return (
   <DropdownMenu>
     <DropdownMenuTrigger onClick={() => setIsCollapsed(!isCollapsed)} className="flex items-center gap-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors outline-none">
-      <h4 className="bg-[rgba(153,163,175)] p-2 px-3 rounded-full text-white">M</h4>
-      <div className="flex flex-col justify-start items-start">
+      <h4 className="bg-[rgba(153,163,175)] p-2 px-3 rounded-full text-[12px] text-white">M</h4>
+      <div className="flex flex-col justify-start items-start max-md:sr-only">
         <h5 className="text-[rgb(157,156,156)] text-[12px] "><FormattedMessage id="nav.profileHello"/></h5>
         <h1 className="text-[14px] me-1">Mahmoud</h1>
       </div>
-      {!isCollapsed ? <ChevronDown size={20} /> : <ChevronUp size={20} />}
+      <ChevronDown className="max-md:hidden" size={20} /> 
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" sideOffset={10}  >
       <DropdownMenuLabel><FormattedMessage id="nav.profileAccount"/></DropdownMenuLabel>

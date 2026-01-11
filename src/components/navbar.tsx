@@ -18,10 +18,10 @@ export default function Navbar() {
         <div className="flex items-center gap-5">
           <img src={logo} alt="Entity Logo" className='w-12 h-12' />
           <div className="text-start">
-            <h5 className="text-sm font-semibold">
+            <h5 className="text-sm font-semibold max-md:hidden">
               <FormattedMessage id="nav.entity.arabic" defaultMessage="شعار الجهة" />
             </h5>
-            <h5 className="text-xs text-gray-600">
+            <h5 className="text-xs text-gray-600 max-md:hidden">
               <FormattedMessage id="nav.entity.english" defaultMessage="Entity Logo" />
             </h5>
           </div>
@@ -29,7 +29,8 @@ export default function Navbar() {
         
         {/* Search Bar - Center */}
         <div className='flex-1 flex justify-end'>
-          <div className='py-1 px-4 border border-[rgb(199,199,199)] rounded-xl flex items-center max-w-md w-full'>
+          <Search className="text-gray-400 md:hidden" />
+          <div className='py-1 px-4 border max-md:hidden border-[rgb(199,199,199)] rounded-xl flex items-center max-w-md w-full'>
             <Search className="text-gray-400" />
             <input 
               type="search" 
@@ -43,8 +44,8 @@ export default function Navbar() {
         </div>
         
         {/* Actions - Will automatically move based on dir */}
-        <div className='flex items-center gap-4'>
-          <div className='flex items-center gap-4 px-4 border-s border-e border-gray-200'>
+        <div className='flex items-center gap-x-2 lg:gap-4'>
+          <div className='flex items-center md:gap-4 md:px-4 md:border-s md:border-e border-gray-200'>
             <button className="relative p-2 hover:bg-gray-100 rounded-lg transition-colors">
             <Bell className='w-5 h-5 text-gray-600'/>
             <span className="absolute top-1 end-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-semibold">
@@ -54,7 +55,7 @@ export default function Navbar() {
             <DropdownLaguage/>  
           </div>
           
-          <div className='ps-6'>
+          <div className=''>
             <DropdownProfile/>
           </div>
         </div>
