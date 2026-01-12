@@ -14,7 +14,9 @@ createRoot(document.getElementById('root')!).render(
     <IntlProviderWrapper>
       <SidebarProvider>
         <div className='flex min-h-screen w-full'>
-          <AppSidebar/>
+          <div className='sidebar-desktop max-lg:hidden'>
+            <AppSidebar/> 
+          </div>
           {/* <SidebarTrigger className='-translate-x-3 '/> */}
           <main className='w-full flex-1'>
             
