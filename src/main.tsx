@@ -17,7 +17,6 @@ createRoot(document.getElementById('root')!).render(
           <div className='sidebar-desktop max-lg:hidden'>
             <AppSidebar/> 
           </div>
-          {/* <SidebarTrigger className='-translate-x-3 '/> */}
           <main className='w-full flex-1'>
             
             <Navbar/>

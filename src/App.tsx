@@ -1,103 +1,122 @@
 import { useEffect, useState } from 'react'
+import { BrowserRouter, createBrowserRouter, Route, RouterProvider, Routes } from "react-router-dom";
 import './App.css'
-import { Bold, Calendar, CheckCircle, Copy, Edit, Eye, Grid, List, PersonStanding, Plus, Sidebar, Trash, Trash2, TrendingUp } from 'lucide-react'
-import profile from '../src/assets/profile.svg'
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from './components/ui/button'
-import { Card, CardDescription, CardFooter, CardTitle } from './components/ui/card'
 import { FormattedMessage, useIntl } from 'react-intl'
 import { useLocale } from './i18n/intlProviderWrapper'
+import Strategy from './modules/Strategy/Strategy'
+import MasterLayout from './modules/shared/MasterLayout';
+import Users from './modules/Users/Users';
 
-interface ProgressBarProps {
-  percentage: number;
-  showArrow?: boolean;
-  animated?: boolean;
-  isView: String;
-  rgba:String;
-  rgbaSec:String;
-}
-
-const ProgressBar = ({ 
-  percentage, 
-  showArrow = true,
-  animated = true,
-  isView,
-  rgba,
-  rgbaSec,
-}: ProgressBarProps) => {
-  const [width, setWidth] = useState(0);
-
-  useEffect(() => {
-    if (animated) {
-      // Animate from 0 to target percentage
-      const timer = setTimeout(() => setWidth(percentage), 100);
-      return () => clearTimeout(timer);
-    } else {
-      setWidth(percentage);
-    }
-  }, [percentage, animated]);
-
-  return (
-    <div className={`${isView === 'grid'?(`w-full`):(`min-w-3xs flex flex-col lg:items-center lg:justify-center`)}`}> 
-      <div className='flex justify-between gap-x-2 text-[14px] max-md:text-[11px]'>
-        <div className='flex gap-x-3'>
-          {showArrow && percentage > 0 && (
-          <TrendingUp className='w-5'/> )}
-          <h2><FormattedMessage id='home.percent'/></h2>
-        </div>
-        <span style={{color:`${rgba}`, fontWeight:'Bold'}}>{percentage}%</span>
-      </div>
-
-      <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-        <div
-          className={`h-full rounded-full transition-all duration-1000 ease-out`}
-          style={{ width: `${width}%`, background: `linear-gradient(to right, ${rgba}, ${rgbaSec})` }}
-        />
-      </div>
-
-    </div>
-    
-  );
-};
-
-const card_contents=[
-  {
-    headerEn: "Customer experience strategy 2020-2023",
-    headerAr: "2020-2023 استراتيجية تجربة العميل",
-    user_professionEn:"The advisor",
-    user_professionAr:"المستشار",
-    user_NameEn:"Dima Ahmed",
-    user_NameAr:"ديمة أحمد",
-    calender:"28/12/2023",
-    statusAr:"مكتملة",
-    statusEn:"completed",
-    progress:35,
-    rgba:'rgba(0, 102, 255)',
-    rgbaSec:'rgba(0, 61, 153)'
-  },
-  {
-    headerEn: "Customer experience strategy 2020-2023",
-    headerAr: "2020-2023 استراتيجية تجربة العميل",
-    user_professionEn:"The advisor",
-    user_professionAr:"المستشار",
-    user_NameEn:"Dima Ahmed",
-    user_NameAr:"ديمة أحمد",
-    calender:"28/12/2023",
-    statusEn:"Active",
-    statusAr:"مفعلة",
-    progress:85,
-    rgba:`rgba(0,207,138,1)`,
-    rgbaSec:`rgba(0, 204, 136)`
-  }
-]
 
 function App() {
-  const [isView, setIsView] = useState('grid');
+  // const [isView, setIsView] = useState('grid');
   const { locale } = useLocale();
   const isRTL = locale === 'ar';
   const intl = useIntl();
+ 
   return (
-    <div className='px-5 min-h-screen bg-gradient-to-r from-emerald-100/70 via-emerald-50/60 to-white w-full'>
+    <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Strategy />} />
+          <Route path="/users" element={<Users />} />
+        </Routes>
+      
+    </BrowserRouter>
+  )
+}
+
+    
+// import { Bold, Calendar, CheckCircle, Copy, Edit, Eye, Grid, List, PersonStanding, Plus, Sidebar, Trash, Trash2, TrendingUp } from 'lucide-react'
+// import profile from '../src/assets/profile.svg'
+// import { Button } from './components/ui/button'
+// import { Card, CardDescription, CardFooter, CardTitle } from './components/ui/card'
+
+// interface ProgressBarProps {
+  //   percentage: number;
+  //   showArrow?: boolean;
+  //   animated?: boolean;
+  //   isView: String;
+  //   rgba:String;
+  //   rgbaSec:String;
+  // }
+  
+  // const ProgressBar = ({ 
+    //   percentage, 
+    //   showArrow = true,
+    //   animated = true,
+    //   isView,
+    //   rgba,
+    //   rgbaSec,
+    // }: ProgressBarProps) => {
+//   const [width, setWidth] = useState(0);
+
+//   useEffect(() => {
+//     if (animated) {
+//       // Animate from 0 to target percentage
+//       const timer = setTimeout(() => setWidth(percentage), 100);
+//       return () => clearTimeout(timer);
+//     } else {
+//       setWidth(percentage);
+//     }
+//   }, [percentage, animated]);
+
+//   return (
+//     <div className={`${isView === 'grid'?(`w-full`):(`min-w-3xs flex flex-col lg:items-center lg:justify-center`)}`}> 
+//       <div className='flex justify-between gap-x-2 text-[14px] max-md:text-[11px]'>
+//         <div className='flex gap-x-3'>
+//           {showArrow && percentage > 0 && (
+//           <TrendingUp className='w-5'/> )}
+//           <h2><FormattedMessage id='home.percent'/></h2>
+//         </div>
+//         <span style={{color:`${rgba}`, fontWeight:'Bold'}}>{percentage}%</span>
+//       </div>
+
+//       <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+//         <div
+//           className={`h-full rounded-full transition-all duration-1000 ease-out`}
+//           style={{ width: `${width}%`, background: `linear-gradient(to right, ${rgba}, ${rgbaSec})` }}
+//         />
+//       </div>
+
+//     </div>
+    
+//   );
+// };
+
+// const card_contents=[
+//   {
+//     headerEn: "Customer experience strategy 2020-2023",
+//     headerAr: "2020-2023 استراتيجية تجربة العميل",
+//     user_professionEn:"The advisor",
+//     user_professionAr:"المستشار",
+//     user_NameEn:"Dima Ahmed",
+//     user_NameAr:"ديمة أحمد",
+//     calender:"28/12/2023",
+//     statusAr:"مكتملة",
+//     statusEn:"completed",
+//     progress:35,
+//     rgba:'rgba(0, 102, 255)',
+//     rgbaSec:'rgba(0, 61, 153)'
+//   },
+//   {
+//     headerEn: "Customer experience strategy 2020-2023",
+//     headerAr: "2020-2023 استراتيجية تجربة العميل",
+//     user_professionEn:"The advisor",
+//     user_professionAr:"المستشار",
+//     user_NameEn:"Dima Ahmed",
+//     user_NameAr:"ديمة أحمد",
+//     calender:"28/12/2023",
+//     statusEn:"Active",
+//     statusAr:"مفعلة",
+//     progress:85,
+//     rgba:`rgba(0,207,138,1)`,
+//     rgbaSec:`rgba(0, 204, 136)`
+//   }
+// ]
+
+
+
+{/* <div className='px-5 min-h-screen bg-gradient-to-r from-emerald-100/70 via-emerald-50/60 to-white w-full'>
       
       <h1 className='lg:text-2xl text-xl font-bold'><FormattedMessage id="home.Strategy"/></h1>
       <div className='flex flex-col-reverse gap-y-5 text-[14px] mt-5 xl:flex-row xl:justify-between xl:items-center'>
@@ -186,27 +205,25 @@ function App() {
             
         </Card>
         ))}
-
-        <Card className={'flex flex-col border-2 border-dashed border-[#0aaa1c] items-center justify-center p-5 min-h-[300px]'}>
-          {/* Icon */}
-          <div className=" rounded-full bg-teal-100 p-4">
-            <Plus className="h-6 w-6 text-teal-600" />
-          </div>
+*/}
+    //     <Card className={'flex flex-col border-2 border-dashed border-[#0aaa1c] items-center justify-center p-5 min-h-[300px]'}>
+    //       {/* Icon */}
+    //       <div className=" rounded-full bg-teal-100 p-4">
+    //         <Plus className="h-6 w-6 text-teal-600" />
+    //       </div>
           
-          {/* Heading */}
-          <h3 className="text-xl font-semibold text-center mb-2">
-            <FormattedMessage id='home.AddCard'/>
-          </h3>
+    //       {/* Heading */}
+    //       <h3 className="text-xl font-semibold text-center mb-2">
+    //         <FormattedMessage id='home.AddCard'/>
+    //       </h3>
           
-          {/* Description */}
-          <p className="text-sm text-muted-foreground text-center">
-            <FormattedMessage id='home.Click'/>
-          </p>
-        </Card>
+    //       {/* Description */}
+    //       <p className="text-sm text-muted-foreground text-center">
+    //         <FormattedMessage id='home.Click'/>
+    //       </p>
+    //     </Card>
           
-      </div>
-    </div>
-  )
-}
+    //   </div>
+    // </div> 
 
 export default App

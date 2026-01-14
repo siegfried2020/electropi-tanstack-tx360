@@ -1,4 +1,4 @@
-import { Award, ChevronLeft, ChevronRight, FileText, Headphones, Heart, HelpCircle, Menu, Network, PlugIcon, Puzzle, Settings, Shield } from "lucide-react"
+import { Award, ChevronLeft, ChevronRight, FileText, Headphones, Heart, HelpCircle, Menu, Network, PlugIcon, Puzzle, Settings, Shield, User, Users } from "lucide-react"
 import { BiNetworkChart } from 'react-icons/bi'
 import { MdOutlineRoute } from 'react-icons/md'
 import TX from '../assets/TX360.svg'
@@ -33,12 +33,17 @@ const menuItems = [
   {
     title: "sidebar.Strategy",
     icon: BiNetworkChart,
-    url: "/organizational-structure",
+    url: "/",
   },
   {
     title: "sidebar.Organizational",
     icon: Network,
-    url: "/الهيكل التنظيمي",
+    url: "/",
+  },
+  {
+    title: "User Management",
+    icon: Users,
+    url: "/users",
   },
   {
     title: "sidebar.Customer",
