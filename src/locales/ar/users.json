@@ -1,0 +1,17 @@
+{
+  "users.All_Users":"جميع المستخدمين",
+  "users.Roles":"الأدوار",
+  "users.AddUser":"إضافة مستخدم جديد",
+  "users.AddRole":"إضافة دور جديد",
+  "users.Name":"الاسم بالكامل",
+  "users.Email":"البريد الالكتروني",
+  "users.Role":"الدور",
+  "users.Department":"القسم",
+  "users.Status":"الحالة",
+  "users.Actions":"إجراءات",
+  "users.Add":"حفظ التغييرات",
+  "users.Edit":"تعديل معلومات المستخدم",
+  "users.SaveEdits":"حفظ التغييرات",
+  "users.AddNewRole":"إضافة دور جديد",
+  "users.Cancel":"إلغاء"
+}

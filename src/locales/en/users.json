@@ -1,0 +1,19 @@
+{
+  "users.All_Users":"All Users",
+  "users.Roles":"Roles",
+  "users.AddUser":"Add New User",
+  "users.AddRole":"Add New Role",
+  "users.Name":"Full Name",
+  "users.Email":"Email",
+  "users.Role":"Role",
+  "users.Department":"Department",
+  "users.Status":"Status",
+  "users.Actions":"Actions",
+  "users.Add":"Add User",
+  "users.Edit":"Edit User Information",
+  "users.SaveEdits":"Save Edits",
+  "users.AddNewRole":"Add New Role",
+  "users.RoleName":"Role Name",
+  "users.Description":"Description",
+  "users.Cancel":"Cancel"
+}

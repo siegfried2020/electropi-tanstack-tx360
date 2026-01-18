@@ -2,7 +2,6 @@ import { Award, ChevronLeft, ChevronRight, FileText, Headphones, Heart, HelpCirc
 import { BiNetworkChart } from 'react-icons/bi'
 import { MdOutlineRoute } from 'react-icons/md'
 import TX from '../assets/TX360.svg'
-import closed_TX from '../assets/closed-TX360.svg'
 import {
   Sidebar,
   SidebarContent,
