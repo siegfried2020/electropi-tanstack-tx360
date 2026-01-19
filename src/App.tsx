@@ -6,6 +6,7 @@ import { useLocale } from './i18n/intlProviderWrapper'
 import Strategy from './modules/Strategy/Strategy'
 import MasterLayout from './modules/shared/MasterLayout';
 import Users from './modules/Users/Users';
+import UserDetails from './modules/Users/UserDetails';
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Strategy />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/users/userDetails" element={<UserDetails />} />
         </Routes>
       
     </BrowserRouter>

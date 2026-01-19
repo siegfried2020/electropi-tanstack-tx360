@@ -9,6 +9,7 @@ import { AddUserModal } from './modals/AddUserModal'
 import { EditUserModal } from './modals/EditUserModal'
 import { Link } from 'react-router-dom'
 import { AddRoleModal } from './modals/AddRoleModal'
+import { RoleDetailsModal } from './modals/RoleDetails'
 // import { Almarai, Rubik } from 'vite/font/google';
 
 
@@ -64,6 +65,7 @@ function Users() {
   const [isAddUserOpen, setisAddUserOpen] = useState(false);
   const [isEditOpen, setIsEditOpen]=useState(false);
   const [isAddRoleOpen, setisAddRoleOpen]=useState(false);
+  const [isRoleDetailsOpen, setIsRoleDetailsOpen]=useState(false)
   const handleAddUser = (userData: any) => {
     console.log('New user:', userData)
     // Add your API call here
@@ -127,9 +129,9 @@ function Users() {
                 <Badge className={invoice.Status==='Invited' ?'bg-[rgba(216,231,255)] font-medium text-[rgba(43,127,255)]':'hidden'}>{invoice.Status}</Badge>
               </TableCell>
               <TableCell className='flex gap-x-2 justify-center'>
-                <><Eye className='w-10 h-5'/></>
-                <><Edit onClick={() => setIsEditOpen(true)} className='w-5 h-5'/></>
-                <><Trash2 className='w-5 h-5 text-[rgba(231,0,11)]'/></>
+                <a href='/users/userDetails'><Eye className='w-10 h-5'/></a>
+                <Edit onClick={() => setIsEditOpen(true)} className='w-5 h-5'/>
+                <Trash2 className='w-5 h-5 text-[rgba(231,0,11)]'/>
               </TableCell>
             </TableRow>
           ))}
@@ -160,9 +162,9 @@ function Users() {
               <span>{roles.num_users}</span>
               <span>Users</span>
             </div>
-            <div className='text-[rgba(0,207,138,1)] flex gap-x-2'>
+            <div onClick={()=>setIsRoleDetailsOpen(true)} className='text-[rgba(0,207,138,1)] flex gap-x-2'>
               <Eye className=''/>
-              <h4 className='underline'>View Details</h4>
+              <h4 className='underline select-none'>View Details</h4>
             </div>
           </div>
         ))}
@@ -171,38 +173,10 @@ function Users() {
       <AddUserModal open={isAddUserOpen} onClose={() => setisAddUserOpen(false)} onSubmit={handleAddUser}/>
       <EditUserModal open={isEditOpen} onClose={()=>setIsEditOpen(false)} onSubmit={handleAddUser}/>
       <AddRoleModal open={isAddRoleOpen} onClose={()=>setisAddRoleOpen(false)} onSubmit={handleAddUser}/>
+      <RoleDetailsModal open={isRoleDetailsOpen} onClose={()=>setIsRoleDetailsOpen(false)} onAddNewRole={()=>setisAddRoleOpen(true)}/>
     </div>
   )
 }
 
 export default Users
 
-{/* import { useState } from 'react'
-import { AddUserModal } from '@/components/AddUserModal'
-import { Button } from '@/components/ui/button'
-
-export function UserManagement() {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-
-  const handleAddUser = (userData: any) => {
-    console.log('New user:', userData)
-    // Add your API call here
-  }
-
-  return (
-    <div>
-      <Button 
-        onClick={() => setIsModalOpen(true)}
-        className="bg-emerald-500 hover:bg-emerald-600"
-      >
-        + Add New User
-      </Button>
-
-      <AddUserModal
-        open={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSubmit={handleAddUser}
-      />
-    </div>
-  )
-} */}

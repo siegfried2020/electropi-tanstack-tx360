@@ -15,5 +15,6 @@
   "users.AddNewRole":"Add New Role",
   "users.RoleName":"Role Name",
   "users.Description":"Description",
+  "users.Permissions":"Permissions",
   "users.Cancel":"Cancel"
 }

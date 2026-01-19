@@ -36,7 +36,7 @@ export function AddUserModal({ open, onClose, onSubmit }: AddUserModalProps) {
         {/* Header with custom styling */}
         <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-white text-xl"><FormattedMessage id='users.AddUser'/></DialogTitle>
+            <DialogTitle className="text-white font-bold text-xl"><FormattedMessage id='users.AddUser'/></DialogTitle>
             <button 
               onClick={onClose}
               className="text-white hover:bg-emerald-600 rounded p-1"
@@ -49,7 +49,7 @@ export function AddUserModal({ open, onClose, onSubmit }: AddUserModalProps) {
         {/* Form */}
         <div className="space-y-4 pt-4 px-7">
           <div>
-            <label className="block text-sm font-medium mb-2"><FormattedMessage id='users.Name'/></label>
+            <label className="block text-sm font-bold mb-2"><FormattedMessage id='users.Name'/></label>
             <Input
               placeholder="Ahmed Al-Mansouri"
               value={formData.fullName}
@@ -58,7 +58,7 @@ export function AddUserModal({ open, onClose, onSubmit }: AddUserModalProps) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2"><FormattedMessage id='users.Email'/></label>
+            <label className="block text-sm font-bold mb-2"><FormattedMessage id='users.Email'/></label>
             <Input
               type="email"
               placeholder="ahmed.mansouri@company.sa"
@@ -68,7 +68,7 @@ export function AddUserModal({ open, onClose, onSubmit }: AddUserModalProps) {
           </div>
 
           <div  >
-            <label className="block text-sm font-medium mb-2"><FormattedMessage id='users.Role'/></label>
+            <label className="block text-sm font-bold mb-2"><FormattedMessage id='users.Role'/></label>
             <Select value={formData.role} onValueChange={(val) => setFormData({...formData, role: val})}>
               <SelectTrigger className={`w-full`}>
                 <SelectValue placeholder="System Admin" />
@@ -82,7 +82,7 @@ export function AddUserModal({ open, onClose, onSubmit }: AddUserModalProps) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2"><FormattedMessage id='users.Department'/></label>
+            <label className="block text-sm font-bold mb-2"><FormattedMessage id='users.Department'/></label>
             <Input
               placeholder="Finance"
               value={formData.department}

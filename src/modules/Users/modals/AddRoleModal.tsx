@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { X } from 'lucide-react'
 import { useLocale } from '@/i18n/intlProviderWrapper'
 import { FormattedMessage } from 'react-intl'
+import { Label } from '@/components/ui/label'
 
 interface AddUserModalProps {
   open: boolean
@@ -34,7 +36,7 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
         {/* Header with custom styling */}
         <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-white text-xl"><FormattedMessage id='users.AddNewRole'/></DialogTitle>
+            <DialogTitle className="text-white font-bold text-xl"><FormattedMessage id='users.AddNewRole'/></DialogTitle>
             <button 
               onClick={onClose}
               className="text-white hover:bg-emerald-600 rounded p-1"
@@ -46,8 +48,8 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
 
         {/* Form */}
         <div className="space-y-4 pt-4 px-7">
-          <div>
-            <label className="block text-sm font-medium mb-2"><FormattedMessage id='users.RoleName'/></label>
+          <div className='px-3'>
+            <label className="block text-sm font-bold mb-2"><FormattedMessage id='users.RoleName'/></label>
             <Input
               placeholder="Ahmed Al-Mansouri"
               value={formData.RoleName}
@@ -55,8 +57,8 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-2"><FormattedMessage id='users.Description'/></label>
+          <div className='px-3'>
+            <label className="block text-sm font-bold mb-2"><FormattedMessage id='users.Description'/></label>
             <Input
               type="text"
               placeholder="ahmed.mansouri@company.sa"
@@ -64,10 +66,46 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
               onChange={(e) => setFormData({...formData, Description: e.target.value})}
             />
           </div>
+          <div>
+            <label className="block text-sm font-bold mb-2 px-3"><FormattedMessage id='users.Permissions'/></label>
+            <div className='grid grid-cols-2 gap-y-3 gap-x-0'>
+              
+              <div className="flex items-center gap-3">
+                <Checkbox id="terms" />
+                <Label htmlFor="terms">Role and Permission Management</Label>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <Checkbox id="terms" />
+                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <Checkbox id="terms" />
+                <Label htmlFor="terms">System Settings Control</Label>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <Checkbox id="terms" />
+                <Label htmlFor="terms">Role and Permission Management</Label>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <Checkbox id="terms" />
+                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <Checkbox id="terms" />
+                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+              </div>
+            </div>
+          </div>
 
 
           
         </div>
+        {/* Action Buttons */}
         <DialogFooter className="flex gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end">
           <Button 
             onClick={isRTL?onClose:handleSubmit}
@@ -85,7 +123,6 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
           </Button>
         </DialogFooter>
       </DialogContent>
-      {/* Action Buttons */}
       
     </Dialog>
   )

@@ -13,5 +13,8 @@
   "users.Edit":"تعديل معلومات المستخدم",
   "users.SaveEdits":"حفظ التغييرات",
   "users.AddNewRole":"إضافة دور جديد",
+  "users.RoleName":"اسم الدور",
+  "users.Description":"الوصف",
+  "users.Permissions":"الصلاحيات",
   "users.Cancel":"إلغاء"
 }
