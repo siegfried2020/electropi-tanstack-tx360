@@ -30,7 +30,7 @@ export function RoleDetailsModal({ open, onClose, onAddNewRole}: RoleDetailsProp
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[900px] p-0 my-0 bg-white [&>button]:hidden">
+      <DialogContent className="sm:max-w-[600px] top-20 translate-y-5 p-0 my-0 bg-white [&>button]:hidden">
         {/* Header with custom styling */}
         <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
           <div className="flex items-center justify-between">
@@ -48,49 +48,49 @@ export function RoleDetailsModal({ open, onClose, onAddNewRole}: RoleDetailsProp
         <div className="space-y-4 pt-4 px-7">
           <div className='px-3'>
             <label className="text-[12px] text-[rgba(146,146,146,1)] font-medium mb-2"><FormattedMessage id='users.RoleName'/></label>
-            <h2 className='text-[16px] text-[rgba(3,31,51)] font-semibold'>System Admin</h2>
+            <h2 className='text-[14px] sm:text-[16px] text-[rgba(3,31,51)] font-semibold'>System Admin</h2>
           </div>
 
           <div className='px-3'>
             <label className="text-[12px] text-[rgba(146,146,146,1)] font-medium mb-2"><FormattedMessage id='users.Description'/></label>
-            <p> 
+            <p className='text-[14px] sm:text-[16px]'> 
               Administrative supervision of system operations within the government entity, 
               monitoring the performance of users and departments, 
               and ensuring compliance with approved organizational procedures.
             </p>
           </div>
-          <div className='px-4'>
+          <div className='sm:px-4'>
             <label className="text-[12px] text-[rgba(146,146,146,1)] font-medium mb-2 px-2"><FormattedMessage id='users.Permissions'/></label>
             <div className='grid grid-cols-2 gap-y-3 gap-x-0'>
               
               <div className="flex items-center gap-3">
-                <Check className='w-2.5 h-2.5 text-[rgba(0,207,138)]'/>
-                <Label htmlFor="terms">Role and Permission Management</Label>
+                <Check className='w-3.5 h-3.5 text-[rgba(0,207,138)]'/>
+                <Label className='max-sm:text-[12px]' htmlFor="terms">Role and Permission Management</Label>
               </div>
               
               <div className="flex items-center gap-3">
-                <Check className='w-2.5 h-2.5 text-[rgba(0,207,138)]'/>
-                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+                <Check className='w-3.5 h-3.5 text-[rgba(0,207,138)]'/>
+                <Label className='max-sm:text-[12px]' htmlFor="terms">User Management (Add / Edit / Delete)</Label>
               </div>
               
               <div className="flex items-center gap-3">
-                <Check className='w-2.5 h-2.5 text-[rgba(0,207,138)]'/>
-                <Label htmlFor="terms">System Settings Control</Label>
+                <Check className='w-3.5 h-3.5 text-[rgba(0,207,138)]'/>
+                <Label className='max-sm:text-[12px]' htmlFor="terms">System Settings Control</Label>
               </div>
               
               <div className="flex items-center gap-3">
-                <Check className='w-2.5 h-2.5 text-[rgba(0,207,138)]'/>
-                <Label htmlFor="terms">Role and Permission Management</Label>
+                <Check className='w-3.5 h-3.5 text-[rgba(0,207,138)]'/>
+                <Label className='max-sm:text-[12px]' htmlFor="terms">Role and Permission Management</Label>
               </div>
               
               <div className="flex items-center gap-3">
-                <Check className='w-2.5 h-2.5 text-[rgba(0,207,138)]'/>
-                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+                <Check className='w-3.5 h-3.5 text-[rgba(0,207,138)]'/>
+                <Label className='max-sm:text-[12px]' htmlFor="terms">User Management (Add / Edit / Delete)</Label>
               </div>
               
               <div className="flex items-center gap-3">
-                <Check className='w-2.5 h-2.5 text-[rgba(0,207,138)]'/>
-                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+                <Check className='w-3.5 h-3.5 text-[rgba(0,207,138)]'/>
+                <Label className='max-sm:text-[12px]' htmlFor="terms">User Management (Add / Edit / Delete)</Label>
               </div>
             </div>
           </div>

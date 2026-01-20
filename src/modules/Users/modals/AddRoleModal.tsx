@@ -32,7 +32,7 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[900px] p-0 my-0 bg-white [&>button]:hidden">
+      <DialogContent className="sm:max-w-[600px] top-10 translate-y-5 p-0 my-0 bg-white [&>button]:hidden">
         {/* Header with custom styling */}
         <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
           <div className="flex items-center justify-between">
@@ -47,7 +47,7 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
         </DialogHeader>
 
         {/* Form */}
-        <div className="space-y-4 pt-4 px-7">
+        <div className="space-y-4 pt-4 px-2 sm:px-7">
           <div className='px-3'>
             <label className="block text-sm font-bold mb-2"><FormattedMessage id='users.RoleName'/></label>
             <Input
@@ -72,32 +72,32 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
               
               <div className="flex items-center gap-3">
                 <Checkbox id="terms" />
-                <Label htmlFor="terms">Role and Permission Management</Label>
+                <Label htmlFor="terms" className='text-[14px] sm:text-[16px]'>Role and Permission Management</Label>
               </div>
               
               <div className="flex items-center gap-3">
                 <Checkbox id="terms" />
-                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+                <Label htmlFor="terms" className='text-[14px] sm:text-[16px]'>User Management (Add / Edit / Delete)</Label>
               </div>
               
               <div className="flex items-center gap-3">
                 <Checkbox id="terms" />
-                <Label htmlFor="terms">System Settings Control</Label>
+                <Label htmlFor="terms" className='text-[14px] sm:text-[16px]'>System Settings Control</Label>
               </div>
               
               <div className="flex items-center gap-3">
                 <Checkbox id="terms" />
-                <Label htmlFor="terms">Role and Permission Management</Label>
+                <Label htmlFor="terms" className='text-[14px] sm:text-[16px]'>Role and Permission Management</Label>
               </div>
               
               <div className="flex items-center gap-3">
                 <Checkbox id="terms" />
-                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+                <Label htmlFor="terms" className='text-[14px] sm:text-[16px]'>User Management (Add / Edit / Delete)</Label>
               </div>
               
               <div className="flex items-center gap-3">
                 <Checkbox id="terms" />
-                <Label htmlFor="terms">User Management (Add / Edit / Delete)</Label>
+                <Label htmlFor="terms" className='text-[14px] sm:text-[16px]'>User Management (Add / Edit / Delete)</Label>
               </div>
             </div>
           </div>

@@ -84,8 +84,8 @@ function Users() {
 // });
   return (
     <div className='text-[16px]'>
-      <div className='flex max-xl:flex-col-reverse lg:justify-between px-5 border-y border-[rgba(194,194,194)]'>
-        <div className='flex justify-start xl:justify-between gap-x-5'>
+      <div className='flex max-md:flex-col-reverse md:justify-between px-5 border-y border-[rgba(194,194,194)]'>
+        <div className='flex justify-start md:justify-between gap-x-5'>
           <h3 onClick={()=>{setIsView('Users')}} className={`${isView==='Users'? 'text-[rgba(0,207,138,1)] outline-0 border-b-4 border-[rgba(0,207,138,1)]':'hover:outline-0 hover:border-b-4 hover:text-[rgba(0,207,138,1)] hover:border-[rgba(0,207,138,1)]'} 
             flex gap-x-3 select-none transition-all duration-300 rounded-[2px] mt-5`}>
               <UsersRound/><FormattedMessage id='users.All_Users'/>
@@ -143,7 +143,7 @@ function Users() {
             <TableRow className='w-full'>
               {/* pagination */}
               
-               <TableCell colSpan={2} className="flex items-center justify-end gap-2 bg-emerald-50 p-4 ">
+               {/* <TableCell colSpan={2} className="flex items-center justify-end gap-2 bg-emerald-50 p-4 ">
                 <span className="text-sm font-medium">Page:</span>
                 
                 <Pagination>
@@ -203,7 +203,7 @@ function Users() {
                     </PaginationItem>
                   </PaginationContent>
                 </Pagination>
-              </TableCell>
+              </TableCell> */}
             </TableRow>
           </TableFooter>
         </Table>
