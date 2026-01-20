@@ -32,7 +32,7 @@ export function EditUserModal({ open, onClose, onSubmit }: AddUserModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] p-0 top-20 translate-y-5 bg-white [&>button]:hidden">
+      <DialogContent className="sm:max-w-[600px] p-0 top-5 translate-y-10 bg-white [&>button]:hidden">
         {/* Header with custom styling */}
         <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
           <div className="flex items-center justify-between">

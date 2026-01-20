@@ -26,5 +26,8 @@
   "users.entity":"entity",
   "users.Section":"Section",
   "users.UserName":"User name",
-  "users.UserStatus":"User status"
+  "users.UserStatus":"User status",
+  "users.Page":"Page",
+  "users.Next":"Next",
+  "users.Previous":"Previous"
 }

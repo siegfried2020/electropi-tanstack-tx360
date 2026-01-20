@@ -26,5 +26,8 @@
   "users.entity":"الجهة",
   "users.Section":"القسم",
   "users.UserName":"اسم المستخدم",
-  "users.UserStatus":"حالة المستخدم"
+  "users.UserStatus":"حالة المستخدم",
+  "users.Page":"صفحة",
+  "users.Next":"التالي",
+  "users.Previous":"السابق"
 }

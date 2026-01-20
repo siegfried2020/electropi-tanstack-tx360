@@ -30,11 +30,11 @@ export function RoleDetailsModal({ open, onClose, onAddNewRole}: RoleDetailsProp
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] top-20 translate-y-5 p-0 my-0 bg-white [&>button]:hidden">
+      <DialogContent className="sm:max-w-[600px] top-5 translate-y-10 p-0 my-0 bg-white [&>button]:hidden">
         {/* Header with custom styling */}
         <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-white font-bold text-xl">Role Details</DialogTitle>
+            <DialogTitle className="text-white font-bold text-xl"><FormattedMessage id='users.RoleDetails'/></DialogTitle>
             <button 
               onClick={onClose}
               className="text-white hover:bg-emerald-600 rounded p-1"
@@ -103,7 +103,7 @@ export function RoleDetailsModal({ open, onClose, onAddNewRole}: RoleDetailsProp
           <Button 
             onClick={OpenNewModal}
             variant={'outline'}
-            className={isRTL?"":"bg-emerald-500  hover:bg-emerald-600 font-bold"}
+            className="bg-emerald-500  hover:bg-emerald-600 font-bold"
           >
             <FormattedMessage id='users.AddNewRole'/>
           </Button>

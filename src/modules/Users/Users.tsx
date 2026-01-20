@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom'
 import { AddRoleModal } from './modals/AddRoleModal'
 import { RoleDetailsModal } from './modals/RoleDetails'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
+import { useLocale } from '@/i18n/intlProviderWrapper'
 // import { Almarai, Rubik } from 'vite/font/google';
 
 
@@ -67,7 +68,8 @@ function Users() {
   const [isEditOpen, setIsEditOpen]=useState(false);
   const [isAddRoleOpen, setisAddRoleOpen]=useState(false);
   const [isRoleDetailsOpen, setIsRoleDetailsOpen]=useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);const { locale } = useLocale();
+  const isRTL = locale === 'ar';
   const totalPages = 10;
   const handleAddUser = (userData: any) => {
     console.log('New user:', userData)
@@ -143,11 +145,11 @@ function Users() {
             <TableRow className='w-full'>
               {/* pagination */}
               
-               {/* <TableCell colSpan={2} className="flex items-center justify-end gap-2 bg-emerald-50 p-4 ">
-                <span className="text-sm font-medium">Page:</span>
+               <TableCell colSpan={6} className=" bg-emerald-50">
                 
                 <Pagination>
-                  <PaginationContent>
+                  <PaginationContent className='flex items-center justify-end translate-x-40 lg:translate-x-70'>
+                    <span className="text-sm font-medium"><FormattedMessage id='users.Page'/>:</span>
                     <PaginationItem>
                       <PaginationPrevious 
                         href="#"
@@ -203,7 +205,7 @@ function Users() {
                     </PaginationItem>
                   </PaginationContent>
                 </Pagination>
-              </TableCell> */}
+              </TableCell>
             </TableRow>
           </TableFooter>
         </Table>
