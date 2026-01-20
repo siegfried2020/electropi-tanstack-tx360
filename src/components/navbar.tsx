@@ -21,7 +21,7 @@ export default function Navbar() {
   return (
     <div className='w-full p-5'>
       <div className='flex items-center gap-4 w-full'>
-        <div className='lg:hidden'>
+        <div className='xl:hidden'>
           <AppSidebar/>
         </div>
         

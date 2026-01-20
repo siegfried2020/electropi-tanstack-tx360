@@ -10,11 +10,21 @@
   "users.Status":"الحالة",
   "users.Actions":"إجراءات",
   "users.Add":"حفظ التغييرات",
+  "users.Users":"مستخدمين",
   "users.Edit":"تعديل معلومات المستخدم",
   "users.SaveEdits":"حفظ التغييرات",
   "users.AddNewRole":"إضافة دور جديد",
+  "users.RoleDetails":"تفاصيل الدور",
+  "users.ViewDetails":"عرض التفاصيل",
   "users.RoleName":"اسم الدور",
   "users.Description":"الوصف",
   "users.Permissions":"الصلاحيات",
-  "users.Cancel":"إلغاء"
+  "users.Cancel":"إلغاء",
+  "users.UserData":"تعديل بيانات المستخدم",
+  "users.BasicInformation":"المعلومات الأساسية",
+  "users.Active":"نشط",
+  "users.entity":"الجهة",
+  "users.Section":"القسم",
+  "users.UserName":"اسم المستخدم",
+  "users.UserStatus":"حالة المستخدم"
 }

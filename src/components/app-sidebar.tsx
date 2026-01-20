@@ -180,7 +180,7 @@ export function AppSidebar() {
       <Button
         variant="outline"
         size="icon"
-        className="lg:hidden"
+        className="xl:hidden"
         onClick={() => setMobileOpen(true)}
       >
         <Menu className="h-5 w-5" />
@@ -203,7 +203,7 @@ export function AppSidebar() {
       </Sheet>
 
       {/* Desktop Sidebar */}
-      <div className="relative max-lg:hidden">
+      <div className="relative max-xl:hidden">
         <Sidebar collapsible="icon" className="z-0" side={isRTL ? "right" : "left"}>
           <SidebarContentComponent 
             isCollapsed={isCollapsed}
@@ -304,7 +304,7 @@ export function AppSidebar() {
 //   const { locale } = useLocale();
 //   const isRTL = locale === 'ar';
 //   return (
-//     <div className="relative max-lg:hidden">
+//     <div className="relative max-xl:hidden">
 //       <Sidebar collapsible="icon" className="z-0 " side={isRTL ? "right" : "left"}>
 //         <SidebarContent className="px-0">
 //           <SidebarGroup className="px-0 py-5 gap-y-4">

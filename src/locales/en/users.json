@@ -10,11 +10,21 @@
   "users.Status":"Status",
   "users.Actions":"Actions",
   "users.Add":"Add User",
+  "users.Users":"Users",
   "users.Edit":"Edit User Information",
   "users.SaveEdits":"Save Edits",
   "users.AddNewRole":"Add New Role",
+  "users.RoleDetails":"Role Details",
+  "users.ViewDetails":"View Details",
   "users.RoleName":"Role Name",
   "users.Description":"Description",
   "users.Permissions":"Permissions",
-  "users.Cancel":"Cancel"
+  "users.Cancel":"Cancel",
+  "users.UserData":"Edit User Data",
+  "users.BasicInformation":"Basic Information",
+  "users.Active":"Active",
+  "users.entity":"entity",
+  "users.Section":"Section",
+  "users.UserName":"User name",
+  "users.UserStatus":"User status"
 }

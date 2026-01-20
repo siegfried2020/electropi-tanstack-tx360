@@ -106,7 +106,7 @@ export function AddRoleModal({ open, onClose, onSubmit }: AddUserModalProps) {
           
         </div>
         {/* Action Buttons */}
-        <DialogFooter className="flex gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end">
+        <DialogFooter className={`flex ${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'} gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] md:justify-end`}>
           <Button 
             onClick={isRTL?onClose:handleSubmit}
             variant={'outline'}

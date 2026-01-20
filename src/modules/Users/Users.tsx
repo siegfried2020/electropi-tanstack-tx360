@@ -10,6 +10,7 @@ import { EditUserModal } from './modals/EditUserModal'
 import { Link } from 'react-router-dom'
 import { AddRoleModal } from './modals/AddRoleModal'
 import { RoleDetailsModal } from './modals/RoleDetails'
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 // import { Almarai, Rubik } from 'vite/font/google';
 
 
@@ -65,7 +66,9 @@ function Users() {
   const [isAddUserOpen, setisAddUserOpen] = useState(false);
   const [isEditOpen, setIsEditOpen]=useState(false);
   const [isAddRoleOpen, setisAddRoleOpen]=useState(false);
-  const [isRoleDetailsOpen, setIsRoleDetailsOpen]=useState(false)
+  const [isRoleDetailsOpen, setIsRoleDetailsOpen]=useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 10;
   const handleAddUser = (userData: any) => {
     console.log('New user:', userData)
     // Add your API call here
@@ -81,8 +84,8 @@ function Users() {
 // });
   return (
     <div className='text-[16px]'>
-      <div className='flex justify-between px-5 border-y border-[rgba(194,194,194)]'>
-        <div className='flex justify-between gap-x-5'>
+      <div className='flex max-xl:flex-col-reverse lg:justify-between px-5 border-y border-[rgba(194,194,194)]'>
+        <div className='flex justify-start xl:justify-between gap-x-5'>
           <h3 onClick={()=>{setIsView('Users')}} className={`${isView==='Users'? 'text-[rgba(0,207,138,1)] outline-0 border-b-4 border-[rgba(0,207,138,1)]':'hover:outline-0 hover:border-b-4 hover:text-[rgba(0,207,138,1)] hover:border-[rgba(0,207,138,1)]'} 
             flex gap-x-3 select-none transition-all duration-300 rounded-[2px] mt-5`}>
               <UsersRound/><FormattedMessage id='users.All_Users'/>
@@ -92,26 +95,26 @@ function Users() {
               <Orbit/><FormattedMessage id='users.Roles'/>
           </h3>
         </div>
-        <Button onClick={() => setisAddUserOpen(true)} className={isView==='Users'?'flex hover:bg-[#118760] text-[16px] my-5 justify-between gap-10 text-white bg-[rgba(0,207,138)]':'hidden'}>
+        <Button onClick={() => setisAddUserOpen(true)} className={isView==='Users'?'flex max-w-50 hover:bg-[#118760] text-[16px] my-5 justify-between text-white gap-5 bg-[rgba(0,207,138)]':'hidden'}>
           <Plus/>
           <span><FormattedMessage id='users.AddUser'/></span>
         </Button>
-        <Button onClick={() => setisAddRoleOpen(true)} className={isView==='Roles'?'flex hover:bg-[#118760] text-[16px] my-5 justify-between gap-10 text-white bg-[rgba(0,207,138)]':'hidden'}>
+        <Button onClick={() => setisAddRoleOpen(true)} className={isView==='Roles'?'flex max-w-50 hover:bg-[#118760] text-[16px] my-5 justify-between text-white gap-5 bg-[rgba(0,207,138)]':'hidden'}>
           <Plus/>
           <span><FormattedMessage id='users.AddRole'/></span>
         </Button>
       </div>
       
-      <div className={isView==='Users'?'w-full p-10 overflow-x-auto':'hidden'}>
+      <div className={isView==='Users'?'w-full p-4 md:p-10 overflow-x-auto':'hidden'}>
         <Table>
           <TableHeader className='bg-[rgba(222,255,236,1)] hover:bg-[rgba(222,255,236,1)] border-0 rounded-2xl'>
             <TableRow className='hover:bg-[rgba(222,255,236,1)]'>
-              <TableHead className="text-center">Full Name</TableHead>
-              <TableHead className="text-center">Email</TableHead>
-              <TableHead className="text-center">Role</TableHead>
-              <TableHead className="text-center">Department</TableHead>
-              <TableHead className="text-center">Status</TableHead>
-              <TableHead className="text-center">Actions</TableHead>
+              <TableHead className="text-center"><FormattedMessage id="users.Name"/></TableHead>
+              <TableHead className="text-center"><FormattedMessage id="users.Email"/></TableHead>
+              <TableHead className="text-center"><FormattedMessage id="users.Role"/></TableHead>
+              <TableHead className="text-center"><FormattedMessage id="users.Department"/></TableHead>
+              <TableHead className="text-center"><FormattedMessage id="users.Status"/></TableHead>
+              <TableHead className="text-center"><FormattedMessage id="users.Actions"/></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -137,14 +140,76 @@ function Users() {
           ))}
           </TableBody>
           <TableFooter>
-            <TableRow>
+            <TableRow className='w-full'>
               {/* pagination */}
+              
+               <TableCell colSpan={2} className="flex items-center justify-end gap-2 bg-emerald-50 p-4 ">
+                <span className="text-sm font-medium">Page:</span>
+                
+                <Pagination>
+                  <PaginationContent>
+                    <PaginationItem>
+                      <PaginationPrevious 
+                        href="#"
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                        className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
+                      />
+                    </PaginationItem>
+
+                    {[...Array(totalPages)].map((_, i) => {
+                      const pageNumber = i + 1;
+                      
+                      // Show first page, last page, current page, and pages around current
+                      if (
+                        pageNumber === 1 ||
+                        pageNumber === totalPages ||
+                        (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                      ) {
+                        return (
+                          <PaginationItem key={pageNumber}>
+                            <PaginationLink
+                              href="#"
+                              onClick={() => setCurrentPage(pageNumber)}
+                              isActive={currentPage === pageNumber}
+                              className={
+                                currentPage === pageNumber
+                                  ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+                                  : ''
+                              }
+                            >
+                              {pageNumber}
+                            </PaginationLink>
+                          </PaginationItem>
+                        );
+                      } else if (
+                        pageNumber === currentPage - 2 ||
+                        pageNumber === currentPage + 2
+                      ) {
+                        return (
+                          <PaginationItem key={pageNumber}>
+                            <PaginationEllipsis />
+                          </PaginationItem>
+                        );
+                      }
+                      return null;
+                    })}
+
+                    <PaginationItem>
+                      <PaginationNext
+                        href="#"
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                        className={currentPage === totalPages ? 'pointer-events-none opacity-50' : ''}
+                      />
+                    </PaginationItem>
+                  </PaginationContent>
+                </Pagination>
+              </TableCell>
             </TableRow>
           </TableFooter>
         </Table>
       </div>
       
-      <div className={isView==='Roles'?'w-full grid grid-cols-3 gap-4 p-10 overflow-x-auto':'hidden'}>
+      <div className={isView==='Roles'?'w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-5 md:p-10 overflow-x-auto':'hidden'}>
         
         { user_roles.map((roles)=>(
 
@@ -160,11 +225,11 @@ function Users() {
             <div className='flex gap-x-3'>
               <UsersRound/>
               <span>{roles.num_users}</span>
-              <span>Users</span>
+              <span><FormattedMessage id='users.Users'/></span>
             </div>
             <div onClick={()=>setIsRoleDetailsOpen(true)} className='text-[rgba(0,207,138,1)] flex gap-x-2'>
               <Eye className=''/>
-              <h4 className='underline select-none'>View Details</h4>
+              <h4 className='underline select-none'><FormattedMessage id='users.ViewDetails'/></h4>
             </div>
           </div>
         ))}
