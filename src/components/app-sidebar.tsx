@@ -40,7 +40,7 @@ const menuItems = [
     url: "/",
   },
   {
-    title: "User Management",
+    title: "sidebar.UserManagement",
     icon: Users,
     url: "/users",
   },
