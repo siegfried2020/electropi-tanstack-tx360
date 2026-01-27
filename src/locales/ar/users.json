@@ -29,5 +29,19 @@
   "users.UserStatus":"حالة المستخدم",
   "users.Page":"صفحة",
   "users.Next":"التالي",
-  "users.Previous":"السابق"
+  "users.Previous":"السابق",
+  "users.fullNameMinSchema":"يجب أن يتكون الاسم من 10 أحرف على الأقل",
+  "users.fullNameMaxSchema":"يجب ألا يتجاوز الاسم 40 حرفًا",
+  "users.fullNameregexSchema":"لا يمكن أن يحتوي الاسم إلا على أحرف ومسافات وواصلات",
+  "users.EmailSchema":"عنوان بريد إلكتروني غير صالح",
+  "users.EmailMinSchema":"البريد الإلكتروني مطلوب",
+  "users.RoleSchema":"الدور مطلوب",
+  "users.departmentMinSchema":"يجب أن يتكون اسم القسم من 5 أحرف على الأقل",
+  "users.departmentMaxSchema":"يجب ألا يتجاوز اسم القسم 20 حرفًا",
+  "users.RoleNameMinSchema":"يجب أن يتكون اسم الدور من 5 أحرف على الأقل",
+  "users.RoleNameMaxSchema":"يجب ألا يتجاوز اسم الدور 30 ​​حرفًا",
+  "users.RoleNameRegexSchema":"لا يمكن أن يحتوي اسم الدور إلا على أحرف ومسافات وواصلات",
+  "users.DescriptionMinSchema":"يجب ألا يقل الوصف عن 5 أحرف",
+  "users.DescriptionMaxSchema":"يجب ألا يتجاوز الوصف 100 حرف",
+  "users.PermissionsSchema":"يجب تحديد إذن واحد على الأقل"
 }

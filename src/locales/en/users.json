@@ -29,5 +29,19 @@
   "users.UserStatus":"User status",
   "users.Page":"Page",
   "users.Next":"Next",
-  "users.Previous":"Previous"
+  "users.Previous":"Previous",
+  "users.fullNameMinSchema":"Name must be at least 10 characters",
+  "users.fullNameMaxSchema":"Name must be less than 40 characters",
+  "users.fullNameregexSchema":"Name can only contain letters, spaces, and hyphens",
+  "users.EmailSchema":"Invalid email address",
+  "users.EmailMinSchema":"Email is required",
+  "users.RoleSchema":"Role is required",
+  "users.departmentMinSchema":"Department must be at least 5 characters",
+  "users.departmentMaxSchema":"Department must be less than 20 characters",
+  "users.RoleNameMinSchema":"Role name must be at least 5 characters",
+  "users.RoleNameMaxSchema":"Role name must be less than 30 characters",
+  "users.RoleNameRegexSchema":"Role name can only contain letters, spaces, and hyphens",
+  "users.DescriptionMinSchema":"Description must be at least 5 characters",
+  "users.DescriptionMaxSchema":"Description must be less than 100 characters",
+  "users.PermissionsSchema":"At least one permission must be selected"
 }

@@ -93,7 +93,7 @@ function Users() {
               <UsersRound/><FormattedMessage id='users.All_Users'/>
           </h3>
           <h3 onClick={()=>{setIsView('Roles')}} className={`${isView==='Roles'? 'text-[rgba(0,207,138,1)] outline-0 border-b-4 border-[rgba(0,207,138,1)]':'hover:outline-0 hover:border-b-4 hover:text-[rgba(0,207,138,1)] hover:border-[rgba(0,207,138,1)]'} 
-            flex gap-x-3 select-none transition-all duration-300 rounded-[2px] mt-5`}>
+            flex gap-x-3 select-none transition-all duration-100 rounded-[2px] mt-5`}>
               <Orbit/><FormattedMessage id='users.Roles'/>
           </h3>
         </div>
