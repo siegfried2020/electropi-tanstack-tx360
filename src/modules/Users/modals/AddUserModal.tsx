@@ -42,7 +42,7 @@ const useUserSchema = () => {
 }
 
 
-type UserFormData = {
+export type UserFormData = {
   fullName: string
   email: string
   role: string

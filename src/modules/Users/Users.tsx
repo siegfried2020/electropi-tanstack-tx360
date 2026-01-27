@@ -5,65 +5,81 @@ import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, Tabl
 import { Edit, Eye, UsersRound, ReplyAll, Orbit, Trash2, Plus, User2 } from 'lucide-react'
 import React, { useState } from 'react'
 import { FormattedMessage } from 'react-intl'
-import { AddUserModal } from './modals/AddUserModal'
+import { AddUserModal, type UserFormData, } from './modals/AddUserModal'
 import { EditUserModal } from './modals/EditUserModal'
 import { Link } from 'react-router-dom'
-import { AddRoleModal } from './modals/AddRoleModal'
+import { AddRoleModal, type RoleFormData } from './modals/AddRoleModal'
 import { RoleDetailsModal } from './modals/RoleDetails'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 import { useLocale } from '@/i18n/intlProviderWrapper'
 // import { Almarai, Rubik } from 'vite/font/google';
 
 
-const user_contents=[
+// Add proper types
+interface UserContent {
+  FullName: string;
+  Email: string;
+  Role: string;
+  Department: string;
+  Status: 'Active' | 'Deleted' | 'Deactivated' | 'Invited';
+}
+
+interface UserRole {
+  header: string;
+  desc: string;
+  num_users: number;
+}
+
+const user_contents: UserContent[] = [
   {
-    FullName:"Ahmed Al-Mansouri",
-    Email:"ahmed.mansouri@company.sa",
-    Role:"System Admin",
-    Department:"Finance ",
-    Status:"Deleted",
+    FullName: "Ahmed Al-Mansouri",
+    Email: "ahmed.mansouri@company.sa",
+    Role: "System Admin",
+    Department: "Finance",
+    Status: "Deleted",
   },
   {
-    FullName:"Ahmed Al-Mansouri",
-    Email:"ahmed.mansouri@company.sa",
-    Role:"System Admin",
-    Department:"Finance ",
-    Status:"Deactivated",
+    FullName: "Ahmed Al-Mansouri",
+    Email: "ahmed.mansouri@company.sa",
+    Role: "System Admin",
+    Department: "Finance",
+    Status: "Deactivated",
   },
   {
-    FullName:"Ahmed Al-Mansouri",
-    Email:"ahmed.mansouri@company.sa",
-    Role:"System Admin",
-    Department:"Finance ",
-    Status:"Active",
+    FullName: "Ahmed Al-Mansouri",
+    Email: "ahmed.mansouri@company.sa",
+    Role: "System Admin",
+    Department: "Finance",
+    Status: "Active",
   }
 ]
 
-const user_roles=[
+const user_roles: UserRole[] = [
   {
-    header:'System Admin',
-    desc:'Responsible for the administrative supervision of system operations within the government entity',
-    num_users:4
+    header: 'System Admin',
+    desc: 'Responsible for the administrative supervision of system operations within the government entity',
+    num_users: 4
   },
   {
-    header:'System Admin',
-    desc:'Responsible for the administrative supervision of system operations within the government entity',
-    num_users:4
+    header: 'System Admin',
+    desc: 'Responsible for the administrative supervision of system operations within the government entity',
+    num_users: 4
   },
   {
-    header:'System Admin',
-    desc:'Responsible for the administrative supervision of system operations within the government entity',
-    num_users:4
+    header: 'System Admin',
+    desc: 'Responsible for the administrative supervision of system operations within the government entity',
+    num_users: 4
   },
   {
-    header:'System Admin',
-    desc:'Responsible for the administrative supervision of system operations within the government entity',
-    num_users:4
+    header: 'System Admin',
+    desc: 'Responsible for the administrative supervision of system operations within the government entity',
+    num_users: 4
   }
 ]
+
 
 function Users() {
-  const [isView, setIsView] = useState('Users');
+  const [isView, setIsView] = useState<'Users' | 'Roles'>('Users');
   const [isAddUserOpen, setisAddUserOpen] = useState(false);
   const [isEditOpen, setIsEditOpen]=useState(false);
   const [isAddRoleOpen, setisAddRoleOpen]=useState(false);
@@ -71,8 +87,12 @@ function Users() {
   const [currentPage, setCurrentPage] = useState(1);const { locale } = useLocale();
   const isRTL = locale === 'ar';
   const totalPages = 10;
-  const handleAddUser = (userData: any) => {
+  const handleAddUser = (userData: UserFormData) => {
     console.log('New user:', userData)
+    // Add your API call here
+  }
+  const handleAddRole = (userData: RoleFormData) => {
+    console.log('New Role:', userData)
     // Add your API call here
   }
 //   const rubik = Rubik({ 
@@ -120,25 +140,25 @@ function Users() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {user_contents.map((invoice)=> (
+            {user_contents.map((invoice, index)=> (
 
-              <TableRow className='text-center'>
-              <TableCell>{invoice.FullName}</TableCell>
-              <TableCell>{invoice.Email}</TableCell>
-              <TableCell>{invoice.Role}</TableCell>
-              <TableCell>{invoice.Department}</TableCell>
-              <TableCell>
-                <Badge className={invoice.Status==='Active' ? 'bg-[rgba(189,255,213)] font-medium text-[rgba(1,194,73)]':'hidden'}>{invoice.Status}</Badge>
-                <Badge className={invoice.Status==='Deleted' ?'bg-[rgb(255,232,233)] font-medium text-[rgba(231,0,11)]':'hidden'}>{invoice.Status}</Badge>
-                <Badge className={invoice.Status==='Deactivated' ?'bg-[rgba(227,227,227)] font-medium text-[rgba(88,88,88)]':'hidden'}>{invoice.Status}</Badge>
-                <Badge className={invoice.Status==='Invited' ?'bg-[rgba(216,231,255)] font-medium text-[rgba(43,127,255)]':'hidden'}>{invoice.Status}</Badge>
-              </TableCell>
-              <TableCell className='flex gap-x-2 justify-center'>
-                <a href='/users/userDetails'><Eye className='w-10 h-5'/></a>
-                <Edit onClick={() => setIsEditOpen(true)} className='w-5 h-5'/>
-                <Trash2 className='w-5 h-5 text-[rgba(231,0,11)]'/>
-              </TableCell>
-            </TableRow>
+              <TableRow key={index} className='text-center'>
+                <TableCell>{invoice.FullName}</TableCell>
+                <TableCell>{invoice.Email}</TableCell>
+                <TableCell>{invoice.Role}</TableCell>
+                <TableCell>{invoice.Department}</TableCell>
+                <TableCell>
+                  <Badge className={invoice.Status==='Active' ? 'bg-[rgba(189,255,213)] font-medium text-[rgba(1,194,73)]':'hidden'}>{invoice.Status}</Badge>
+                  <Badge className={invoice.Status==='Deleted' ?'bg-[rgb(255,232,233)] font-medium text-[rgba(231,0,11)]':'hidden'}>{invoice.Status}</Badge>
+                  <Badge className={invoice.Status==='Deactivated' ?'bg-[rgba(227,227,227)] font-medium text-[rgba(88,88,88)]':'hidden'}>{invoice.Status}</Badge>
+                  <Badge className={invoice.Status==='Invited' ?'bg-[rgba(216,231,255)] font-medium text-[rgba(43,127,255)]':'hidden'}>{invoice.Status}</Badge>
+                </TableCell>
+                <TableCell className='flex gap-x-2 justify-center'>
+                  <a href='/users/userDetails'><Eye className='w-10 h-5'/></a>
+                  <Edit onClick={() => setIsEditOpen(true)} className='w-5 h-5'/>
+                  <Trash2 className='w-5 h-5 text-[rgba(231,0,11)]'/>
+                </TableCell>
+              </TableRow>
           ))}
           </TableBody>
           <TableFooter>
@@ -239,7 +259,7 @@ function Users() {
       </div>
       <AddUserModal open={isAddUserOpen} onClose={() => setisAddUserOpen(false)} onSubmit={handleAddUser}/>
       <EditUserModal open={isEditOpen} onClose={()=>setIsEditOpen(false)} onSubmit={handleAddUser}/>
-      <AddRoleModal open={isAddRoleOpen} onClose={()=>setisAddRoleOpen(false)} onSubmit={handleAddUser}/>
+      <AddRoleModal open={isAddRoleOpen} onClose={()=>setisAddRoleOpen(false)} onSubmit={handleAddRole}/>
       <RoleDetailsModal open={isRoleDetailsOpen} onClose={()=>setIsRoleDetailsOpen(false)} onAddNewRole={()=>setisAddRoleOpen(true)}/>
     </div>
   )

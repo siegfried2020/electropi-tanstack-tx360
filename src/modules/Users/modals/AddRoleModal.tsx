@@ -40,7 +40,7 @@ const roleSchema = () =>{
   [intl]
   )
 }
-type RoleFormData = {
+export type RoleFormData = {
   RoleName:string,
   Description: string,
   permissions: string[]
