@@ -47,7 +47,7 @@ const menuItems = [
   {
     title: "sidebar.Customer",
     icon: MdOutlineRoute,
-    url: "/excellence-program",
+    url: "/Customer-Trip",
   },
   {
     title: "sidebar.Integration",

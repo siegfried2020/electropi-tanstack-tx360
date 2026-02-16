@@ -1,9 +1,19 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
+@font-face{
+  font-family: "IBMPlexSansArabic";
+  src:local("IBMPlexSansArabic-Regular",),
+  url('./assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Regular.ttf'), 
+}
 
+/* @font-face{
+  font-family: "IBMPlexSansArabicSemiBold";
+  src:local("IBMPlexSansArabic-semiBold",),
+  url('./assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.ttf'), 
+} */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  
   line-height: 1.5;
   font-weight: 400;
 

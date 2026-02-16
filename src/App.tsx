@@ -7,6 +7,7 @@ import Strategy from './modules/Strategy/Strategy'
 import MasterLayout from './modules/shared/MasterLayout';
 import Users from './modules/Users/Users';
 import UserDetails from './modules/Users/UserDetails';
+import CustomerTrips from './modules/CustomerTrips/CustomerTrips';
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
           <Route path="/" element={<Strategy />} />
           <Route path="/users" element={<Users />} />
           <Route path="/users/userDetails" element={<UserDetails />} />
+          <Route path="/Customer-Trip" element={<CustomerTrips/>}/>
         </Routes>
       
     </BrowserRouter>

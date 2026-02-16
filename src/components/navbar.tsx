@@ -19,7 +19,7 @@ export default function Navbar() {
   const isRTL = locale === 'ar';
 
   return (
-    <div className='w-full p-5'>
+    <div className='w-full p-5 border-b border-[rgba(229,231,235)]'>
       <div className='flex items-center gap-4 w-full'>
         <div className='xl:hidden'>
           <AppSidebar/>

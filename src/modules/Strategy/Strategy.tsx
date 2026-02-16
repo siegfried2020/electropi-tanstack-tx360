@@ -15,6 +15,7 @@ interface ProgressBarProps {
   rgbaSec:String;
 }
 
+
 const ProgressBar = ({ 
   percentage, 
   showArrow = true,
@@ -24,7 +25,7 @@ const ProgressBar = ({
   rgbaSec,
 }: ProgressBarProps) => {
   const [width, setWidth] = useState(0);
-
+  
   useEffect(() => {
     if (animated) {
       // Animate from 0 to target percentage
@@ -34,13 +35,13 @@ const ProgressBar = ({
       setWidth(percentage);
     }
   }, [percentage, animated]);
-
+  
   return (
     <div className={`${isView === 'grid'?(`w-full`):(`min-w-3xs flex flex-col lg:items-center lg:justify-center`)}`}> 
       <div className='flex justify-between gap-x-2 text-[14px] max-md:text-[11px]'>
         <div className='flex gap-x-3'>
           {showArrow && percentage > 0 && (
-          <TrendingUp className='w-5'/> )}
+            <TrendingUp className='w-5'/> )}
           <h2><FormattedMessage id='home.percent'/></h2>
         </div>
         <span style={{color:`${rgba}`, fontWeight:'Bold'}}>{percentage}%</span>
@@ -50,7 +51,7 @@ const ProgressBar = ({
         <div
           className={`h-full rounded-full transition-all duration-1000 ease-out`}
           style={{ width: `${width}%`, background: `linear-gradient(to right, ${rgba}, ${rgbaSec})` }}
-        />
+          />
       </div>
 
     </div>
@@ -58,7 +59,21 @@ const ProgressBar = ({
   );
 };
 
-const card_contents=[
+interface cardContents{
+  headerEn: String;
+  headerAr: String;
+  user_professionEn:String,
+  user_professionAr:String,
+  user_NameEn:String,
+  user_NameAr:String,
+  calender:String,
+  statusAr:String,
+  statusEn:String,
+  progress:number,
+  rgba:String,
+  rgbaSec:String
+}
+const card_contents:cardContents[]=[
   {
     headerEn: "Customer experience strategy 2020-2023",
     headerAr: "2020-2023 استراتيجية تجربة العميل",
