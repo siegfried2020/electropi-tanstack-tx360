@@ -1,29 +1,51 @@
 import React, { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+// import App from './App.tsx'
 import { SidebarProvider, SidebarTrigger } from './components/ui/sidebar.tsx'
 import { AppSidebar } from './components/app-sidebar.tsx'
 import Navbar from './components/navbar.tsx'
 import { IntlProviderWrapper } from './i18n/intlProviderWrapper.tsx'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Strategy from './modules/Strategy/Strategy.tsx'
+import UserDetails from './modules/Users/UserDetails.tsx'
+import CustomerTrips from './modules/CustomerTrips/CustomerTrips.tsx'
+import Users from './modules/Users/Users.tsx'
+import CustomerChannels from './modules/CustomerTrips/CustomerTripsCategories/CustomerChannels.tsx'
+import CustomerPersonalities from './modules/CustomerTrips/CustomerTripsCategories/CustomerPersonalities.tsx'
 
 
 createRoot(document.getElementById('root')!).render(
   
   <React.StrictMode>
     <IntlProviderWrapper>
-      <SidebarProvider>
-        <div className='flex min-h-screen w-full'>
-          <div className='sidebar-desktop max-xl:hidden'>
-            <AppSidebar/> 
+      
+      <BrowserRouter>
+        <SidebarProvider>
+          <div className='flex min-h-screen w-full'>
+            <div className='sidebar-desktop max-xl:hidden'>
+              <AppSidebar/> 
+            </div>
+            <main className='w-full flex-1'>      
+              <Navbar/>
+              <Routes>
+                <Route path="/" element={<Strategy />} />
+                <Route path="/users" element={<Users />} />
+                <Route path="/users/userDetails" element={<UserDetails />} />
+                <Route path="/Customer-Trip" element={<CustomerTrips/>}/>
+                <Route path="/Customer-Trip/CustomerPersonalities" element={<CustomerPersonalities/>}/>
+                <Route path="/Customer-Trip/Stakeholders" element={<CustomerChannels/>}/>
+                <Route path="/Customer-Trip/Channels" element={<CustomerTrips/>}/>
+                <Route path="/Customer-Trip/PainPoints" element={<CustomerTrips/>}/>
+                <Route path="/Customer-Trip/keyPerformance" element={<CustomerTrips/>}/>
+                <Route path="/Customer-Trip/Ideas" element={<CustomerTrips/>}/>
+                <Route path="/Customer-Trip/Visions" element={<CustomerTrips/>}/>
+              </Routes>
+            </main>
           </div>
-          <main className='w-full flex-1'>
-            
-            <Navbar/>
-            <App />
-          </main>
-        </div>
-      </SidebarProvider>
+        </SidebarProvider>
+      </BrowserRouter>
+      
     </IntlProviderWrapper>
   </React.StrictMode>,
 )

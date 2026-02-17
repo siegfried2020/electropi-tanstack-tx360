@@ -26,7 +26,27 @@ import { Button } from "./ui/button"
 import { useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { useLocale } from "@/i18n/intlProviderWrapper"
- 
+import { Link } from "react-router-dom"
+import { ErrorBoundary } from 'react-error-boundary';
+
+function ErrorFallback({ error, resetErrorBoundary }: any) {
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-[rgba(23,37,84,1)] text-white">
+      <div className="text-center p-6">
+        <h2 className="text-xl font-bold mb-2">
+          <FormattedMessage id="error.title" defaultMessage="Something went wrong" />
+        </h2>
+        <p className="text-sm text-[rgba(245,245,245,0.6)] mb-4">{error.message}</p>
+        <button
+          onClick={resetErrorBoundary}
+          className="px-4 py-2 bg-[rgba(0,207,138,1)] rounded hover:bg-[rgba(0,207,138,0.8)]"
+        >
+          <FormattedMessage id="error.retry" defaultMessage="Try again" />
+        </button>
+      </div>
+    </div>
+  );
+}
 // Menu items.
 const menuItems = [
   {
@@ -108,10 +128,10 @@ function SidebarContentComponent({ isCollapsed, setActiveItem, onItemClick }: {
                     }} 
                     className="hover:bg-[rgba(0,207,138,1)]"
                   >
-                    <a href={item.url}>
+                    <Link to={item.url}>
                       <item.icon />
                       <FormattedMessage id={item.title} />
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -175,6 +195,12 @@ export function AppSidebar() {
   const isRTL = locale === 'ar';
   
   return (
+    <ErrorBoundary FallbackComponent={ErrorFallback}
+      onReset={() => {
+        // Reset app state here if needed
+        setActiveItem('/');
+        setMobileOpen(false);
+      }}>
     <div>
       {/* Mobile Menu Button */}
       <Button
@@ -220,6 +246,7 @@ export function AppSidebar() {
         </button>
       </div>
     </div>
+    </ErrorBoundary>
   )
 }
 

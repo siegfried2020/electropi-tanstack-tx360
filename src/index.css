@@ -7,11 +7,11 @@
   url('./assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Regular.ttf'), 
 }
 
-/* @font-face{
+@font-face{
   font-family: "IBMPlexSansArabicSemiBold";
   src:local("IBMPlexSansArabic-semiBold",),
   url('./assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.ttf'), 
-} */
+}
 :root {
   
   line-height: 1.5;
