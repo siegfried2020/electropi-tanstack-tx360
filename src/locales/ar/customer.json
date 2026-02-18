@@ -1,6 +1,6 @@
 {
-  "customer.CustomerJourney":"رحلات العميل ",
-  "customer.CustomerJourney2":"< رحلة العميل 2024-2030",
+  "customer.CustomerJourney":"رحلات العميل",
+  "customer.CustomerJourney2":"رحلة العميل 2024-2030",
   "customer.ProgressBar":"شريط التقدم",
   "customer.FirstTrip":"رحلة العميل الأولى للمنت الرئيسي",
   "customer.Personality":"أنماط شخصية العميل",
@@ -17,5 +17,14 @@
   "customer.IdeasAndImprovements":"أفكار وتحسينات لتطوير الرحلة",
   "customer.Visions":"الرؤى",
   "customer.Insights":"رؤى واستنتاجات من تحليل الرحلة",
-  "customer.Viewdetails":"عرض التفاصيل >"
+  "customer.Viewdetails":"عرض التفاصيل >",
+  "customer.PersonalAddition":"إضافة شخصية",
+  "customer.PersonalAdditionNew":"إضافة شخصية جديدة",
+  "customer.Name":"أحمد - العميل المحترف",
+  "customer.Executive":"35-45 • مدير تنفيذي",
+  "customer.Goal":"الأهداف",
+  "customer.ImprovingOperation":"تحسين الكفاءة التشغيلية",
+  "customer.Challenges":"التحديات",
+  "customer.TimeConstraints":"ضيق الوقت وكثرة المهام",
+  "customer.Offer":"عرض"
 }

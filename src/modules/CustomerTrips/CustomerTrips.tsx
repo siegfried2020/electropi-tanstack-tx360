@@ -122,8 +122,8 @@ function CustomerTrips() {
   const isRTL = locale === 'ar';
   const intl = useIntl();
   return (
-    <div className='px-10 bg-[rgba(249,250,251)] min-h-screen'>
-      <h5><FormattedMessage id='customer.CustomerJourney'/><FormattedMessage id='customer.CustomerJourney2'/></h5>
+    <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen'>
+      <h5><FormattedMessage id='customer.CustomerJourney'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.CustomerJourney2'/></h5>
       
       <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-6 py-6 rounded-[10px]'>
         <h1 className='text-[16px] md:text-xl lg:text-2xl'><FormattedMessage id='customer.CustomerJourney2'/></h1>

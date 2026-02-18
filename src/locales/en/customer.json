@@ -1,6 +1,6 @@
 {
-  "customer.CustomerJourney":"Customer trips ",
-  "customer.CustomerJourney2":" > Customer trips 2024-2030",
+  "customer.CustomerJourney":"Customer trips",
+  "customer.CustomerJourney2":"Customer trips 2024-2030",
   "customer.ProgressBar":"Progress bar",
   "customer.FirstTrip":"The customer's first trip to the main product",
   "customer.Personality":"Customer personality types",
@@ -17,5 +17,14 @@
   "customer.IdeasAndImprovements":"Ideas and improvements to enhance the trip",
   "customer.Visions":"Visions",
   "customer.Insights":"Insights and conclusions from the journey analysis",
-  "customer.Viewdetails":"View details >"
+  "customer.Viewdetails":"View details >",
+  "customer.PersonalAddition":"Add Personal",
+  "customer.PersonalAdditionNew":"Add New Personal",
+  "customer.Name":"Ahmed - The Professional Client",
+  "customer.Executive":"Executive Director • 35-45",
+  "customer.Goal":"Goals",
+  "customer.ImprovingOperation":"Improving operational efficiency",
+  "customer.Challenges":"Challenges",
+  "customer.TimeConstraints":"Time constraints and numerous tasks",
+  "customer.Offer":"an offer"
 }
