@@ -12,6 +12,12 @@
   src:local("IBMPlexSansArabic-semiBold",),
   url('./assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.ttf'), 
 }
+
+@font-face{
+  font-family: "IBMPlexSansArabicMedium";
+  src:local("IBMPlexSansArabic-Medium",),
+  url('./assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Medium.ttf'), 
+}
 :root {
   
   line-height: 1.5;

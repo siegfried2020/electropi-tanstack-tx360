@@ -13,6 +13,8 @@ import CustomerTrips from './modules/CustomerTrips/CustomerTrips.tsx'
 import Users from './modules/Users/Users.tsx'
 import CustomerChannels from './modules/CustomerTrips/CustomerTripsCategories/CustomerChannels.tsx'
 import CustomerPersonalities from './modules/CustomerTrips/CustomerTripsCategories/CustomerPersonalities.tsx'
+import CustomerStakeholder from './modules/CustomerTrips/CustomerTripsCategories/CustomerStakeholder.tsx'
+import CustomerPains from './modules/CustomerTrips/CustomerTripsCategories/CustomerPains.tsx'
 
 
 createRoot(document.getElementById('root')!).render(
@@ -34,9 +36,9 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/users/userDetails" element={<UserDetails />} />
                 <Route path="/Customer-Trip" element={<CustomerTrips/>}/>
                 <Route path="/Customer-Trip/CustomerPersonalities" element={<CustomerPersonalities/>}/>
-                <Route path="/Customer-Trip/Stakeholders" element={<CustomerChannels/>}/>
-                <Route path="/Customer-Trip/Channels" element={<CustomerTrips/>}/>
-                <Route path="/Customer-Trip/PainPoints" element={<CustomerTrips/>}/>
+                <Route path="/Customer-Trip/Stakeholders" element={<CustomerStakeholder/>}/>
+                <Route path="/Customer-Trip/Channels" element={<CustomerChannels/>}/>
+                <Route path="/Customer-Trip/PainPoints" element={<CustomerPains/>}/>
                 <Route path="/Customer-Trip/keyPerformance" element={<CustomerTrips/>}/>
                 <Route path="/Customer-Trip/Ideas" element={<CustomerTrips/>}/>
                 <Route path="/Customer-Trip/Visions" element={<CustomerTrips/>}/>

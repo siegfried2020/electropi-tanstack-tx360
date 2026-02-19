@@ -18,14 +18,15 @@ function CustomerPersonalities() {
       
       <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-6 py-6 rounded-[10px] flex justify-between items-center'>
         <div className=''>
-          <h1 className='text-[16px] font-semibold md:text-xl lg:text-2xl flex gap-x-3'>
+          <h1 className='text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
             {isRTL?" < ":" > "} 
-            <User className='text-[rgb(0,207,138)] rtl:mr-2 w-9 h-9'/><FormattedMessage id='customer.Personality'/>  
+            <User className='text-[rgb(0,207,138)] rtl:mr-2 w-9 h-9'/><FormattedMessage id='customer.Personality' />  
           </h1>
           <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[16px]'><FormattedMessage id='customer.Patterns'/></p>
         </div>
 
-        <button className={`p-2 flex font-semibold ${isRTL ? 'flex-row-reverse':"flex-row"} justify-between items-center px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`}>
+        <button className={`p-2 flex font-semibold ${isRTL ? 'flex-row-reverse':"flex-row"} justify-between items-center px-4 rounded-xl 
+        text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
           
           <FormattedMessage id='customer.PersonalAddition'/> <Plus className='w-4 h-4'/>
         </button>
@@ -38,7 +39,7 @@ function CustomerPersonalities() {
             border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-10'>
           <CardTitle className='flex gap-x-5 items-center justify-between'>
             <div className='rounded-full p-2 text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%'><User/></div>
-            <h4 className='text-[rgba(3,31,51,1)] text-[18px]'><FormattedMessage id='customer.Name'/></h4>
+            <h4 className='text-[rgba(3,31,51,1)] text-[18px]' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}><FormattedMessage id='customer.Name'/></h4>
           </CardTitle>
 
           <CardDescription className='flex flex-col gap-5'>
@@ -57,8 +58,9 @@ function CustomerPersonalities() {
           </CardDescription>
 
           <CardFooter className='border-t gap-2 border-[rgba(243,244,246)] mt-2 flex max-xl:flex-col p-4'>
-            <Button className='w-full font-semibold xl:group-hover:w-auto xl:group-hover:min-w-[200px] text-[rgba(54,65,83,1)] 
-            max-md:text-[12px] hover:text-white flex items-center justify-center  hover:bg-[rgba(0,207,138,1)] bg-[rgba(243,246,246)] p-3 rounded-xl xl:transition-all xl:duration-500 xl:ease-in-out'><Eye/><FormattedMessage id='customer.Offer'/></Button>
+            <Button className='w-full font-semibold xl:group-hover:w-auto xl:group-hover:min-w-[200px] 
+            text-[rgba(54,65,83,1)] max-md:text-[12px] hover:text-white flex items-center justify-center 
+            hover:bg-[rgba(0,207,138,1)] bg-[rgba(243,246,246)] p-3 rounded-xl xl:transition-all xl:duration-500 xl:ease-in-out' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}><Eye/><FormattedMessage id='customer.Offer'/></Button>
             <div className='flex gap-2 xl:opacity-0 xl:translate-x-4 xl:group-hover:opacity-100 xl:group-hover:translate-x-0 xl:transition-all xl:duration-200 xl:ease-in-out'>
               <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Edit/></Button>
               <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Copy/></Button>

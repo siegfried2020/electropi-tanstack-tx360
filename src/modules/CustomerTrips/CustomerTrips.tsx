@@ -24,7 +24,7 @@ interface gridCustomer{
 
 }
 
-let Customer:gridCustomer[]=[
+const Customer:gridCustomer[]=[
   { id:1,
     logo:<User className='w-6 h-6 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Personality'/>,
