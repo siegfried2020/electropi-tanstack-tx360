@@ -14,26 +14,26 @@ function CustomerPersonalities() {
   const intl = useIntl();
   return (
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
-      <h5><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Personality'/></h5>
+      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Personality'/></h5>
       
-      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-6 py-6 rounded-[10px] flex justify-between items-center'>
-        <div className=''>
-          <h1 className='text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
+      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex max-md:flex-col max-md:gap-y-5 md:justify-between items-center'>
+        <div className='flex flex-col gap-y-2'>
+          <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
             {isRTL?" < ":" > "} 
             <User className='text-[rgb(0,207,138)] rtl:mr-2 w-9 h-9'/><FormattedMessage id='customer.Personality' />  
           </h1>
-          <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[16px]'><FormattedMessage id='customer.Patterns'/></p>
+          <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[14px] lg:text-[16px]'><FormattedMessage id='customer.Patterns'/></p>
         </div>
 
-        <button className={`p-2 flex font-semibold ${isRTL ? 'flex-row-reverse':"flex-row"} justify-between items-center px-4 rounded-xl 
-        text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
+        <button className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
+        px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
           
           <FormattedMessage id='customer.PersonalAddition'/> <Plus className='w-4 h-4'/>
         </button>
 
       </div>
 
-      <div className='grid grid-cols-3 gap-5'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
         
         <Card className='flex flex-col gap-y-5 overflow-hidden group relative
             border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-10'>

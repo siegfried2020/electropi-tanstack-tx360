@@ -31,8 +31,8 @@
   "customer.AddNewstakeholder":"Add new stakeholder",
   "customer.MarketingTeam":"Marketing Team",
   "customer.Implementingcampaigns":"Implementing the campaigns",
-  "customer.Impact":"impact",
-  "customer.Interest":"interest",
+  "customer.Impact":"Impact",
+  "customer.Interest":"Interest",
   "customer.High":"High",
   "customer.AddChannel":"Add channel",
   "customer.AddNewChannel":"Add new channel",
@@ -45,6 +45,13 @@
   "customer.Phone":"The Phone",
   "customer.Support":"support",
   "customer.TechnicalSupport":"Technical support and inquiries",
+  "customer.DifficultySite":"Difficulty navigating the site",
   "customer.AddPainPoint":"Add Pain Point",
-  "customer.AddNewPainPoint":"Add New Pain Point"
+  "customer.AddNewPainPoint":"Add New Pain Point",
+  "customer.Description":"Description",
+  "customer.CustomersDifficulty":"Customers are having difficulty finding the information they need.",
+  "customer.HighAndLow":"High bounce rate and low conversions",
+  "customer.Current":"Current",
+  "customer.Target":"Target",
+  "customer.NetPromo":"Net Promo Score - Customer Satisfaction Measure"
 }

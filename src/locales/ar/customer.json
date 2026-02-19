@@ -45,6 +45,13 @@
   "customer.Phone":"الهاتف",
   "customer.Support":"دعم",
   "customer.TechnicalSupport":"الدعم الفني والاستفسارات",
+  "customer.DifficultySite":"صعوبة التنقل في الموقع",
   "customer.AddPainPoint":"إضافة نقطة ألم",
-  "customer.AddNewPainPoint":"إضافة نقطة ألم جديدة"
+  "customer.AddNewPainPoint":"إضافة نقطة ألم جديدة",
+  "customer.Description":"الوصف",
+  "customer.CustomersDifficulty":"يواجه العملاء صعوبة في إيجاد المعلومات المطلوبة",
+  "customer.HighAndLow":"معدل ارتداد عالي وانخفاض التحويلات",
+  "customer.Current":"الحالية",
+  "customer.Target":"المستهدف",
+  "customer.NetPromo":"صافي نقاط الترويج - مقياس رضا العملاء"
 }

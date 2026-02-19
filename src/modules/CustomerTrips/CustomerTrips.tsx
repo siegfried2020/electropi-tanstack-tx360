@@ -18,9 +18,9 @@ interface ProgressBarProps {
 interface gridCustomer{
   id:number;
   logo:React.ReactElement;
-  title:React.ReactElement,
-  link: string,
-  description:React.ReactElement,
+  title:React.ReactElement;
+  link: string;
+  description:React.ReactElement;
 
 }
 

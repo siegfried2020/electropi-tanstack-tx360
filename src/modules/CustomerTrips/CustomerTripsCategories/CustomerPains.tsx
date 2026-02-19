@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardFooter, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/i18n/intlProviderWrapper';
-import { CircleAlert, Copy, Edit, Eye, Plus, Trash2, Users } from 'lucide-react';
+import { CircleAlert, Copy, Edit, Eye, Plus, Trash2 } from 'lucide-react';
 import React from 'react'
 import { FormattedMessage, useIntl } from 'react-intl';
 
@@ -12,36 +12,45 @@ function CustomerPains() {
   const intl = useIntl();
   return (
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
-      <h5><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Pain'/></h5>
+      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Pain'/></h5>
       
-      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-6 py-6 rounded-[10px] flex justify-between items-center'>
-        <div className=''>
-          <h1 className='text-[16px] font-semibold md:text-xl lg:text-2xl flex gap-x-3'style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
+      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex max-md:flex-col max-md:gap-y-5 md:justify-between items-center'>
+        <div className='flex flex-col gap-y-2'>
+          <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
             {isRTL?" < ":" > "} 
             <CircleAlert className='w-6 h-6 md:w-8 md:h-8 text-[rgba(0,207,138,1)]'/><FormattedMessage id='customer.Pain'/>
           </h1>
-          <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[16px]'><FormattedMessage id='customer.Identifying'/></p>
+          <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[14px] lg:text-[16px]'><FormattedMessage id='customer.Identifying'/></p>
         </div>
 
-        <button className={`p-2 flex font-semibold ${isRTL ? 'flex-row-reverse':"flex-row"} justify-between items-center 
-        px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`}> 
+        <button className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
+        px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}> 
           <FormattedMessage id='customer.AddPainPoint'/> <Plus className='w-4 h-4'/>
         </button>
 
       </div>
 
-      <div className='grid grid-cols-3 gap-5'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
         
         <Card className='flex flex-col gap-y-5 overflow-hidden group relative
             border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 px-5 pt-10'>
           <CardTitle className='flex gap-x-5 items-center justify-between'>
             <div className='rounded-full p-2 text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%'><CircleAlert className='w-6 h-6 md:w-8 md:h-8'/></div>
-            <h4 className='text-[rgba(3,31,51,1)] text-[18px]'><FormattedMessage id='customer.MarketingTeam'/></h4>
+            <h4 className='text-[rgba(3,31,51,1)] text-[18px]' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}><FormattedMessage id='customer.DifficultySite'/></h4>
           </CardTitle>
 
           <CardDescription className='flex flex-col gap-5'>
-            
-
+            <div className='flex flex-col items-start'>
+              <h5 className='bg-[rgba(255,226,226,1)] text-[rgba(193,0,7,1)] py-1 px-3 rounded-2xl' style={{fontFamily:"IBMPlexSansArabicMedium"}}><FormattedMessage id='customer.High'/></h5>
+            </div>
+            <div className='flex flex-col items-start'>
+              <h4><FormattedMessage id='customer.Description'/>:</h4>
+              <h5><FormattedMessage id='customer.CustomersDifficulty'/></h5>
+            </div>
+            <div className='flex flex-col items-start'>
+              <h4 className='text-[rgba(106,114,130)]'><FormattedMessage id='customer.Interest'/>:</h4>
+              <h5><FormattedMessage id='customer.HighAndLow'/></h5>
+            </div>
           </CardDescription>
 
           <CardFooter className='border-t gap-2 border-[rgba(243,244,246)] mt-2 flex max-xl:flex-col py-4 px-2'>
