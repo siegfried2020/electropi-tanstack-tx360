@@ -64,7 +64,7 @@ function CustomerKeyPerformance() {
 
           
           <Card key={keylist.id} className='flex flex-col gap-y-5 overflow-hidden group relative
-            border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 px-5 lg:px-10 pt-10'>
+            border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-2 lg:px-5 pt-10'>
             <CardTitle className='flex gap-x-5 items-start justify-between'>
               <div className='flex flex-row items-end'>
 

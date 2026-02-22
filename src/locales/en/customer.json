@@ -53,5 +53,20 @@
   "customer.HighAndLow":"High bounce rate and low conversions",
   "customer.Current":"Current",
   "customer.Target":"Target",
-  "customer.NetPromo":"Net Promo Score - Customer Satisfaction Measure"
+  "customer.NetPromo":"Net Promo Score - Customer Satisfaction Measure",
+  "customer.AddIdea":"Add Idea",
+  "customer.AddNewIdea":"Add New Idea",
+  "customer.ImprovedUser":"Improved user interface",
+  "customer.Redesigning":"Redesigning the user interface to be more user-friendly and attractive",
+  "customer.ExpectedImpact":"Expected impact",
+  "customer.IncreaseCustomer":"Increase customer satisfaction by 25%",
+  "customer.AddVision":"Add Vision",
+  "customer.AddNewVision":"Add New Vision",
+  "customer.CustomersPay":"Customers prefer to pay",
+  "customer.Preferences":"Preferences",
+  "customer.ElectronicPayment":"85% of customers prefer using electronic payment methods.",
+  "customer.ProposedProcedure":"Proposed procedure",
+  "customer.ImprovingElectronicPayment":"Improving electronic payment options and adding digital wallets",
+  "customer.Source":"Source",
+  "customer.CustomerSurvey":"Customer Survey Q4 2024"
 }
