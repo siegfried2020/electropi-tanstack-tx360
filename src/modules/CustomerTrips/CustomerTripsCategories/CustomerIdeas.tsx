@@ -1,0 +1,126 @@
+import { Button } from '@/components/ui/button';
+import { Card, CardDescription, CardFooter, CardTitle } from '@/components/ui/card';
+import { useLocale } from '@/i18n/intlProviderWrapper';
+import {  Copy, Edit, Eye, Lightbulb, Minus, Plus, Target, Trash2, TrendingUp } from 'lucide-react';
+import React from 'react'
+import { FormattedMessage, useIntl } from 'react-intl';
+
+interface KeyList{
+  id:number;
+  condition:React.ReactElement;
+  conditionTextColor:String;
+  conditionBgColor:String;
+  Description:React.ReactElement;
+  impact:React.ReactElement;
+}
+
+
+function CustomerIdeas() {
+  const { locale } = useLocale();
+  const isRTL = locale === 'ar';
+  const intl = useIntl();
+  const ideaList:KeyList[]=[
+    {
+      id:1,
+      condition:<FormattedMessage id='customer.High'/>,
+      conditionTextColor:"text-[rgba(193,0,7,1)]",
+      conditionBgColor:"bg-[rgba(255,226,226,1)]",
+      Description:<FormattedMessage id='customer.Redesigning'/>,
+      impact:<FormattedMessage id='customer.IncreaseCustomer'/>
+    },
+    {
+      id:2,
+      condition:<FormattedMessage id='customer.High'/>,
+      conditionTextColor:"text-[rgba(193,0,7,1)]",
+      conditionBgColor:"bg-[rgba(255,226,226,1)]",
+      Description:<FormattedMessage id='customer.Redesigning'/>,
+      impact:<FormattedMessage id='customer.IncreaseCustomer'/>
+    }
+  ]
+
+  return (
+    <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
+      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Ideas'/></h5>
+      
+      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex max-md:flex-col max-md:gap-y-5 md:justify-between items-center'>
+        <div className='flex flex-col gap-y-2'>
+          <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
+            {isRTL?" > ":" < "} 
+            <Lightbulb className='w-6 h-6 md:w-8 md:h-8 text-[rgba(0,207,138,1)]'/><FormattedMessage id='customer.Ideas'/>
+          </h1>
+          <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[14px] lg:text-[16px]'><FormattedMessage id='customer.IdeasAndImprovements'/></p>
+        </div>
+
+        <button className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
+        px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}> 
+          <FormattedMessage id='customer.AddIdea'/> <Plus className='w-4 h-4'/>
+        </button>
+
+      </div>
+
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
+
+        {ideaList.map((idea)=>(
+          <Card key={idea.id} className='flex flex-col gap-y-5 overflow-hidden group relative
+          border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-2 lg:px-5 pt-5'>
+            <CardTitle className='flex gap-x-5 items-center justify-between'>
+              <div className='flex flex-row items-end'>
+                <div className='rounded-full p-2 text-white bg-linear-to-b 
+                from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%'
+                >
+                  <Lightbulb className='w-6 h-6 md:w-8 md:h-8'/>
+                </div>
+                <span className='text-[12px] text-[rgba(106,114,130)]'></span>  
+              </div>
+              
+              <h4 className='text-[rgba(3,31,51,1)] text-[18px]' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}><FormattedMessage id='customer.ImprovedUser'/></h4>
+            
+            </CardTitle>
+            <CardDescription className='flex flex-col gap-5'>
+              <div className='flex flex-col items-start'>
+                <h5 className={`${idea.conditionBgColor} ${idea.conditionTextColor} py-1 px-3 rounded-2xl`} style={{fontFamily:"IBMPlexSansArabicMedium"}}>{idea.condition}</h5>
+              </div>
+              <div className='flex items-start flex-col '>
+                <h4 className='text-[14px] text-[rgba(106,114,130,1)]'><FormattedMessage id='customer.Description'/>:</h4>
+                <h5 className='text-[16px] text-[rgba(54,65,83,1)]'>{idea.Description}</h5>
+              </div>
+              <div className='flex items-start flex-col '>
+                <h4 className='text-[14px] text-[rgba(106,114,130,1)]'><FormattedMessage id='customer.ExpectedImpact'/>:</h4>
+                <h5 className='text-[16px] text-[rgba(54,65,83,1)]'>{idea.impact}</h5>
+              </div>
+              
+            </CardDescription>
+            <CardFooter className='border-t gap-2 border-[rgba(243,244,246)] mt-2 flex max-xl:flex-col py-4 px-2'>
+              <Button className='w-full font-semibold xl:group-hover:w-auto xl:group-hover:min-w-50 text-[rgba(54,65,83,1)] 
+              max-md:text-[12px] hover:text-white flex items-center justify-center  hover:bg-[rgba(0,207,138,1)] bg-[rgba(243,246,246)] p-3 rounded-xl xl:transition-all xl:duration-500 xl:ease-in-out' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}><Eye/><FormattedMessage id='customer.Offer'/></Button>
+              <div className='flex gap-2 xl:opacity-0 xl:translate-x-4 xl:group-hover:opacity-100 xl:group-hover:translate-x-0 xl:transition-all xl:duration-200 xl:ease-in-out'>
+                <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Edit/></Button>
+                <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Copy/></Button>
+                <Button className='bg-[rgba(254,242,242)] hover:bg-[#9d030b] p-3 rounded-xl'><Trash2 className='text-[rgba(231,0,11,1)]'/></Button>    
+              </div>
+                    
+            </CardFooter>
+          </Card>
+        
+          ))
+        }
+        
+        
+        <Card className={'flex flex-col border-2 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]'}>
+          {/* Icon */}
+          <div className=" rounded-full bg-[rgba(0,207,138,0.1)] p-4">
+            <Plus className="h-6 w-6 text-[rgb(0,207,138)]" />
+          </div>
+          
+          {/* Heading */}
+          <h3 className="text-[24px] text-[rgb(0,207,138)] font-semibold text-center mb-2" style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
+            <FormattedMessage id='customer.AddNewIdea'/>
+          </h3>
+          
+        </Card>
+      </div>
+    </div>
+  )
+}
+
+export default CustomerIdeas

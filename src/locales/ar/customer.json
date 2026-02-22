@@ -53,5 +53,20 @@
   "customer.HighAndLow":"معدل ارتداد عالي وانخفاض التحويلات",
   "customer.Current":"الحالية",
   "customer.Target":"المستهدف",
-  "customer.NetPromo":"صافي نقاط الترويج - مقياس رضا العملاء"
+  "customer.NetPromo":"صافي نقاط الترويج - مقياس رضا العملاء",
+  "customer.AddIdea":"إضافة فكرة",
+  "customer.AddNewIdea":"إضافة فكرة جديدة",
+  "customer.ImprovedUser":"تحسين واجهة المستخدم",
+  "customer.Redesigning":"إعادة تصميم واجهة المستخدم لتكون أكثر سهولة في الاستخدام وجاذبية.",
+  "customer.ExpectedImpact":"التأثير المتوقع",
+  "customer.IncreaseCustomer":"زيادة معدل رضا العملاء بنسبة 25%",
+  "customer.AddVision":"إضافة رؤية",
+  "customer.AddNewVision":"إضافة رؤية جديدة",
+  "customer.CustomersPay":"العملاء يفضلون الدفع",
+  "customer.Preferences":"تفضيلات",
+  "customer.ElectronicPayment":"85% من العملاء يفضلون استخدام طرق الدفع الإلكترونية",
+  "customer.ProposedProcedure":"إجراء مقترح",
+  "customer.ImprovingElectronicPayment":"تحسين خيارات الدفع الإلكتروني وإضافة محافظ رقمية",
+  "customer.Source":"المصدر",
+  "customer.CustomerSurvey":"استبيان العملاء Q4 2024"
 }
