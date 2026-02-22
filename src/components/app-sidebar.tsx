@@ -1,8 +1,7 @@
-import { Award, ChevronLeft, ChevronRight, FileText, Headphones, Heart, HelpCircle, Menu, Network, PlugIcon, Puzzle, Settings, Shield } from "lucide-react"
+import { Award, ChevronLeft, ChevronRight, FileText, Headphones, Heart, HelpCircle, Menu, Network, PlugIcon, Puzzle, Settings, Shield, User, Users } from "lucide-react"
 import { BiNetworkChart } from 'react-icons/bi'
 import { MdOutlineRoute } from 'react-icons/md'
 import TX from '../assets/TX360.svg'
-import closed_TX from '../assets/closed-TX360.svg'
 import {
   Sidebar,
   SidebarContent,
@@ -27,23 +26,48 @@ import { Button } from "./ui/button"
 import { useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { useLocale } from "@/i18n/intlProviderWrapper"
- 
+import { Link } from "react-router-dom"
+import { ErrorBoundary } from 'react-error-boundary';
+
+function ErrorFallback({ error, resetErrorBoundary }: any) {
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-[rgba(23,37,84,1)] text-white">
+      <div className="text-center p-6">
+        <h2 className="text-xl font-bold mb-2">
+          <FormattedMessage id="error.title" defaultMessage="Something went wrong" />
+        </h2>
+        <p className="text-sm text-[rgba(245,245,245,0.6)] mb-4">{error.message}</p>
+        <button
+          onClick={resetErrorBoundary}
+          className="px-4 py-2 bg-[rgba(0,207,138,1)] rounded hover:bg-[rgba(0,207,138,0.8)]"
+        >
+          <FormattedMessage id="error.retry" defaultMessage="Try again" />
+        </button>
+      </div>
+    </div>
+  );
+}
 // Menu items.
 const menuItems = [
   {
     title: "sidebar.Strategy",
     icon: BiNetworkChart,
-    url: "/organizational-structure",
+    url: "/",
   },
   {
     title: "sidebar.Organizational",
     icon: Network,
-    url: "/الهيكل التنظيمي",
+    url: "/",
+  },
+  {
+    title: "sidebar.UserManagement",
+    icon: Users,
+    url: "/users",
   },
   {
     title: "sidebar.Customer",
     icon: MdOutlineRoute,
-    url: "/excellence-program",
+    url: "/Customer-Trip",
   },
   {
     title: "sidebar.Integration",
@@ -104,10 +128,10 @@ function SidebarContentComponent({ isCollapsed, setActiveItem, onItemClick }: {
                     }} 
                     className="hover:bg-[rgba(0,207,138,1)]"
                   >
-                    <a href={item.url}>
+                    <Link to={item.url}>
                       <item.icon />
                       <FormattedMessage id={item.title} />
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -171,12 +195,18 @@ export function AppSidebar() {
   const isRTL = locale === 'ar';
   
   return (
+    <ErrorBoundary FallbackComponent={ErrorFallback}
+      onReset={() => {
+        // Reset app state here if needed
+        setActiveItem('/');
+        setMobileOpen(false);
+      }}>
     <div>
       {/* Mobile Menu Button */}
       <Button
         variant="outline"
         size="icon"
-        className="lg:hidden"
+        className="xl:hidden"
         onClick={() => setMobileOpen(true)}
       >
         <Menu className="h-5 w-5" />
@@ -199,7 +229,7 @@ export function AppSidebar() {
       </Sheet>
 
       {/* Desktop Sidebar */}
-      <div className="relative max-lg:hidden">
+      <div className="relative max-xl:hidden">
         <Sidebar collapsible="icon" className="z-0" side={isRTL ? "right" : "left"}>
           <SidebarContentComponent 
             isCollapsed={isCollapsed}
@@ -216,6 +246,7 @@ export function AppSidebar() {
         </button>
       </div>
     </div>
+    </ErrorBoundary>
   )
 }
 
@@ -300,7 +331,7 @@ export function AppSidebar() {
 //   const { locale } = useLocale();
 //   const isRTL = locale === 'ar';
 //   return (
-//     <div className="relative max-lg:hidden">
+//     <div className="relative max-xl:hidden">
 //       <Sidebar collapsible="icon" className="z-0 " side={isRTL ? "right" : "left"}>
 //         <SidebarContent className="px-0">
 //           <SidebarGroup className="px-0 py-5 gap-y-4">
