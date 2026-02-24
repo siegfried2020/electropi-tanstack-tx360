@@ -68,5 +68,19 @@
   "customer.ProposedProcedure":"إجراء مقترح",
   "customer.ImprovingElectronicPayment":"تحسين خيارات الدفع الإلكتروني وإضافة محافظ رقمية",
   "customer.Source":"المصدر",
-  "customer.CustomerSurvey":"استبيان العملاء Q4 2024"
+  "customer.CustomerSurvey":"استبيان العملاء Q4 2024",
+  "customer.PersonalityModification":"تعديل الشخصية",
+  "customer.Add":"إضافة",
+  "customer.miniAddTitle":"قم بإضافة شخصية عميل جديدة",
+  "customer.miniEditTitle":"قم بتحديث معلومات الشخصية",
+  "customer.CharacterName":"اسم الشخصية",
+  "customer.CharacterNameEx":"أحمد - العميل المحترف",
+  "customer.AgeGroup":"الفئة العمرية",
+  "customer.AgeGroupEx":"35-45",
+  "customer.Profession":"المهنة",
+  "customer.ProfessionEx":"مدير تنفيذي",
+  "customer.Goals":"الأهداف",
+  "customer.GoalsEx":"ما الذي يسعى العميل لتحقيقه؟",
+  "customer.ChallengesEx":"ما هي التحديات التي يواجهها؟",
+  "customer.":""
 }

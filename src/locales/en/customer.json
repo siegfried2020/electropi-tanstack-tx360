@@ -68,5 +68,19 @@
   "customer.ProposedProcedure":"Proposed procedure",
   "customer.ImprovingElectronicPayment":"Improving electronic payment options and adding digital wallets",
   "customer.Source":"Source",
-  "customer.CustomerSurvey":"Customer Survey Q4 2024"
+  "customer.CustomerSurvey":"Customer Survey Q4 2024",
+  "customer.PersonalityModification":"Personality modification",
+  "customer.Add":"Add",
+  "customer.SaveChanges":"Save changes",
+  "customer.miniAddTitle":"Add a new client character",
+  "customer.miniEditTitle":"Update your personal information",
+  "customer.CharacterName":"Character name",
+  "customer.CharacterNameEx":"Example: Ahmed - The Professional Client",
+  "customer.AgeGroup":"Age Group",
+  "customer.AgeGroupEx":"Example: 35-45",
+  "customer.Profession":"Profession",
+  "customer.ProfessionEx":"Example: CEO",
+  "customer.Goals":"Goals",
+  "customer.GoalsEx":"What is the client trying to achieve?",
+  "customer.ChallengesEx":"What challenges does he face?"
 }

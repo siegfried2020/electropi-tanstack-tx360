@@ -1,0 +1,232 @@
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { X } from 'lucide-react'
+import { useLocale } from '@/i18n/intlProviderWrapper'
+import { FormattedMessage, useIntl } from 'react-intl'
+import * as z from 'zod'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useMemo, useState } from 'react'
+import { Textarea } from '@/components/ui/textarea'
+
+const userEditSchema=()=>{
+  const intl =useIntl();
+  
+  return useMemo(
+    ()=>
+      z.object({
+        
+        PersonName: z
+        .string()
+        .min(40, intl.formatMessage({id:'users.EmailMinSchema'})),
+        ageGroup: z
+        .number()
+        .min(5, intl.formatMessage({id:'age must be between 35 and 40'}, {min:35})),
+        profession: z
+        .string()
+        .min(5, intl.formatMessage({id:"please"}))
+        .max(20, intl.formatMessage({id:"please"})),
+        challenges: z
+        .string()
+        .min(5, intl.formatMessage({id:"challenges"}))
+        .max(20, intl.formatMessage({id:"challenges"})),
+        description: z
+        .string()
+        .min(5, intl.formatMessage({id:"challenges"}))
+        .max(20, intl.formatMessage({id:"challenges"}))
+        
+      }),
+      [intl]
+    )
+  }
+    
+export type PersonalityData = {
+  PersonName: string;
+  ageGroup: number;
+  profession:string;
+  challenges:string;
+  description:string;
+}
+  interface PersonalitiesModalProps {
+    add: string;
+    title:React.ReactElement;
+    miniTitle:React.ReactElement;
+    open: boolean;
+    onClose: () => void;
+    onSubmit: (userData: PersonalityData) => void
+  }
+
+function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: PersonalitiesModalProps) {
+  const { locale } = useLocale();
+  const isRTL = locale === 'ar';
+  const userSchema = userEditSchema()
+      const {
+        register,
+        handleSubmit,
+        formState: { errors, isSubmitting },
+        reset,
+        setValue,
+        watch
+      } = useForm<PersonalityData>({
+        resolver: zodResolver(userSchema),
+        defaultValues: {
+          PersonName: '',
+          ageGroup: 35,
+          profession:'',
+          challenges:'',
+          description:''
+
+        }
+      })
+  
+      const roleValue = watch('ageGroup');
+  
+    const onSubmitForm = async (data: PersonalityData) => {
+      try{
+      await onSubmit(data)
+      reset()
+      onClose()
+    }catch(error){
+      console.error('Error submitting form:', error)
+    }
+      
+    }
+  
+    const handleClose = () => {
+      // reset()
+      onClose()
+    }
+  return (
+    <Dialog open={open} onOpenChange={handleClose}>
+      <DialogContent className="sm:max-w-[600px] p-0 top-5 translate-y-10 bg-white [&>button]:hidden" style={{fontFamily:"IBMPlexSansArabic"}}>
+        {/* Header with custom styling */}
+        <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
+          <div className="flex items-center justify-between">
+            <div>
+              <DialogTitle className={`text-white font-bold text-xl ${isRTL?"text-right":""}`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{title}</DialogTitle>
+              <span className="text-white font-bold text-[14px]">{miniTitle}</span>
+            </div>
+            <button 
+              onClick={handleClose}
+              className="text-white hover:bg-emerald-600 rounded p-1"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </DialogHeader>
+
+        {/* Form */}
+        <form>
+          <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3">
+            
+            <div>
+              <label className="block text-sm font-bold mb-2">{<FormattedMessage id='Character name'/>}</label>
+              <Input
+                type="text"
+                placeholder={`${isRTL?"أحمد - العميل المحترف":"Example: Ahmed - The Professional Client"}`}
+                {...register('PersonName')}
+                className={errors.PersonName? 'border-red-500' : ''}
+              />
+              {errors.PersonName && (
+                <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
+              )}
+            </div>
+
+            <div className='flex flex-row gap-x-5 items-center'>
+              <div className='w-full'>
+                <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.AgeGroup'/>}</label>
+                <Input
+                  type="text"
+                  placeholder={`${isRTL?"35-45":"Example: 35-45"}`}
+                  {...register('ageGroup')}
+                  className={errors.ageGroup? 'border-red-500' : ''}
+                />
+                {errors.ageGroup && (
+                  <p className="text-red-500 text-sm mt-1">{errors.ageGroup.message}</p>
+                )}
+              </div>
+              <div className='w-full'>
+                <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Profession'/></label>
+                <Input
+                  type="text"
+                  placeholder={`${isRTL?"مدير تنفيذي":"Example: CEO"}`}
+                  // {...register('PersonName')}
+                  // className={errors.PersonName? 'border-red-500' : ''}
+                />
+                {/* {errors.PersonName && (
+                  <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
+                )} */}
+              </div>
+            </div>
+           
+            <div className='w-full'>
+              <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Goals'/></label>
+              <Textarea
+                className='w-full resize-none rounded-xl'
+                placeholder={`${isRTL?"ما الذي يسعى العميل لتحقيقه؟":"What is the client trying to achieve?"}`}
+                // {...register('PersonName')}
+                // className={errors.PersonName? 'border-red-500' : ''}
+              />
+              {/* {errors.PersonName && (
+                <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
+              )} */}
+            </div>
+            <div className='w-full'>
+              <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Challenges'/>}</label>
+              <Textarea 
+                className='w-full resize-none rounded-xl'
+                placeholder={`${isRTL?"ما هي التحديات التي يواجهها؟":"What challenges does he face?"}`}
+                // {...register('PersonName')}
+                // className={errors.PersonName? 'border-red-500' : ''}
+              />
+              {/* {errors.PersonName && (
+                <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
+              )} */}
+            </div>
+            <div className='w-full'>
+              <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
+              <Textarea 
+                className='w-full resize-none rounded-xl'
+                placeholder={`${isRTL ? "وصف إضافي للشخصية":"Additional character description"}`}
+                // {...register('PersonName')}
+                // className={errors.PersonName? 'border-red-500' : ''}
+              />
+              {/* {errors.PersonName && (
+                <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
+              )} */}
+            </div>
+            
+
+          </div>
+          {/* Action Buttons */}
+          <DialogFooter className={`flex ${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'} gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end`}>
+            <Button 
+              type={isRTL ? 'button' : 'submit'}
+              onClick={isRTL ? handleClose : undefined}
+              variant={'outline'}
+              className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
+              // disabled={isSubmitting}
+            >
+              {/* {isRTL?<FormattedMessage id='users.Cancel'/>:<FormattedMessage id='users.SaveEdits'/>} */}
+              {add}
+            </Button>
+            <Button 
+              type={isRTL ? 'submit' : 'button'}
+              onClick={isRTL ? undefined : handleClose}
+              variant="outline"
+              className={isRTL ? "bg-emerald-500 hover:bg-emerald-600 font-bold" : ''}
+              // disabled={isSubmitting}
+            >
+              {/* {isRTL?<FormattedMessage id='users.SaveEdits'/>:<FormattedMessage id='users.Cancel'/>} */}
+              Cancel
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default PesonalitiesModal
