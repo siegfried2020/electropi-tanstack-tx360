@@ -20,22 +20,28 @@ const userEditSchema=()=>{
         
         PersonName: z
         .string()
-        .min(40, intl.formatMessage({id:'users.EmailMinSchema'})),
+        .min(5, intl.formatMessage({id:'customer.MinPersonName'}))
+        .max(20, intl.formatMessage({id:'customer.MaxPersonName'})),
         ageGroup: z
         .number()
-        .min(5, intl.formatMessage({id:'age must be between 35 and 40'}, {min:35})),
+        .min(35, intl.formatMessage({id:'customer.MinAge'}, {min:35}))
+        .max(40, intl.formatMessage({id:'customer.MaxAge'}, {max:40})),
         profession: z
         .string()
-        .min(5, intl.formatMessage({id:"please"}))
-        .max(20, intl.formatMessage({id:"please"})),
+        .min(5, intl.formatMessage({id: "customer.MinProf"}))
+        .max(20, intl.formatMessage({id:"customer.Maxprof"})),
+        goals: z
+        .string()
+        .min(5,   intl.formatMessage({id:"customer.MinGoals"}))
+        .max(20,  intl.formatMessage({id:"customer.MaxGoals"})),
         challenges: z
         .string()
-        .min(5, intl.formatMessage({id:"challenges"}))
-        .max(20, intl.formatMessage({id:"challenges"})),
+        .min(5,  intl.formatMessage({id:"customer.MinChallenges"}))
+        .max(20, intl.formatMessage({id:"customer.MaxChallenges"})),
         description: z
         .string()
-        .min(5, intl.formatMessage({id:"challenges"}))
-        .max(20, intl.formatMessage({id:"challenges"}))
+        .min(5,  intl.formatMessage({id:"customer.MinDescription"}))
+        .max(20, intl.formatMessage({id:"customer.MaxDescription"}))
         
       }),
       [intl]
@@ -46,11 +52,12 @@ export type PersonalityData = {
   PersonName: string;
   ageGroup: number;
   profession:string;
+  goals:string;
   challenges:string;
   description:string;
 }
   interface PersonalitiesModalProps {
-    add: string;
+    confirm: React.ReactElement;
     title:React.ReactElement;
     miniTitle:React.ReactElement;
     open: boolean;
@@ -58,7 +65,7 @@ export type PersonalityData = {
     onSubmit: (userData: PersonalityData) => void
   }
 
-function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: PersonalitiesModalProps) {
+function PesonalitiesModal({confirm, title, miniTitle, open, onClose, onSubmit }: PersonalitiesModalProps) {
   const { locale } = useLocale();
   const isRTL = locale === 'ar';
   const userSchema = userEditSchema()
@@ -75,6 +82,7 @@ function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: Per
           PersonName: '',
           ageGroup: 35,
           profession:'',
+          goals:'',
           challenges:'',
           description:''
 
@@ -95,7 +103,7 @@ function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: Per
     }
   
     const handleClose = () => {
-      // reset()
+      reset()
       onClose()
     }
   return (
@@ -104,7 +112,7 @@ function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: Per
         {/* Header with custom styling */}
         <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
           <div className="flex items-center justify-between">
-            <div>
+            <div className='flex flex-col items-start'>
               <DialogTitle className={`text-white font-bold text-xl ${isRTL?"text-right":""}`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{title}</DialogTitle>
               <span className="text-white font-bold text-[14px]">{miniTitle}</span>
             </div>
@@ -118,11 +126,11 @@ function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: Per
         </DialogHeader>
 
         {/* Form */}
-        <form>
+        <form onSubmit={handleSubmit(onSubmitForm)}>
           <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3">
             
             <div>
-              <label className="block text-sm font-bold mb-2">{<FormattedMessage id='Character name'/>}</label>
+              <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.CharacterName'/>}</label>
               <Input
                 type="text"
                 placeholder={`${isRTL?"أحمد - العميل المحترف":"Example: Ahmed - The Professional Client"}`}
@@ -152,50 +160,47 @@ function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: Per
                 <Input
                   type="text"
                   placeholder={`${isRTL?"مدير تنفيذي":"Example: CEO"}`}
-                  // {...register('PersonName')}
-                  // className={errors.PersonName? 'border-red-500' : ''}
+                  {...register('profession')}
+                  className={errors.profession? 'border-red-500' : ''}
                 />
-                {/* {errors.PersonName && (
-                  <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
-                )} */}
+                {errors.profession && (
+                  <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                )}
               </div>
             </div>
            
             <div className='w-full'>
               <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Goals'/></label>
               <Textarea
-                className='w-full resize-none rounded-xl'
                 placeholder={`${isRTL?"ما الذي يسعى العميل لتحقيقه؟":"What is the client trying to achieve?"}`}
-                // {...register('PersonName')}
-                // className={errors.PersonName? 'border-red-500' : ''}
+                {...register('goals')}
+                className={`${errors.goals? 'border-red-500' : ''} w-full resize-none rounded-xl`}
               />
-              {/* {errors.PersonName && (
-                <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
-              )} */}
+              {errors.goals && (
+                <p className="text-red-500 text-sm mt-1">{errors.goals.message}</p>
+              )}
             </div>
             <div className='w-full'>
               <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Challenges'/>}</label>
               <Textarea 
-                className='w-full resize-none rounded-xl'
                 placeholder={`${isRTL?"ما هي التحديات التي يواجهها؟":"What challenges does he face?"}`}
-                // {...register('PersonName')}
-                // className={errors.PersonName? 'border-red-500' : ''}
+                {...register('challenges')}
+                className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none rounded-xl`}
               />
-              {/* {errors.PersonName && (
-                <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
-              )} */}
+              {errors.challenges && (
+                <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+              )}
             </div>
             <div className='w-full'>
               <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
-              <Textarea 
-                className='w-full resize-none rounded-xl'
+              <Textarea
                 placeholder={`${isRTL ? "وصف إضافي للشخصية":"Additional character description"}`}
-                // {...register('PersonName')}
-                // className={errors.PersonName? 'border-red-500' : ''}
+                {...register('description')}
+                className={`${errors.description? 'border-red-500' : ''} w-full resize-none rounded-xl`}
               />
-              {/* {errors.PersonName && (
-                <p className="text-red-500 text-sm mt-1">{errors.PersonName.message}</p>
-              )} */}
+              {errors.description && (
+                <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
+              )}
             </div>
             
 
@@ -209,18 +214,17 @@ function PesonalitiesModal({add, title, miniTitle, open, onClose,onSubmit }: Per
               className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
               // disabled={isSubmitting}
             >
-              {/* {isRTL?<FormattedMessage id='users.Cancel'/>:<FormattedMessage id='users.SaveEdits'/>} */}
-              {add}
+              {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
             </Button>
             <Button 
               type={isRTL ? 'submit' : 'button'}
               onClick={isRTL ? undefined : handleClose}
               variant="outline"
-              className={isRTL ? "bg-emerald-500 hover:bg-emerald-600 font-bold" : ''}
+              className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
               // disabled={isSubmitting}
             >
-              {/* {isRTL?<FormattedMessage id='users.SaveEdits'/>:<FormattedMessage id='users.Cancel'/>} */}
-              Cancel
+              {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
+            
             </Button>
           </DialogFooter>
         </form>

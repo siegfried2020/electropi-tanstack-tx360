@@ -23,7 +23,7 @@ function CustomerPersonalities() {
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
       <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Personality'/></h5>
       
-      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex max-md:flex-col max-md:gap-y-5 md:justify-between items-center'>
+      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex max-sm:flex-col max-md:gap-y-5 justify-between items-center'>
         <div className='flex flex-col gap-y-2'>
           <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
             {isRTL?" < ":" > "} 
@@ -91,10 +91,10 @@ function CustomerPersonalities() {
           
         </Card>
       </div>
-      <PesonalitiesModal add="Add" title={<FormattedMessage id='customer.PersonalAdditionNew'/>} 
+      <PesonalitiesModal confirm={<FormattedMessage id='customer.Add'/>} title={<FormattedMessage id='customer.PersonalAdditionNew'/>} 
       miniTitle={<FormattedMessage id='customer.miniAddTitle'/>}  open={isPersonalityOpen} onClose={()=>setIsPersonalityOpen(false)} onSubmit={handleAddPersonlaty} />
 
-      <PesonalitiesModal add="Edit" title={<FormattedMessage id='customer.PersonalityModification'/>} 
+      <PesonalitiesModal confirm={<FormattedMessage id='customer.SaveChanges'/>} title={<FormattedMessage id='customer.PersonalityModification'/>} 
       miniTitle={<FormattedMessage id='customer.miniEditTitle'/>} open={isPersonalityEditOpen} onClose={()=>setIsPersonalityEditOpen(false)} onSubmit={handleAddPersonlaty} />
     
     </div>
