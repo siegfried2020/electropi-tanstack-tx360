@@ -2,12 +2,14 @@ import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardFooter, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/i18n/intlProviderWrapper';
 import { Copy, Edit, Eye, Globe, Mail, Phone, Plus, Radio, Trash2, User } from 'lucide-react';
-import React from 'react'
+import React, { useState } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl';
 import "../../../index.css";
 import "../../../assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Regular.ttf";
 import "../../../assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.ttf";
 import { map } from 'zod';
+import type { ChannelsData } from '../modals/ChannelsModal';
+import ChannelsModal from '../modals/ChannelsModal';
 
 interface ChannelsList{
   id:number;
@@ -23,6 +25,12 @@ function CustomerChannels() {
   const { locale } = useLocale();
   const isRTL = locale === 'ar';
   const intl = useIntl();
+  const [isChannelssOpen, setIsChannelssOpen]=useState<boolean>(false);
+  const [isChannelssEditOpen, setIsChannelssEditOpen]=useState<boolean>(false);
+  const handleAddChannels = (ChannelData: ChannelsData) => {
+    console.log('New Channels:', ChannelData)
+    // Add your API call here
+  }
 
   const channelsList:ChannelsList[]=[
     { id:1,
@@ -55,7 +63,7 @@ function CustomerChannels() {
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
       <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Channels'/></h5>
       
-      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex max-md:flex-col max-md:gap-y-5 md:justify-between items-center'>
+      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex max-sm:flex-col max-sm:gap-y-5 sm:justify-between items-center'>
         <div className='flex flex-col gap-y-2'>
           <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
             {isRTL?" < ":" > "} 
@@ -64,7 +72,7 @@ function CustomerChannels() {
           <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[14px] lg:text-[16px]'><FormattedMessage id='customer.Communication'/></p>
         </div>
 
-        <button className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
+        <button onClick={()=>setIsChannelssOpen(true)} className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
         px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}> 
           <FormattedMessage id='customer.AddChannel'/> <Plus className='w-4 h-4'/>
         </button>
@@ -98,7 +106,7 @@ function CustomerChannels() {
                     <Eye/><FormattedMessage id='customer.Offer'/>
                   </Button>
                   <div className='flex gap-2 xl:opacity-0 xl:translate-x-4 xl:group-hover:opacity-100 xl:group-hover:translate-x-0 xl:transition-all xl:duration-200 xl:ease-in-out'>
-                    <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Edit/></Button>
+                    <Button onClick={()=>setIsChannelssEditOpen(true)} className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Edit/></Button>
                     <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Copy/></Button>
                     <Button className='bg-[rgba(254,242,242)] hover:bg-[#9d030b] p-3 rounded-xl'><Trash2 className='text-[rgba(231,0,11,1)]'/></Button>    
                   </div>
@@ -110,7 +118,7 @@ function CustomerChannels() {
           }
         
         
-        <Card className={'flex flex-col border-2 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]'}>
+        <Card onClick={()=>setIsChannelssOpen(true)} className={'flex flex-col border-2 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]'}>
           {/* Icon */}
           <div className=" rounded-full bg-[rgba(0,207,138,0.1)] p-4">
             <Plus className="h-6 w-6 text-[rgb(0,207,138)]" />
@@ -123,6 +131,9 @@ function CustomerChannels() {
           
         </Card>
       </div>
+      <ChannelsModal confirm={<FormattedMessage id='customer.Add'/>} title={<FormattedMessage id='customer.AddNewChannel'/>} miniTitle={<FormattedMessage id='customer.AddNewCommunicationChannel'/>} open={isChannelssOpen} onClose={()=>setIsChannelssOpen(false)} onSubmit={handleAddChannels}/>
+      <ChannelsModal confirm={<FormattedMessage id='customer.SaveChanges'/>} title={<FormattedMessage id='customer.ChannelEdit'/>} miniTitle={<FormattedMessage id='customer.UpdateChannel'/>} open={isChannelssEditOpen} onClose={()=>setIsChannelssEditOpen(false)} onSubmit={handleAddChannels}/>
+   
     </div>
   )
 }
