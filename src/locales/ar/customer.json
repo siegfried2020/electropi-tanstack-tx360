@@ -108,5 +108,15 @@
   "customer.PainAdjustment":"تعديل نقطة الألم",
   "customer.UpdatePainInformation":"قم بتحديث معلومات نقطة الألم",
   "customer.Address":"العنوان",
-  "customer.Danger":"الخطورة"
+  "customer.Danger":"الخطورة",
+  "customer.AddIndicator":"إضافة مؤشر",
+  "customer.AddNewIndicator":"إضافة مؤشر جديد",
+  "customer.AdjustingIndicator":"تعديل المؤشر",
+  "customer.IndicatorName":"اسم المؤشر",
+  "customer.PresentValue":"القيمة الحالية",
+  "customer.TargetValue":"القيمة المستهدفة",
+  "customer.Trend":"الاتجاه",
+  "customer.TitleIdea":"عنوان الفكرة",
+  "customer.Priority":"الأولوية",
+  "customer.ModifyingIdea":"تعديل الفكرة"
 }

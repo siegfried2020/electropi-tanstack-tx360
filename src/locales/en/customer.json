@@ -108,5 +108,15 @@
   "customer.PainAdjustment":"Pain Point Adjustment",
   "customer.UpdatePainInformation":"Update pain point information",
   "customer.Address":"The Address",
-  "customer.Danger":"Danger"
+  "customer.Danger":"Danger",
+  "customer.AddIndicator":"Add Indicator",
+  "customer.AddNewIndicator":"Add A New Indicator",
+  "customer.AdjustingIndicator":"Adjusting The Indicator",
+  "customer.IndicatorName":"Indicator Name",
+  "customer.PresentValue":"Present value",
+  "customer.TargetValue":"Target value",
+  "customer.Trend":"Trend",
+  "customer.TitleIdea":"Title Of The Idea",
+  "customer.Priority":"Priority",
+  "customer.ModifyingIdea":"Modifying Idea"
 }

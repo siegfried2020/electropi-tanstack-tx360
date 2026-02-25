@@ -14,7 +14,7 @@ function CustomerPains() {
   const intl = useIntl();
   const [isPainOpen, setIsPainOpen]=useState<boolean>(false);
   const [isPainEditOpen, setIsPainEditOpen]=useState<boolean>(false);
-  const handleAddPersonlaty = (PainData: PainData) => {
+  const handleAddPain = (PainData: PainData) => {
       console.log('New Pain:', PainData)
       // Add your API call here
     }
@@ -89,11 +89,11 @@ function CustomerPains() {
       </div>
       <PainsModal confirm={<FormattedMessage id='customer.Add'/>} title={<FormattedMessage id='customer.AddNewPainPoint'/>} 
       miniTitle={isRTL?"قم بإضافة نقطة ألم جديدة":<FormattedMessage id='customer.AddNewPainPoint'/>} 
-      open={isPainOpen} onClose={()=>setIsPainOpen(false)} onSubmit={handleAddPersonlaty}/>
+      open={isPainOpen} onClose={()=>setIsPainOpen(false)} onSubmit={handleAddPain}/>
 
       <PainsModal confirm={<FormattedMessage id='customer.SaveChanges'/>} title={<FormattedMessage id='customer.PainAdjustment'/>} 
       miniTitle={<FormattedMessage id='customer.UpdatePainInformation'/>} 
-      open={isPainEditOpen} onClose={()=>setIsPainEditOpen(false)} onSubmit={handleAddPersonlaty}/>
+      open={isPainEditOpen} onClose={()=>setIsPainEditOpen(false)} onSubmit={handleAddPain}/>
     </div>
   )
 }
