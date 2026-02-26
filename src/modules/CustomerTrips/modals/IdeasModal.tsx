@@ -66,139 +66,138 @@ function IdeasModal({confirm, title, open, onClose, onSubmit }: IdeasModalProps)
   const { locale } = useLocale();
     const isRTL = locale === 'ar';
     const userSchema = IdeasSchema()
-      const {
-        register,
-        handleSubmit,
-        formState: { errors, isSubmitting},
-        reset,
-      } = useForm<IdeasData>({
-        resolver: zodResolver(userSchema),
-        defaultValues: {
-          Name: '',
-          Impact: '',
-          profession:'',
-          goals:'',
-          challenges:'',
-          description:''
-        }
-      })
-  
-      
-      const onSubmitForm = async (data: IdeasData) => {
-        try{
-        await onSubmit(data)
-        reset()
-        onClose()
-      }catch(error){
-        console.error('Error submitting form:', error)
+    const {
+      register,
+      handleSubmit,
+      formState: { errors, isSubmitting},
+      reset,
+    } = useForm<IdeasData>({
+      resolver: zodResolver(userSchema),
+      defaultValues: {
+        Name: '',
+        Impact: '',
+        profession:'',
+        goals:'',
+        challenges:'',
+        description:''
       }
-        
-      }
-    
-      const handleClose = () => {
-        reset()
-        onClose()
-      }
-      return (
-        <Dialog open={open} onOpenChange={handleClose}>
-          <DialogContent className="sm:max-w-150 p-0 top-5 translate-y-10 bg-white [&>button]:hidden" style={{fontFamily:"IBMPlexSansArabic"}}>
-            {/* Header with custom styling */}
-            <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
-              <div className="flex items-center justify-between">
-                <div className='flex flex-col items-start'>
-                  <DialogTitle className={`text-white font-bold text-xl ${isRTL?"text-right":""}`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{title}</DialogTitle>
-                  <span className={`${ isRTL ? "text-white font-bold text-[14px]":"text-white font-bold text-[14px]"}`}></span>
-                </div>
-                <button 
-                  onClick={handleClose}
-                  className="text-white hover:bg-emerald-600 rounded p-1"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </DialogHeader>
-    
-            {/* Form */}
-            <form onSubmit={handleSubmit(onSubmitForm)}>
-              <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3">
-                
-                <div className='w-full'>
-                  <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.TitleIdea'/></label>
-                  <Input
-                    type="text"
-                    {...register('Name')}
-                    className={errors.Name? 'border-red-500' : ''}
-                    />
-                  {errors.Name && (
-                    <p className="text-red-500 text-sm mt-1">{errors.Name.message}</p>
-                  )}
-                </div>
-   
-                
-                
-                <div className='w-full'>
-                  <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Priority'/></label>
-                  <Input
-                    type="text"
-                    {...register('Impact')}
-                    className={errors.Impact? 'border-red-500' : ''}
-                  />
-                  {errors.Impact && (
-                    <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
-                  )}
-                </div>
-  
-                <div className='w-full'>
-                  <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
-                    <Textarea
-                      {...register('profession')}
-                      className={`${errors.profession? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
-                    />
-                  {errors.profession && (
-                    <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
-                  )}
-                </div>
+    })
 
-                <div className='w-full'>
-                  <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.ExpectedImpact'/>}</label>
-                  <Textarea
-                    {...register('challenges')}
-                    className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
-                  />
-                  {errors.challenges && (
-                    <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
-                  )}
-                </div>
-                
-  
     
+    const onSubmitForm = async (data: IdeasData) => {
+      try{
+      await onSubmit(data)
+      reset()
+      onClose()
+    }catch(error){
+      console.error('Error submitting form:', error)
+    }
+      
+    }
+  
+    const handleClose = () => {
+      reset()
+      onClose()
+    }
+    return (
+      <Dialog open={open} onOpenChange={handleClose}>
+        <DialogContent className="sm:max-w-150 p-0 bg-white [&>button]:hidden
+             max-h-[90vh] flex flex-col
+             top-1/2 -translate-y-1/2" style={{fontFamily:"IBMPlexSansArabic"}}>
+          {/* Header with custom styling */}
+          <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
+            <div className="flex items-center justify-between">
+              <div className='flex flex-col items-start'>
+                <DialogTitle className={`text-white font-bold text-xl ${isRTL?"text-right":""}`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{title}</DialogTitle>
+                <span className={`${ isRTL ? "text-white font-bold text-[14px]":"text-white font-bold text-[14px]"}`}></span>
               </div>
-              {/* Action Buttons */}
-              <DialogFooter className={`flex ${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'} gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end`}>
-                <Button 
-                  type={isRTL ? 'button' : 'submit'}
-                  onClick={isRTL ? handleClose : undefined}
-                  variant={'outline'}
-                  className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-                  // disabled={isSubmitting}
-                >
-                  {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
-                </Button>
-                <Button 
-                  type={isRTL ? 'submit' : 'button'}
-                  onClick={isRTL ? undefined : handleClose}
-                  variant="outline"
-                  className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-                  // disabled={isSubmitting}
-                >
-                  {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
-                
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
-      )
+              <button 
+                onClick={handleClose}
+                className="text-white hover:bg-emerald-600 rounded p-1"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </DialogHeader>
+  
+          {/* Form */}
+          <form onSubmit={handleSubmit(onSubmitForm)} className="flex flex-col flex-1 overflow-hidden min-h-0">
+            <div className="overflow-y-auto space-y-4 pt-4 px-5 py-3 flex-1">
+              
+              <div className='w-full'>
+                <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.TitleIdea'/></label>
+                <Input
+                  type="text"
+                  {...register('Name')}
+                  className={errors.Name? 'border-red-500' : ''}
+                  />
+                {errors.Name && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Name.message}</p>
+                )}
+              </div>
+
+              <div className='w-full'>
+                <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Priority'/></label>
+                <Input
+                  type="text"
+                  {...register('Impact')}
+                  className={errors.Impact? 'border-red-500' : ''}
+                />
+                {errors.Impact && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
+                )}
+              </div>
+
+              <div className='w-full'>
+                <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
+                  <Textarea
+                    {...register('profession')}
+                    className={`${errors.profession? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                  />
+                {errors.profession && (
+                  <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                )}
+              </div>
+              <div className='w-full'>
+                <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.ExpectedImpact'/>}</label>
+                <Textarea
+                  {...register('challenges')}
+                  className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                />
+                {errors.challenges && (
+                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                )}
+              </div>
+              
+
+            {/* Action Buttons */}
+  
+            </div>
+            <DialogFooter className={`${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'}shrink-0 flex gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end`}>
+              <Button 
+                type={isRTL ? 'button' : 'submit'}
+                onClick={isRTL ? handleClose : undefined}
+                variant={'outline'}
+                className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
+                // disabled={isSubmitting}
+              >
+                {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
+              </Button>
+              <Button 
+                type={isRTL ? 'submit' : 'button'}
+                onClick={isRTL ? undefined : handleClose}
+                variant="outline"
+                className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
+                // disabled={isSubmitting}
+              >
+                {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
+              
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+    )
 }
 
 export default IdeasModal

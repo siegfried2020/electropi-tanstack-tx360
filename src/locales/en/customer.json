@@ -118,5 +118,8 @@
   "customer.Trend":"Trend",
   "customer.TitleIdea":"Title Of The Idea",
   "customer.Priority":"Priority",
-  "customer.ModifyingIdea":"Modifying Idea"
+  "customer.ModifyingIdea":"Modifying Idea",
+  "customer.VisionTitle":"Vision Title",
+  "customer.Category":"Category",
+  "customer.VisionAdjustment":"Vision adjustment"
 }

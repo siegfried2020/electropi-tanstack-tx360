@@ -118,5 +118,8 @@
   "customer.Trend":"الاتجاه",
   "customer.TitleIdea":"عنوان الفكرة",
   "customer.Priority":"الأولوية",
-  "customer.ModifyingIdea":"تعديل الفكرة"
+  "customer.ModifyingIdea":"تعديل الفكرة",
+  "customer.VisionTitle":"عنوان الرؤية",
+  "customer.Category":"الفئة",
+  "customer.VisionAdjustment":"تعديل الرؤية"
 }

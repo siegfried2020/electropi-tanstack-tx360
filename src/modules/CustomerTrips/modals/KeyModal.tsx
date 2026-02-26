@@ -102,7 +102,9 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
     }
     return (
       <Dialog open={open} onOpenChange={handleClose}>
-        <DialogContent className="sm:max-w-150 p-0 top-5 translate-y-10 bg-white [&>button]:hidden" style={{fontFamily:"IBMPlexSansArabic"}}>
+        <DialogContent className="sm:max-w-150 p-0 bg-white [&>button]:hidden
+             max-h-[90vh] flex flex-col
+             top-1/2 -translate-y-1/2" style={{fontFamily:"IBMPlexSansArabic"}}>
           {/* Header with custom styling */}
           <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
             <div className="flex items-center justify-between">
@@ -120,7 +122,7 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
           </DialogHeader>
   
           {/* Form */}
-          <form onSubmit={handleSubmit(onSubmitForm)}>
+          <form onSubmit={handleSubmit(onSubmitForm)} className="flex flex-col flex-1 overflow-hidden min-h-0">
             <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3">
               
               <div className='flex flex-col sm:flex-row items-center gap-3'>
@@ -199,7 +201,7 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
   
             </div>
             {/* Action Buttons */}
-            <DialogFooter className={`flex ${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'} gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end`}>
+            <DialogFooter className={`flex ${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'} shrink-0 gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end`}>
               <Button 
                 type={isRTL ? 'button' : 'submit'}
                 onClick={isRTL ? handleClose : undefined}

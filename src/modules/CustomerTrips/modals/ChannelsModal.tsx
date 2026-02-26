@@ -107,7 +107,9 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
     }
     return (
       <Dialog open={open} onOpenChange={handleClose}>
-        <DialogContent className="sm:max-w-[600px] p-0 top-5 translate-y-10 bg-white [&>button]:hidden" style={{fontFamily:"IBMPlexSansArabic"}}>
+        <DialogContent className="sm:max-w-150 p-0 bg-white [&>button]:hidden
+             max-h-[90vh] flex flex-col
+             top-1/2 -translate-y-1/2" style={{fontFamily:"IBMPlexSansArabic"}}>
           {/* Header with custom styling */}
           <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
             <div className="flex items-center justify-between">
@@ -125,8 +127,8 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
           </DialogHeader>
   
           {/* Form */}
-          <form onSubmit={handleSubmit(onSubmitForm)}>
-            <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3">
+          <form onSubmit={handleSubmit(onSubmitForm)} className='flex flex-col flex-1 overflow-hidden min-h-0'>
+            <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3 flex-1">
               
               <div>
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.NameStake'/>}</label>
@@ -140,7 +142,7 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
                 )}
               </div>
 
-              <div className='flex flex-row gap-x-5 items-center'>
+              <div className='flex flex-col sm:flex-row gap-x-5 items-center'>
                 <div className='w-full'>
                   <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Type'/>}</label>
                   <Input
