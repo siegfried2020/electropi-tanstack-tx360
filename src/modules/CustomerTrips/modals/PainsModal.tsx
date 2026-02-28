@@ -24,20 +24,13 @@ const PainSchema=()=>{
         .max(20, intl.formatMessage({id:'customer.MaxPersonName'})),
         Impact: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinAge'}))
-        .max(20, intl.formatMessage({id:'customer.MaxAge'})),
-        profession: z
+        .min(5, intl.formatMessage({id:'customer.MinImpact'}))
+        .max(20, intl.formatMessage({id:'customer.MaxImpact'})),
+        Danger: z
         .string()
-        .min(5, intl.formatMessage({id: "customer.MinProf"}))
-        .max(20, intl.formatMessage({id:"customer.Maxprof"})),
-        goals: z
-        .string()
-        .min(5,   intl.formatMessage({id:"customer.MinGoals"}))
-        .max(20,  intl.formatMessage({id:"customer.MaxGoals"})),
-        challenges: z
-        .string()
-        .min(5,  intl.formatMessage({id:"customer.MinChallenges"}))
-        .max(20, intl.formatMessage({id:"customer.MaxChallenges"})),
+        .min(5, intl.formatMessage({id: "customer.MinDanger"}))
+        .max(20, intl.formatMessage({id:"customer.MaxDanger"})),
+        
         description: z
         .string()
         .min(5,  intl.formatMessage({id:"customer.MinDescription"}))
@@ -51,9 +44,7 @@ const PainSchema=()=>{
 export type PainData = {
   Name: string;
   Impact: string;
-  profession:string;
-  goals:string;
-  challenges:string;
+  Danger:string;
   description:string;
 }
   interface PainModalProps {
@@ -81,9 +72,7 @@ function PainsModal({confirm, title, miniTitle, open, onClose, onSubmit }: PainM
       defaultValues: {
         Name: '',
         Impact: '',
-        profession:'',
-        goals:'',
-        challenges:'',
+        Danger:'',
         description:''
       }
     })
@@ -107,7 +96,9 @@ function PainsModal({confirm, title, miniTitle, open, onClose, onSubmit }: PainM
     }
     return (
       <Dialog open={open} onOpenChange={handleClose}>
-        <DialogContent className="sm:max-w-[600px] p-0 top-5 translate-y-10 bg-white [&>button]:hidden" style={{fontFamily:"IBMPlexSansArabic"}}>
+        <DialogContent className="sm:max-w-150 p-0 bg-white [&>button]:hidden
+             max-h-[90vh] flex flex-col
+             top-1/2 -translate-y-1/2" style={{fontFamily:"IBMPlexSansArabic"}}>
           {/* Header with custom styling */}
           <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
             <div className="flex items-end justify-between">
@@ -125,7 +116,7 @@ function PainsModal({confirm, title, miniTitle, open, onClose, onSubmit }: PainM
           </DialogHeader>
   
           {/* Form */}
-          <form onSubmit={handleSubmit(onSubmitForm)}>
+          <form onSubmit={handleSubmit(onSubmitForm)} className="flex flex-col flex-1 overflow-hidden min-h-0">
             <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3">
               
               <div>
@@ -140,27 +131,26 @@ function PainsModal({confirm, title, miniTitle, open, onClose, onSubmit }: PainM
                 )}
               </div>
 
-              
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Danger'/></label>
                 <Input
                   type="text"
-                  {...register('Impact')}
-                  className={errors.Impact? 'border-red-500' : ''}
+                  {...register('Danger')}
+                  className={errors.Danger? 'border-red-500' : ''}
                 />
-                {errors.Impact && (
-                  <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
+                {errors.Danger && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Danger.message}</p>
                 )}
               </div>
               
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
                   <Textarea
-                    {...register('profession')}
-                    className={`${errors.profession? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                    {...register('description')}
+                    className={`${errors.description? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
                   />
-                {errors.profession && (
-                  <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                {errors.description && (
+                  <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
                 )}
               </div>
 
@@ -168,11 +158,11 @@ function PainsModal({confirm, title, miniTitle, open, onClose, onSubmit }: PainM
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Impact'/>}</label>
                 <Input
                   type="text"
-                  {...register('challenges')}
-                  className={errors.challenges? 'border-red-500' : ''}
+                  {...register('Impact')}
+                  className={errors.Impact? 'border-red-500' : ''}
                 />
-                {errors.challenges && (
-                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                {errors.Impact && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
                 )}
               </div>
               
@@ -184,8 +174,8 @@ function PainsModal({confirm, title, miniTitle, open, onClose, onSubmit }: PainM
                 type={isRTL ? 'button' : 'submit'}
                 onClick={isRTL ? handleClose : undefined}
                 variant={'outline'}
-                className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-                // disabled={isSubmitting}
+                className={isRTL ? "" : "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold"}
+                disabled={isSubmitting}
               >
                 {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
               </Button>
@@ -194,7 +184,7 @@ function PainsModal({confirm, title, miniTitle, open, onClose, onSubmit }: PainM
                 onClick={isRTL ? undefined : handleClose}
                 variant="outline"
                 className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-                // disabled={isSubmitting}
+                disabled={isSubmitting}
               >
                 {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
               

@@ -23,24 +23,20 @@ const StakeholderSchema=()=>{
         .max(20, intl.formatMessage({id:'customer.MaxPersonName'})),
         Impact: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinAge'}))
-        .max(20, intl.formatMessage({id:'customer.MaxAge'})),
-        profession: z
+        .min(5, intl.formatMessage({id:'customer.MinImpact'}))
+        .max(20, intl.formatMessage({id:'customer.MaxImpact'})),
+        Interest: z
         .string()
-        .min(5, intl.formatMessage({id: "customer.MinProf"}))
-        .max(20, intl.formatMessage({id:"customer.Maxprof"})),
-        goals: z
+        .min(5, intl.formatMessage({id: "customer.MinInterest"}))
+        .max(20, intl.formatMessage({id:"customer.MaxInterest"})),
+        Role: z
         .string()
-        .min(5,   intl.formatMessage({id:"customer.MinGoals"}))
-        .max(20,  intl.formatMessage({id:"customer.MaxGoals"})),
-        challenges: z
+        .min(5,   intl.formatMessage({id:"customer.MinRole"}))
+        .max(20,  intl.formatMessage({id:"customer.MaxRole"})),
+        Comments: z
         .string()
-        .min(5,  intl.formatMessage({id:"customer.MinChallenges"}))
-        .max(20, intl.formatMessage({id:"customer.MaxChallenges"})),
-        description: z
-        .string()
-        .min(5,  intl.formatMessage({id:"customer.MinDescription"}))
-        .max(20, intl.formatMessage({id:"customer.MaxDescription"}))
+        .min(5,  intl.formatMessage({id:"customer.MinComments"}))
+        .max(20, intl.formatMessage({id:"customer.MaxComments"}))
         
       }),
       [intl]
@@ -49,11 +45,10 @@ const StakeholderSchema=()=>{
     
 export type StakeholdersData = {
   Name: string;
+  Role:string;
   Impact: string;
-  profession:string;
-  goals:string;
-  challenges:string;
-  description:string;
+  Interest:string;
+  Comments:string;
 }
   interface StakeholdersModalProps {
     confirm: React.ReactElement;
@@ -79,10 +74,10 @@ function StakeholdersModal({confirm, title,  open, onClose, onSubmit }: Stakehol
       defaultValues: {
         Name: '',
         Impact: '',
-        profession:'',
-        goals:'',
-        challenges:'',
-        description:''
+        Interest:'',
+        Role:'',
+        Comments:'',
+        
       }
     })
 
@@ -105,7 +100,9 @@ function StakeholdersModal({confirm, title,  open, onClose, onSubmit }: Stakehol
     }
     return (
       <Dialog open={open} onOpenChange={handleClose}>
-        <DialogContent className="sm:max-w-[600px] p-0 top-5 translate-y-10 bg-white [&>button]:hidden" style={{fontFamily:"IBMPlexSansArabic"}}>
+        <DialogContent className="sm:max-w-150 p-0 bg-white [&>button]:hidden
+             max-h-[90vh] flex flex-col
+             top-1/2 -translate-y-1/2" style={{fontFamily:"IBMPlexSansArabic"}}>
           {/* Header with custom styling */}
           <DialogHeader className="bg-emerald-500 px-6 py-4 rounded-t-lg">
             <div className="flex items-center justify-between">
@@ -123,7 +120,7 @@ function StakeholdersModal({confirm, title,  open, onClose, onSubmit }: Stakehol
           </DialogHeader>
   
           {/* Form */}
-          <form onSubmit={handleSubmit(onSubmitForm)}>
+          <form onSubmit={handleSubmit(onSubmitForm)} className="flex flex-col flex-1 overflow-hidden min-h-0">
             <div className="overflow-y-auto max-h-[65vh] space-y-4 pt-4 px-5 py-3">
               
               <div>
@@ -141,11 +138,11 @@ function StakeholdersModal({confirm, title,  open, onClose, onSubmit }: Stakehol
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Role'/></label>
                 <Textarea
-                  {...register('goals')}
-                  className={`${errors.goals? 'border-red-500' : ''} w-full resize-none rounded-xl`}
+                  {...register('Role')}
+                  className={`${errors.Role? 'border-red-500' : ''} w-full resize-none rounded-xl`}
                 />
-                {errors.goals && (
-                  <p className="text-red-500 text-sm mt-1">{errors.goals.message}</p>
+                {errors.Role && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Role.message}</p>
                 )}
               </div>
 
@@ -165,11 +162,11 @@ function StakeholdersModal({confirm, title,  open, onClose, onSubmit }: Stakehol
                   <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Interest'/></label>
                   <Input
                     type="text"
-                    {...register('profession')}
-                    className={errors.profession? 'border-red-500' : ''}
+                    {...register('Interest')}
+                    className={errors.Interest? 'border-red-500' : ''}
                   />
-                  {errors.profession && (
-                    <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                  {errors.Interest && (
+                    <p className="text-red-500 text-sm mt-1">{errors.Interest.message}</p>
                   )}
                 </div>
               </div>
@@ -177,24 +174,24 @@ function StakeholdersModal({confirm, title,  open, onClose, onSubmit }: Stakehol
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Comments'/>}</label>
                 <Textarea
-                  {...register('challenges')}
-                  className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none rounded-xl`}
+                  {...register('Comments')}
+                  className={`${errors.Comments? 'border-red-500' : ''} w-full resize-none rounded-xl`}
                 />
-                {errors.challenges && (
-                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                {errors.Comments && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Comments.message}</p>
                 )}
               </div>
               
   
             </div>
             {/* Action Buttons */}
-            <DialogFooter className={`flex ${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'} gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end`}>
+            <DialogFooter className={`flex ${isRTL?'max-md:flex-col-reverse':'max-md:flex-col'} shrink-0 gap-3 py-4 px-4 rounded-b-lg border bg-[rgba(249,250,251)] justify-end`}>
               <Button 
                 type={isRTL ? 'button' : 'submit'}
                 onClick={isRTL ? handleClose : undefined}
                 variant={'outline'}
-                className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-                // disabled={isSubmitting}
+                className={isRTL ? "" : "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold"}
+                disabled={isSubmitting}
               >
                 {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
               </Button>
@@ -203,7 +200,7 @@ function StakeholdersModal({confirm, title,  open, onClose, onSubmit }: Stakehol
                 onClick={isRTL ? undefined : handleClose}
                 variant="outline"
                 className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-                // disabled={isSubmitting}
+                disabled={isSubmitting}
               >
                 {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
               
