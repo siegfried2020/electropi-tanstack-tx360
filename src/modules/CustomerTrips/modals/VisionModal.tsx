@@ -17,30 +17,26 @@ const VisionsSchema=()=>{
     ()=>
       z.object({
         
-        Name: z
+        VisionTitle: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinPersonName'}))
-        .max(20, intl.formatMessage({id:'customer.MaxPersonName'})),
-        Impact: z
+        .min(5, intl.formatMessage({id:'customer.MinVisionTitle'}))
+        .max(20, intl.formatMessage({id:'customer.MaxVisionTitle'})),
+        Category: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinAge'}))
-        .max(20, intl.formatMessage({id:'customer.MaxAge'})),
-        profession: z
-        .string()
-        .min(5, intl.formatMessage({id: "customer.MinProf"}))
-        .max(20, intl.formatMessage({id:"customer.Maxprof"})),
-        goals: z
-        .string()
-        .min(5,   intl.formatMessage({id:"customer.MinGoals"}))
-        .max(20,  intl.formatMessage({id:"customer.MaxGoals"})),
-        challenges: z
-        .string()
-        .min(5,  intl.formatMessage({id:"customer.MinChallenges"}))
-        .max(20, intl.formatMessage({id:"customer.MaxChallenges"})),
+        .min(5, intl.formatMessage({id:'customer.MinCategory'}))
+        .max(20, intl.formatMessage({id:'customer.MaxCategory'})),
         description: z
         .string()
         .min(5,  intl.formatMessage({id:"customer.MinDescription"}))
-        .max(20, intl.formatMessage({id:"customer.MaxDescription"}))
+        .max(20, intl.formatMessage({id:"customer.MaxDescription"})),
+        ProposedProcedures: z
+        .string()
+        .min(5, intl.formatMessage({id:"customer.MinProposedProcedures"}))
+        .max(20,  intl.formatMessage({id:"customer.MaxProposedProcedures"})),
+        Source: z
+        .string()
+        .min(5,  intl.formatMessage({id:"customer.MinSource"}))
+        .max(20, intl.formatMessage({id:"customer.MaxSource"}))
         
       }),
       [intl]
@@ -48,12 +44,11 @@ const VisionsSchema=()=>{
   }
     
 export type VisionsData = {
-  Name: string;
-  Impact: string;
-  profession:string;
-  goals:string;
-  challenges:string;
+  VisionTitle: string;
+  Category: string;
   description:string;
+  ProposedProcedures:string;
+  Source:string;
 }
   interface VisionsModalProps {
     confirm: React.ReactElement;
@@ -75,12 +70,11 @@ function VisionModal({confirm, title, open, onClose, onSubmit }: VisionsModalPro
     } = useForm<VisionsData>({
       resolver: zodResolver(userSchema),
       defaultValues: {
-        Name: '',
-        Impact: '',
-        profession:'',
-        goals:'',
-        challenges:'',
-        description:''
+        VisionTitle: '',
+        Category: '',
+        description:'',
+        ProposedProcedures:'',
+        Source:''
       }
     })
 
@@ -129,11 +123,11 @@ function VisionModal({confirm, title, open, onClose, onSubmit }: VisionsModalPro
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.VisionTitle'/></label>
                 <Input
                   type="text"
-                  {...register('Name')}
-                  className={errors.Name? 'border-red-500' : ''}
+                  {...register('VisionTitle')}
+                  className={errors.VisionTitle? 'border-red-500' : ''}
                   />
-                {errors.Name && (
-                  <p className="text-red-500 text-sm mt-1">{errors.Name.message}</p>
+                {errors.VisionTitle && (
+                  <p className="text-red-500 text-sm mt-1">{errors.VisionTitle.message}</p>
                 )}
               </div>
   
@@ -143,32 +137,32 @@ function VisionModal({confirm, title, open, onClose, onSubmit }: VisionsModalPro
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Category'/></label>
                 <Input
                   type="text"
-                  {...register('Impact')}
-                  className={errors.Impact? 'border-red-500' : ''}
+                  {...register('Category')}
+                  className={errors.Category? 'border-red-500' : ''}
                 />
-                {errors.Impact && (
-                  <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
+                {errors.Category && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Category.message}</p>
                 )}
               </div>
 
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
                   <Textarea
-                    {...register('profession')}
-                    className={`${errors.profession? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                    {...register('description')}
+                    className={`${errors.description? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
                   />
-                {errors.profession && (
-                  <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                {errors.description && (
+                  <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
                 )}
               </div>
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.ProposedProcedure'/>}</label>
                 <Textarea
-                  {...register('challenges')}
-                  className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                  {...register('ProposedProcedures')}
+                  className={`${errors.ProposedProcedures? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
                 />
-                {errors.challenges && (
-                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                {errors.ProposedProcedures && (
+                  <p className="text-red-500 text-sm mt-1">{errors.ProposedProcedures.message}</p>
                 )}
               </div>
 
@@ -176,11 +170,11 @@ function VisionModal({confirm, title, open, onClose, onSubmit }: VisionsModalPro
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Source'/>}</label>
                 <Input
                   type='text'
-                  {...register('challenges')}
-                  className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                  {...register('Source')}
+                  className={`${errors.Source? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
                 />
-                {errors.challenges && (
-                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                {errors.Source && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Source.message}</p>
                 )}
               </div>
 
@@ -192,8 +186,8 @@ function VisionModal({confirm, title, open, onClose, onSubmit }: VisionsModalPro
                 type={isRTL ? 'button' : 'submit'}
                 onClick={isRTL ? handleClose : undefined}
                 variant={'outline'}
-                className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-                // disabled={isSubmitting}
+                className={isRTL ? "" : "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold"}
+                disabled={isSubmitting}
               >
                 {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
               </Button>
@@ -202,7 +196,7 @@ function VisionModal({confirm, title, open, onClose, onSubmit }: VisionsModalPro
                 onClick={isRTL ? undefined : handleClose}
                 variant="outline"
                 className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-                // disabled={isSubmitting}
+                disabled={isSubmitting}
               >
                 {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
               

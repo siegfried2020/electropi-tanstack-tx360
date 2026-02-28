@@ -21,22 +21,22 @@ const KeySchema=()=>{
         .string()
         .min(5, intl.formatMessage({id:'customer.MinPersonName'}))
         .max(20, intl.formatMessage({id:'customer.MaxPersonName'})),
-        Impact: z
+        Type: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinAge'}))
-        .max(20, intl.formatMessage({id:'customer.MaxAge'})),
-        profession: z
+        .min(5, intl.formatMessage({id:'customer.MinType'}))
+        .max(20, intl.formatMessage({id:'customer.MaxType'})),
+        PresentValue: z
         .string()
-        .min(5, intl.formatMessage({id: "customer.MinProf"}))
-        .max(20, intl.formatMessage({id:"customer.Maxprof"})),
-        goals: z
+        .min(5, intl.formatMessage({id: "customer.MinPresentValue"}))
+        .max(20, intl.formatMessage({id:"customer.MaxPresentValue"})),
+        TargetValue: z
         .string()
-        .min(5,   intl.formatMessage({id:"customer.MinGoals"}))
-        .max(20,  intl.formatMessage({id:"customer.MaxGoals"})),
-        challenges: z
+        .min(5, intl.formatMessage({id:"customer.MinTargetValue"}))
+        .max(20, intl.formatMessage({id:"customer.MaxTargetValue"})),
+        Trend: z
         .string()
-        .min(5,  intl.formatMessage({id:"customer.MinChallenges"}))
-        .max(20, intl.formatMessage({id:"customer.MaxChallenges"})),
+        .min(5,  intl.formatMessage({id:"customer.MinTrend"}))
+        .max(20, intl.formatMessage({id:"customer.MaxTrend"})),
         description: z
         .string()
         .min(5,  intl.formatMessage({id:"customer.MinDescription"}))
@@ -49,10 +49,10 @@ const KeySchema=()=>{
     
 export type KeyData = {
   Name: string;
-  Impact: string;
-  profession:string;
-  goals:string;
-  challenges:string;
+  Type: string;
+  PresentValue:string;
+  TargetValue:string;
+  Trend:string;
   description:string;
 }
   interface KeyModalProps {
@@ -76,10 +76,10 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
       resolver: zodResolver(userSchema),
       defaultValues: {
         Name: '',
-        Impact: '',
-        profession:'',
-        goals:'',
-        challenges:'',
+        Type: '',
+        PresentValue:'',
+        TargetValue:'',
+        Trend:'',
         description:''
       }
     })
@@ -142,11 +142,11 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
                   <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Type'/></label>
                   <Input
                     type="text"
-                    {...register('Impact')}
-                    className={errors.Impact? 'border-red-500' : ''}
+                    {...register('Type')}
+                    className={errors.Type? 'border-red-500' : ''}
                   />
-                  {errors.Impact && (
-                    <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
+                  {errors.Type && (
+                    <p className="text-red-500 text-sm mt-1">{errors.Type.message}</p>
                   )}
                 </div>
               </div>
@@ -155,22 +155,22 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
                   <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.PresentValue'/>}</label>
                   <Input
                     type="text"
-                    {...register('challenges')}
-                    className={errors.challenges? 'border-red-500' : ''}
+                    {...register('PresentValue')}
+                    className={errors.PresentValue? 'border-red-500' : ''}
                   />
-                  {errors.challenges && (
-                    <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                  {errors.PresentValue && (
+                    <p className="text-red-500 text-sm mt-1">{errors.PresentValue.message}</p>
                   )}
                 </div>
                 <div className='w-full'>
                   <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.TargetValue'/>}</label>
                   <Input
                     type="text"
-                    {...register('challenges')}
-                    className={errors.challenges? 'border-red-500' : ''}
+                    {...register('TargetValue')}
+                    className={errors.TargetValue? 'border-red-500' : ''}
                   />
-                  {errors.challenges && (
-                    <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                  {errors.TargetValue && (
+                    <p className="text-red-500 text-sm mt-1">{errors.TargetValue.message}</p>
                   )}
                 </div>
               </div>
@@ -179,22 +179,22 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Trend'/>}</label>
                 <Input
                   type="text"
-                  {...register('challenges')}
-                  className={errors.challenges? 'border-red-500' : ''}
+                  {...register('Trend')}
+                  className={errors.Trend? 'border-red-500' : ''}
                 />
-                {errors.challenges && (
-                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                {errors.Trend && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Trend.message}</p>
                 )}
               </div>
               
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
                   <Textarea
-                    {...register('profession')}
-                    className={`${errors.profession? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                    {...register('description')}
+                    className={`${errors.description? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
                   />
-                {errors.profession && (
-                  <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                {errors.description && (
+                  <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
                 )}
               </div>
 
@@ -206,8 +206,8 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
                 type={isRTL ? 'button' : 'submit'}
                 onClick={isRTL ? handleClose : undefined}
                 variant={'outline'}
-                className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-                // disabled={isSubmitting}
+                className={isRTL ? "" : "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold"}
+                disabled={isSubmitting}
               >
                 {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
               </Button>
@@ -216,7 +216,7 @@ function KeyModal({confirm, title, open, onClose, onSubmit }: KeyModalProps) {
                 onClick={isRTL ? undefined : handleClose}
                 variant="outline"
                 className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-                // disabled={isSubmitting}
+                disabled={isSubmitting}
               >
                 {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
               

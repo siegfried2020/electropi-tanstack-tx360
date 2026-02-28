@@ -17,28 +17,20 @@ const IdeasSchema=()=>{
     ()=>
       z.object({
         
-        Name: z
+        IdeaTitle: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinPersonName'}))
-        .max(20, intl.formatMessage({id:'customer.MaxPersonName'})),
-        Impact: z
+        .min(5, intl.formatMessage({id:'customer.MinIdeaTitle'}))
+        .max(20, intl.formatMessage({id:'customer.MaxIdeaTitle'})),
+        ExpectedImpact: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinAge'}))
-        .max(20, intl.formatMessage({id:'customer.MaxAge'})),
-        profession: z
+        .min(5, intl.formatMessage({id:'customer.MinExpectedImpact'}))
+        .max(20, intl.formatMessage({id:'customer.MaxExpectedImpact'})),
+        Priority: z
         .string()
-        .min(5, intl.formatMessage({id: "customer.MinProf"}))
-        .max(20, intl.formatMessage({id:"customer.Maxprof"})),
-        goals: z
-        .string()
-        .min(5,   intl.formatMessage({id:"customer.MinGoals"}))
-        .max(20,  intl.formatMessage({id:"customer.MaxGoals"})),
-        challenges: z
-        .string()
-        .min(5,  intl.formatMessage({id:"customer.MinChallenges"}))
-        .max(20, intl.formatMessage({id:"customer.MaxChallenges"})),
+        .min(5,   intl.formatMessage({id:"customer.MinPriority"}))
+        .max(20,  intl.formatMessage({id:"customer.MaxPriority"})),
         description: z
-        .string()
+        .string() 
         .min(5,  intl.formatMessage({id:"customer.MinDescription"}))
         .max(20, intl.formatMessage({id:"customer.MaxDescription"}))
         
@@ -48,11 +40,9 @@ const IdeasSchema=()=>{
   }
     
 export type IdeasData = {
-  Name: string;
-  Impact: string;
-  profession:string;
-  goals:string;
-  challenges:string;
+  IdeaTitle: string;
+  ExpectedImpact: string;
+  Priority:string;
   description:string;
 }
   interface IdeasModalProps {
@@ -74,11 +64,9 @@ function IdeasModal({confirm, title, open, onClose, onSubmit }: IdeasModalProps)
     } = useForm<IdeasData>({
       resolver: zodResolver(userSchema),
       defaultValues: {
-        Name: '',
-        Impact: '',
-        profession:'',
-        goals:'',
-        challenges:'',
+        IdeaTitle: '',
+        Priority:'',
+        ExpectedImpact: '',
         description:''
       }
     })
@@ -128,11 +116,11 @@ function IdeasModal({confirm, title, open, onClose, onSubmit }: IdeasModalProps)
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.TitleIdea'/></label>
                 <Input
                   type="text"
-                  {...register('Name')}
-                  className={errors.Name? 'border-red-500' : ''}
+                  {...register('IdeaTitle')}
+                  className={errors.IdeaTitle? 'border-red-500' : ''}
                   />
-                {errors.Name && (
-                  <p className="text-red-500 text-sm mt-1">{errors.Name.message}</p>
+                {errors.IdeaTitle && (
+                  <p className="text-red-500 text-sm mt-1">{errors.IdeaTitle.message}</p>
                 )}
               </div>
 
@@ -140,32 +128,32 @@ function IdeasModal({confirm, title, open, onClose, onSubmit }: IdeasModalProps)
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Priority'/></label>
                 <Input
                   type="text"
-                  {...register('Impact')}
-                  className={errors.Impact? 'border-red-500' : ''}
+                  {...register('Priority')}
+                  className={errors.Priority? 'border-red-500' : ''}
                 />
-                {errors.Impact && (
-                  <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
+                {errors.Priority && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Priority.message}</p>
                 )}
               </div>
 
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Description'/></label>
                   <Textarea
-                    {...register('profession')}
-                    className={`${errors.profession? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                    {...register('description')}
+                    className={`${errors.description? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
                   />
-                {errors.profession && (
-                  <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                {errors.description && (
+                  <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>
                 )}
               </div>
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.ExpectedImpact'/>}</label>
                 <Textarea
-                  {...register('challenges')}
-                  className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
+                  {...register('ExpectedImpact')}
+                  className={`${errors.ExpectedImpact? 'border-red-500' : ''} w-full resize-none  rounded-xl`}
                 />
-                {errors.challenges && (
-                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                {errors.ExpectedImpact && (
+                  <p className="text-red-500 text-sm mt-1">{errors.ExpectedImpact.message}</p>
                 )}
               </div>
               
@@ -178,8 +166,8 @@ function IdeasModal({confirm, title, open, onClose, onSubmit }: IdeasModalProps)
                 type={isRTL ? 'button' : 'submit'}
                 onClick={isRTL ? handleClose : undefined}
                 variant={'outline'}
-                className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-                // disabled={isSubmitting}
+                className={isRTL ? "" : "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold"}
+                disabled={isSubmitting}
               >
                 {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
               </Button>
@@ -188,7 +176,7 @@ function IdeasModal({confirm, title, open, onClose, onSubmit }: IdeasModalProps)
                 onClick={isRTL ? undefined : handleClose}
                 variant="outline"
                 className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-                // disabled={isSubmitting}
+                disabled={isSubmitting}
               >
                 {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
               

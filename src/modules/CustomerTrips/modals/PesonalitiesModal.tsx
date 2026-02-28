@@ -213,8 +213,8 @@ function PesonalitiesModal({confirm, title, miniTitle, open, onClose, onSubmit }
               type={isRTL ? 'button' : 'submit'}
               onClick={isRTL ? handleClose : undefined}
               variant={'outline'}
-              className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-              // disabled={isSubmitting}
+              className={isRTL ? "" : "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold"}
+              disabled={isSubmitting}
             >
               {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
             </Button>
@@ -223,7 +223,7 @@ function PesonalitiesModal({confirm, title, miniTitle, open, onClose, onSubmit }
               onClick={isRTL ? undefined : handleClose}
               variant="outline"
               className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-              // disabled={isSubmitting}
+              disabled={isSubmitting}
             >
               {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
             

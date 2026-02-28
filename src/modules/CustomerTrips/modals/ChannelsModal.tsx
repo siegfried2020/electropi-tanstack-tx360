@@ -22,26 +22,18 @@ const ChannelsSchema=()=>{
         .string()
         .min(5, intl.formatMessage({id:'customer.MinPersonName'}))
         .max(20, intl.formatMessage({id:'customer.MaxPersonName'})),
-        Impact: z
+        Type: z
         .string()
-        .min(5, intl.formatMessage({id:'customer.MinAge'}))
-        .max(20, intl.formatMessage({id:'customer.MaxAge'})),
-        profession: z
+        .min(5, intl.formatMessage({id:'customer.MinType'}))
+        .max(20, intl.formatMessage({id:'customer.MaxType'})),
+        Relationship: z
         .string()
-        .min(5, intl.formatMessage({id: "customer.MinProf"}))
-        .max(20, intl.formatMessage({id:"customer.Maxprof"})),
-        goals: z
+        .min(5, intl.formatMessage({id: "customer.MinRelationship"}))
+        .max(20, intl.formatMessage({id:"customer.MaxRelationship"})),
+        Description: z
         .string()
-        .min(5,   intl.formatMessage({id:"customer.MinGoals"}))
-        .max(20,  intl.formatMessage({id:"customer.MaxGoals"})),
-        challenges: z
-        .string()
-        .min(5,  intl.formatMessage({id:"customer.MinChallenges"}))
-        .max(20, intl.formatMessage({id:"customer.MaxChallenges"})),
-        description: z
-        .string()
-        .min(5,  intl.formatMessage({id:"customer.MinDescription"}))
-        .max(20, intl.formatMessage({id:"customer.MaxDescription"}))
+        .min(5,   intl.formatMessage({id:"customer.MinDescription"}))
+        .max(20,  intl.formatMessage({id:"customer.MaxDescription"}))
         
       }),
       [intl]
@@ -50,11 +42,9 @@ const ChannelsSchema=()=>{
     
 export type ChannelsData = {
   Name: string;
-  Impact: string;
-  profession:string;
-  goals:string;
-  challenges:string;
-  description:string;
+  Type: string;
+  Relationship:string;
+  Description:string;
 }
   interface ChannelsModalProps {
     confirm: React.ReactElement;
@@ -80,15 +70,13 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
       resolver: zodResolver(userSchema),
       defaultValues: {
         Name: '',
-        Impact: '',
-        profession:'',
-        goals:'',
-        challenges:'',
-        description:''
+        Type: '',
+        Relationship:'',
+        Description:''
       }
     })
 
-    const roleValue = watch('Impact');
+    const roleValue = watch('Type');
     
     const onSubmitForm = async (data: ChannelsData) => {
       try{
@@ -147,22 +135,22 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
                   <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Type'/>}</label>
                   <Input
                     type="text"
-                    {...register('Impact')}
-                    className={errors.Impact? 'border-red-500' : ''}
+                    {...register('Type')}
+                    className={errors.Type? 'border-red-500' : ''}
                   />
-                  {errors.Impact && (
-                    <p className="text-red-500 text-sm mt-1">{errors.Impact.message}</p>
+                  {errors.Type && (
+                    <p className="text-red-500 text-sm mt-1">{errors.Type.message}</p>
                   )}
                 </div>
                 <div className='w-full'>
                   <label className="block text-sm font-bold mb-2"><FormattedMessage id='customer.Relationship'/></label>
                   <Input
                     type="text"
-                    {...register('profession')}
-                    className={errors.profession? 'border-red-500' : ''}
+                    {...register('Relationship')}
+                    className={errors.Relationship? 'border-red-500' : ''}
                   />
-                  {errors.profession && (
-                    <p className="text-red-500 text-sm mt-1">{errors.profession.message}</p>
+                  {errors.Relationship && (
+                    <p className="text-red-500 text-sm mt-1">{errors.Relationship.message}</p>
                   )}
                 </div>
               </div>
@@ -170,11 +158,11 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
               <div className='w-full'>
                 <label className="block text-sm font-bold mb-2">{<FormattedMessage id='customer.Description'/>}</label>
                 <Textarea
-                  {...register('challenges')}
-                  className={`${errors.challenges? 'border-red-500' : ''} w-full resize-none rounded-xl`}
+                  {...register('Description')}
+                  className={`${errors.Description? 'border-red-500' : ''} w-full resize-none rounded-xl`}
                 />
-                {errors.challenges && (
-                  <p className="text-red-500 text-sm mt-1">{errors.challenges.message}</p>
+                {errors.Description && (
+                  <p className="text-red-500 text-sm mt-1">{errors.Description.message}</p>
                 )}
               </div>
               
@@ -187,7 +175,7 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
                 onClick={isRTL ? handleClose : undefined}
                 variant={'outline'}
                 className={isRTL ? "" : "bg-emerald-500 text-white hover:bg-emerald-600 font-bold"}
-                // disabled={isSubmitting}
+                disabled={isSubmitting}
               >
                 {isRTL?<FormattedMessage id='users.Cancel'/>:confirm}
               </Button>
@@ -196,7 +184,7 @@ function ChannelsModal({confirm, title, miniTitle, open, onClose, onSubmit }: Ch
                 onClick={isRTL ? undefined : handleClose}
                 variant="outline"
                 className={isRTL ? "bg-emerald-500 text-white hover:text-white hover:bg-emerald-600 font-bold" : ''}
-                // disabled={isSubmitting}
+                disabled={isSubmitting}
               >
                 {isRTL?confirm:<FormattedMessage id='users.Cancel'/>}
               
