@@ -7,6 +7,7 @@ import React, { useState } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl';
 import type { IdeasData } from '../modals/IdeasModal';
 import IdeasModal from '../modals/IdeasModal';
+import { Link } from 'react-router-dom';
 
 interface KeyList{
   id:number;
@@ -49,18 +50,23 @@ function CustomerIdeas() {
 
   return (
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
-      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Ideas'/></h5>
+      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'>
+        <Link to={'/customer-Trip'} className='text-[rgba(113,113,130,1)] hover:text-[rgb(99,99,103)]'>
+          <FormattedMessage id='customer.CustomerJourney2'/>
+        </Link>{isRTL?" < ":" > "}<FormattedMessage id='customer.Ideas'/></h5>
       
       <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] flex items-start max-sm:flex-col max-sm:gap-y-5 sm:justify-between sm:items-center'>
         <div className='flex flex-col gap-y-2'>
           <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
-            {isRTL?" > ":" < "} 
+            <Link to={'/customer-Trip'}>{isRTL?" < ":" < "}</Link> 
             <Lightbulb className='w-6 h-6 md:w-8 md:h-8 text-[rgba(0,207,138,1)]'/><FormattedMessage id='customer.Ideas'/>
           </h1>
           <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[14px] lg:text-[16px]'><FormattedMessage id='customer.IdeasAndImprovements'/></p>
         </div>
 
-        <button onClick={()=>setIsIdeasOpen(true)} className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
+        <button onClick={()=>setIsIdeasOpen(true)} className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} 
+        text-[12px] md:text-[14px] justify-between items-center xl:transition-all xl:duration-200
+        hover:from-[rgb(27,134,98)] hover:to-[rgb(20,135,97)] hover:to-50% cursor-pointer
         px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}> 
           <FormattedMessage id='customer.AddIdea'/> <Plus className='w-4 h-4'/>
         </button>
@@ -115,7 +121,7 @@ function CustomerIdeas() {
         }
         
         
-        <Card onClick={()=>setIsIdeasOpen(true)} className={'flex flex-col border-2 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]'}>
+        <Card onClick={()=>setIsIdeasOpen(true)} className={`flex flex-col border-2 cursor-pointer xl:hover:bg-[rgba(238,255,238,0.41)] xl:transition-all xl:duration-200 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]`}>
           {/* Icon */}
           <div className=" rounded-full bg-[rgba(0,207,138,0.1)] p-4">
             <Plus className="h-6 w-6 text-[rgb(0,207,138)]" />
