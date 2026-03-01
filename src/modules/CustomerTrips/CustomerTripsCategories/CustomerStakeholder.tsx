@@ -6,6 +6,7 @@ import { Copy, Edit, Eye, Plus, Trash2, User, Users } from 'lucide-react';
 import React, { useState } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl';
 import StakeholdersModal, { type StakeholdersData } from '../modals/StakeholdersModal';
+import { Link } from 'react-router-dom';
 
 function CustomerStakeholder() {
   const { locale } = useLocale();
@@ -19,18 +20,26 @@ function CustomerStakeholder() {
     }
   return (
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
-      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Stakeholders'/></h5>
+      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'>
+        <Link to={'/customer-Trip'} className='text-[rgba(113,113,130,1)] hover:text-[rgb(99,99,103)]'>
+          <FormattedMessage id='customer.CustomerJourney2'/>
+        </Link>
+        {isRTL?" < ":" > "}<FormattedMessage id='customer.Stakeholders'/>
+      </h5>
       
-      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2 md:px-6 py-6 rounded-[10px] flex items-start max-sm:flex-col max-sm:gap-y-5 sm:justify-between sm:items-center'>
+      <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2 
+        md:px-6 py-6 rounded-[10px] flex items-start max-sm:flex-col max-sm:gap-y-5 sm:justify-between sm:items-center'>
         <div className='flex flex-col gap-y-2'>
           <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
-            {isRTL?" < ":" > "} 
+            <Link to={'/customer-Trip'}>{isRTL?" < ":" < "}</Link> 
             <Users className='text-[rgb(0,207,138)] rtl:mr-2 w-9 h-9'/><FormattedMessage id='customer.Stakeholders'/>
           </h1>
           <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[16px]'><FormattedMessage id='customer.ManageStakeholders'/></p>
         </div>
 
-        <button onClick={()=>setIsStakeholdersOpen(true)} className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
+        <button onClick={()=>setIsStakeholdersOpen(true)} className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} 
+        text-[12px] md:text-[14px] justify-between items-center xl:transition-all xl:duration-200 
+        hover:from-[rgb(27,134,98)] hover:to-[rgb(20,135,97)] hover:to-50% cursor-pointer
         px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}> 
           <FormattedMessage id='customer.AddingStakeholder'/> <Plus className='w-4 h-4'/>
         </button>
@@ -41,7 +50,7 @@ function CustomerStakeholder() {
         
         <Card className='flex flex-col gap-y-5 overflow-hidden group relative
             border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 px-5 pt-10'>
-          <CardTitle className='flex gap-x-5 items-center justify-between'>
+          <CardTitle className='flex gap-x-5 items-center'>
             <div className='rounded-full p-2 text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%'><Users/></div>
             <h4 className='text-[rgba(3,31,51,1)] text-[18px]'><FormattedMessage id='customer.MarketingTeam'/></h4>
           </CardTitle>
@@ -74,7 +83,8 @@ function CustomerStakeholder() {
         </Card>
         
         
-        <Card onClick={()=>setIsStakeholdersOpen(true)} className={'flex flex-col border-2 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]'}>
+        <Card onClick={()=>setIsStakeholdersOpen(true)} className={`flex flex-col border-2 cursor-pointer xl:hover:bg-[rgba(238,255,238,0.41)] 
+          xl:transition-all xl:duration-200 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]`}>
           {/* Icon */}
           <div className=" rounded-full bg-[rgba(0,207,138,0.1)] p-4">
             <Plus className="h-6 w-6 text-[rgb(0,207,138)]" />

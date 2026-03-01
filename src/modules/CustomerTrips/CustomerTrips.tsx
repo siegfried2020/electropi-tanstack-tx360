@@ -26,42 +26,42 @@ interface gridCustomer{
 
 const Customer:gridCustomer[]=[
   { id:1,
-    logo:<User className='w-6 h-6 md:w-8 md:h-8'/>,
+    logo:<User className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Personality'/>,
     link:"/Customer-Trip/CustomerPersonalities",
     description:<FormattedMessage id='customer.Patterns'/>
   },
   
   { id:2,
-    logo:<Users className='w-6 h-6 md:w-8 md:h-8'/>,
+    logo:<Users className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Stakeholders'/>,
     link:"/Customer-Trip/Stakeholders",
     description:<FormattedMessage id='customer.ManageStakeholders'/>
   },
   
   { id:3,
-    logo:<Radio className='w-6 h-6 md:w-8 md:h-8'/>,
+    logo:<Radio className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Channels'/>,
     link:"/Customer-Trip/Channels",
     description:<FormattedMessage id='customer.Communication'/>
   },
   
   { id:4,
-    logo:<CircleAlert className='w-6 h-6 md:w-8 md:h-8'/>,
+    logo:<CircleAlert className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Pain'/>,
     link:"/Customer-Trip/PainPoints",
     description:<FormattedMessage id='customer.Identifying'/>
   },
   
   { id:5,
-    logo:<Target className='w-6 h-6 md:w-8 md:h-8'/>,
+    logo:<Target className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.KeyPerformance'/>,
     link:"/Customer-Trip/keyPerformance",
     description:<FormattedMessage id='customer.Measuring'/>
   },
   
   { id:6,
-    logo:<Lightbulb className='w-6 h-6 md:w-8 md:h-8'/>,
+    logo:<Lightbulb className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Ideas'/>,
     link:"/Customer-Trip/Ideas",
     description:<FormattedMessage id='customer.IdeasAndImprovements'/>
@@ -122,7 +122,7 @@ function CustomerTrips() {
   const isRTL = locale === 'ar';
   const intl = useIntl();
   return (
-    <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen'>
+    <div className='px-5 pt-7 bg-[rgba(249,250,251)] min-h-screen'>
       <h5><FormattedMessage id='customer.CustomerJourney'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.CustomerJourney2'/></h5>
       
       <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-6 py-6 rounded-[10px]'>
@@ -134,20 +134,20 @@ function CustomerTrips() {
         <ProgressBar percentage={25} showArrow={true} animated={true} rgba={"rgba(0, 207, 138)"} rgbaSec={"rgba(0, 232, 155)"}/>
       </div>
       
-      <div className='my-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-5' style={{fontFamily:"IBMPlexSansArabic"}}>
+      <div className='my-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8' style={{fontFamily:"IBMPlexSansArabic"}}>
         { Customer.map((customer)=>(
-          <div key={customer.id} className='bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-6 pt-2 pb-5 rounded-[10px]'> 
-            <div className='flex flex-row items-center gap-x-3'>
+          <div key={customer.id} className='bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-6 pt-4 pb-2 flex flex-col items-start justify-between rounded-[10px]'> 
+            <div className='flex flex-row items-start justify-items-start gap-x-5 mb-3'>
                 
-                <div className='bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50% text-white p-1 md:p-2 rounded-[10px]'>
-                  {customer.logo}
-                </div>
-                <div>
-                  <h3 className='text-[14px] md:text-[16px] lg:text-[18px]' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{customer.title}</h3>
-                  <h4 className='text-[12px] md:text-[14px] lg:text-[15px] text-[rgba(74,85,101)]'>{customer.description}</h4>
-                </div>
+              <div className='bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] mt-2 to-50% text-white p-1 md:p-2 rounded-[10px]'>
+                {customer.logo}
+              </div>
+              <div className='flex flex-col gap-y-2 justify-items-start mt-0'>
+                <h3 className='text-[14px] md:text-[16px] lg:text-[18px]' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{customer.title}</h3>
+                <h4 className='text-[12px] md:text-[12px] lg:text-[14px] text-[rgba(74,85,101)]'>{customer.description}</h4>
+              </div>
             </div>
-            <Link to={customer.link} className='text-[rgba(0,207,138)] mt-3'>
+            <Link to={customer.link} className='text-[rgba(0,207,138)] mt-auto'>
               <FormattedMessage id='customer.Viewdetails'/>  
             </Link>
           </div>

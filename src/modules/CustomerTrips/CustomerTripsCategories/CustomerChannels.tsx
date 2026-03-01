@@ -10,6 +10,7 @@ import "../../../assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.tt
 import { map } from 'zod';
 import type { ChannelsData } from '../modals/ChannelsModal';
 import ChannelsModal from '../modals/ChannelsModal';
+import { Link } from 'react-router-dom';
 
 interface ChannelsList{
   id:number;
@@ -61,19 +62,24 @@ function CustomerChannels() {
 
   return (
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
-      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'><FormattedMessage id='customer.CustomerJourney2'/>{isRTL?" < ":" > "}<FormattedMessage id='customer.Channels'/></h5>
+      <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'>
+        <Link to={'/customer-Trip'} className='text-[rgba(113,113,130,1)] hover:text-[rgb(99,99,103)]'>
+          <FormattedMessage id='customer.CustomerJourney2'/>
+        </Link>{isRTL?" < ":" > "}<FormattedMessage id='customer.Channels'/></h5>
       
       <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] items-start flex max-sm:flex-col max-sm:gap-y-5 sm:justify-between sm:items-center'>
         <div className='flex flex-col gap-y-2'>
           <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
-            {isRTL?" < ":" > "} 
+            <Link to={'/customer-Trip'}>{isRTL?" < ":" < "}</Link>
             <Radio className='w-6 h-6 md:w-8 md:h-8 text-[rgba(0,207,138)]'/><FormattedMessage id='customer.Channels'/>
           </h1>
           <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[14px] lg:text-[16px]'><FormattedMessage id='customer.Communication'/></p>
         </div>
 
-        <button onClick={()=>setIsChannelssOpen(true)} className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} text-[12px] md:text-[14px] justify-between items-center 
-        px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}> 
+        <button onClick={()=>setIsChannelssOpen(true)} className={`p-2 flex ${isRTL ? 'flex-row-reverse':"flex-row"} 
+          text-[12px] md:text-[14px] justify-between items-center xl:transition-all xl:duration-200
+        hover:from-[rgb(27,134,98)] hover:to-[rgb(20,135,97)] hover:to-50% cursor-pointer 
+          px-4 rounded-xl text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%`} style={{fontFamily:"IBMPlexSansArabicSemiBold"}}> 
           <FormattedMessage id='customer.AddChannel'/> <Plus className='w-4 h-4'/>
         </button>
 
@@ -83,42 +89,41 @@ function CustomerChannels() {
         
         {channelsList.map((channels)=>(
           <Card className='flex flex-col gap-y-5 overflow-hidden group relative
-              border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-10' key={channels.id}>
+          border-[rgba(229,231,235)] rounded-xl bg-[rgba(255,255,255)] p-4 pt-10' key={channels.id}
+          >
                 
-                <CardTitle className='flex gap-x-5 items-center justify-between'>
-                  <div className='rounded-full p-2 text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%'>{channels.logo}</div>
-                  <h4 className='text-[rgba(3,31,51,1)] text-[18px]' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{channels.title}</h4>
-                </CardTitle>
-
-                <CardDescription className='flex flex-col items-start gap-5'>
-                  <div className='flex flex-col items-start'>
-                    <h4 className={`${channels.statusTextColor} ${channels.statusBGColor} flex text-[16px] rounded-3xl px-3 py-1`} style={{fontFamily:"IBMPlexSansArabicMedium"}}>{channels.status}</h4>
-                    <p className='text-[16px]'>{channels.description}</p>
-                  </div>
-                  
-                
-                </CardDescription>
-
-                <CardFooter className='border-t gap-2 border-[rgba(243,244,246)] mt-2 flex max-xl:flex-col p-4'>
-                  <Button className='w-full font-semibold xl:group-hover:w-auto xl:group-hover:min-w-[200px] text-[rgba(54,65,83,1)] 
-                    max-md:text-[12px] hover:text-white flex items-center justify-center  hover:bg-[rgba(0,207,138,1)] bg-[rgba(243,246,246)] 
-                    p-3 rounded-xl xl:transition-all xl:duration-500 xl:ease-in-out' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
-                    <Eye/><FormattedMessage id='customer.Offer'/>
-                  </Button>
-                  <div className='flex gap-2 xl:opacity-0 xl:translate-x-4 xl:group-hover:opacity-100 xl:group-hover:translate-x-0 xl:transition-all xl:duration-200 xl:ease-in-out'>
-                    <Button onClick={()=>setIsChannelssEditOpen(true)} className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Edit/></Button>
-                    <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Copy/></Button>
-                    <Button className='bg-[rgba(254,242,242)] hover:bg-[#9d030b] p-3 rounded-xl'><Trash2 className='text-[rgba(231,0,11,1)]'/></Button>    
-                  </div>
-                        
-                </CardFooter>
+            <CardTitle className='flex gap-x-5 items-center'>
+              <div className='rounded-full p-2 text-white bg-linear-to-b from-[rgba(0,207,138)] to-[rgba(0,165,110)] to-50%'>{channels.logo}</div>
+              <h4 className='text-[rgba(3,31,51,1)] text-[18px]' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>{channels.title}</h4>
+            </CardTitle>
+            <CardDescription className='flex flex-col items-start'>
+              <div className='flex flex-col items-start gap-5'>
+                <h4 className={`${channels.statusTextColor} ${channels.statusBGColor} flex text-[16px] rounded-3xl px-3 py-1`} style={{fontFamily:"IBMPlexSansArabicMedium"}}>{channels.status}</h4>
+                <p className='text-[16px]'>{channels.description}</p>
+              </div>
+              
+            
+            </CardDescription>
+            <CardFooter className='border-t gap-2 border-[rgba(243,244,246)] mt-2 flex max-xl:flex-col p-4'>
+              <Button className='w-full font-semibold xl:group-hover:w-auto xl:group-hover:min-w-[200px] text-[rgba(54,65,83,1)] 
+                max-md:text-[12px] hover:text-white flex items-center justify-center  hover:bg-[rgba(0,207,138,1)] bg-[rgba(243,246,246)] 
+                p-3 rounded-xl xl:transition-all xl:duration-500 xl:ease-in-out' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
+                <Eye/><FormattedMessage id='customer.Offer'/>
+              </Button>
+              <div className='flex gap-2 xl:opacity-0 xl:translate-x-4 xl:group-hover:opacity-100 xl:group-hover:translate-x-0 xl:transition-all xl:duration-200 xl:ease-in-out'>
+                <Button onClick={()=>setIsChannelssEditOpen(true)} className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Edit/></Button>
+                <Button className='bg-[rgba(243,246,246)] text-[rgba(54,65,83,1)] hover:text-white p-3 rounded-xl'><Copy/></Button>
+                <Button className='bg-[rgba(254,242,242)] hover:bg-[#9d030b] p-3 rounded-xl'><Trash2 className='text-[rgba(231,0,11,1)]'/></Button>    
+              </div>
+                    
+            </CardFooter>
               
           </Card>
-            ))
-          }
+        ))}
         
         
-        <Card onClick={()=>setIsChannelssOpen(true)} className={'flex flex-col border-2 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]'}>
+        <Card onClick={()=>setIsChannelssOpen(true)} className={`flex flex-col cursor-pointer xl:hover:bg-[rgba(238,255,238,0.41)] 
+          xl:transition-all xl:duration-200 border-2 border-[rgb(0,207,138)] items-center justify-center py-5 min-h-[320px]`}>
           {/* Icon */}
           <div className=" rounded-full bg-[rgba(0,207,138,0.1)] p-4">
             <Plus className="h-6 w-6 text-[rgb(0,207,138)]" />
