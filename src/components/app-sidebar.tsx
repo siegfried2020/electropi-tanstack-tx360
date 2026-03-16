@@ -26,7 +26,7 @@ import { Button } from "./ui/button"
 import { useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { useLocale } from "@/i18n/intlProviderWrapper"
-import { Link } from "react-router-dom"
+import { Link } from "@tanstack/react-router"
 import { ErrorBoundary } from 'react-error-boundary';
 
 function ErrorFallback({ error, resetErrorBoundary }: any) {
@@ -62,12 +62,12 @@ const menuItems = [
   {
     title: "sidebar.UserManagement",
     icon: Users,
-    url: "/users",
+    url: "/Users",
   },
   {
     title: "sidebar.Customer",
     icon: MdOutlineRoute,
-    url: "/Customer-Trip",
+    url: "/CustomerTrips",
   },
   {
     title: "sidebar.Integration",

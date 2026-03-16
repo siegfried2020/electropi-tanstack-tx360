@@ -10,7 +10,7 @@ import "../../../assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.tt
 import { map } from 'zod';
 import type { ChannelsData } from '../modals/ChannelsModal';
 import ChannelsModal from '../modals/ChannelsModal';
-import { Link } from 'react-router-dom';
+import { Link } from '@tanstack/react-router';
 
 interface ChannelsList{
   id:number;
@@ -63,14 +63,14 @@ function CustomerChannels() {
   return (
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
       <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'>
-        <Link to={'/customer-Trip'} className='text-[rgba(113,113,130,1)] hover:text-[rgb(99,99,103)]'>
+        <Link to={'/CustomerTrips'} className='text-[rgba(113,113,130,1)] hover:text-[rgb(99,99,103)]'>
           <FormattedMessage id='customer.CustomerJourney2'/>
         </Link>{isRTL?" < ":" > "}<FormattedMessage id='customer.Channels'/></h5>
       
       <div className='my-5 bg-[rgba(255,255,255)] border border-[rgba(229,231,235)] px-2  md:px-6 py-6 rounded-[10px] items-start flex max-sm:flex-col max-sm:gap-y-5 sm:justify-between sm:items-center'>
         <div className='flex flex-col gap-y-2'>
           <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
-            <Link to={'/customer-Trip'}>{isRTL?" < ":" < "}</Link>
+            <Link to={'/CustomerTrips'}>{isRTL?" < ":" < "}</Link>
             <Radio className='w-6 h-6 md:w-8 md:h-8 text-[rgba(0,207,138)]'/><FormattedMessage id='customer.Channels'/>
           </h1>
           <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[14px] lg:text-[16px]'><FormattedMessage id='customer.Communication'/></p>

@@ -1,0 +1,7 @@
+import CustomerVisions from '@/modules/CustomerTrips/CustomerTripsCategories/CustomerVisions'
+import UserDetails from '@/modules/Users/UserDetails'
+import { createFileRoute } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/CustomerTrips/CustomerTripsCategories/CustomerVisions/')({
+  component: CustomerVisions,
+})

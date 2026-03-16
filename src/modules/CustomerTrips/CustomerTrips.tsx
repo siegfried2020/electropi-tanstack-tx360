@@ -6,7 +6,7 @@ import { FormattedMessage, useIntl } from 'react-intl'
 import "../../index.css";
 import "../../assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Regular.ttf";
 import "../../assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-SemiBold.ttf";
-import { Link } from 'react-router-dom';
+import { Link } from '@tanstack/react-router';
 interface ProgressBarProps {
   percentage: number;
   showArrow?: boolean;
@@ -28,49 +28,49 @@ const Customer:gridCustomer[]=[
   { id:1,
     logo:<User className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Personality'/>,
-    link:"/Customer-Trip/CustomerPersonalities",
+    link:"/CustomerTrips/CustomerTripsCategories/CustomerPersonalities/",
     description:<FormattedMessage id='customer.Patterns'/>
   },
   
   { id:2,
     logo:<Users className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Stakeholders'/>,
-    link:"/Customer-Trip/Stakeholders",
+    link:"/CustomerTrips/CustomerTripsCategories/CustomerStakeholders/",
     description:<FormattedMessage id='customer.ManageStakeholders'/>
   },
   
   { id:3,
     logo:<Radio className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Channels'/>,
-    link:"/Customer-Trip/Channels",
+    link:"/CustomerTrips/CustomerTripsCategories/CustomerChannels/",
     description:<FormattedMessage id='customer.Communication'/>
   },
   
   { id:4,
     logo:<CircleAlert className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Pain'/>,
-    link:"/Customer-Trip/PainPoints",
+    link:"/CustomerTrips/CustomerTripsCategories/CustomerPains/",
     description:<FormattedMessage id='customer.Identifying'/>
   },
   
   { id:5,
     logo:<Target className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.KeyPerformance'/>,
-    link:"/Customer-Trip/keyPerformance",
+    link:"/CustomerTrips/CustomerTripsCategories/CustomerKeyPerformance/",
     description:<FormattedMessage id='customer.Measuring'/>
   },
   
   { id:6,
     logo:<Lightbulb className='w-8 h-8 md:w-8 md:h-8'/>,
     title:<FormattedMessage id='customer.Ideas'/>,
-    link:"/Customer-Trip/Ideas",
+    link:"/CustomerTrips/CustomerTripsCategories/CustomerIdeas/",
     description:<FormattedMessage id='customer.IdeasAndImprovements'/>
   },
 
   { id:7,
     logo:<Eye className='w-8 h-8'/>,
     title:<FormattedMessage id='customer.Visions'/>,
-    link:"/Customer-Trip/Visions",
+    link:"/CustomerTrips/CustomerTripsCategories/CustomerVisions/",
     description:<FormattedMessage id='customer.Insights'/>
   }
 ]

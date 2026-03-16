@@ -6,7 +6,7 @@ import { Copy, Edit, Eye, Plus, Trash2, User, Users } from 'lucide-react';
 import React, { useState } from 'react'
 import { FormattedMessage, useIntl } from 'react-intl';
 import StakeholdersModal, { type StakeholdersData } from '../modals/StakeholdersModal';
-import { Link } from 'react-router-dom';
+import { Link } from '@tanstack/react-router';
 
 function CustomerStakeholder() {
   const { locale } = useLocale();
@@ -21,7 +21,7 @@ function CustomerStakeholder() {
   return (
     <div className='px-10 pt-7 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
       <h5 className='text-[14px] md:text-[16px] lg:text-[18px]'>
-        <Link to={'/customer-Trip'} className='text-[rgba(113,113,130,1)] hover:text-[rgb(99,99,103)]'>
+        <Link to={'/CustomerTrips'} className='text-[rgba(113,113,130,1)] hover:text-[rgb(99,99,103)]'>
           <FormattedMessage id='customer.CustomerJourney2'/>
         </Link>
         {isRTL?" < ":" > "}<FormattedMessage id='customer.Stakeholders'/>
@@ -31,7 +31,7 @@ function CustomerStakeholder() {
         md:px-6 py-6 rounded-[10px] flex items-start max-sm:flex-col max-sm:gap-y-5 sm:justify-between sm:items-center'>
         <div className='flex flex-col gap-y-2'>
           <h1 className='text-[14px] sm:text-[16px] md:text-xl lg:text-2xl flex gap-x-3' style={{fontFamily:"IBMPlexSansArabicSemiBold"}}>
-            <Link to={'/customer-Trip'}>{isRTL?" < ":" < "}</Link> 
+            <Link to={'/CustomerTrips'}>{isRTL?" < ":" < "}</Link> 
             <Users className='text-[rgb(0,207,138)] rtl:mr-2 w-9 h-9'/><FormattedMessage id='customer.Stakeholders'/>
           </h1>
           <p className='rtl:mr-10 text-[rgba(74,85,101,1)] text-[12px] md:text-[16px]'><FormattedMessage id='customer.ManageStakeholders'/></p>

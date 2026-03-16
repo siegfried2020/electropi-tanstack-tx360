@@ -1,0 +1,13 @@
+import { createFileRoute } from '@tanstack/react-router'
+
+export const Route = createFileRoute(
+  '/CustomerTrips/CustomerTripsCategories/CustomerChannels',
+)({
+  component: RouteComponent,
+})
+
+function RouteComponent() {
+  return (
+    <div>Hello "/CustomerTrips/CustomerTripsCategories/CustomerChannels"!</div>
+  )
+}
