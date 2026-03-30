@@ -1,0 +1,17 @@
+{
+  "PrivacyPolicy":"Privacy Policy",
+  "LastUpdated":"Last updated: November 28, 2025",
+  "Introduction":"Introduction",
+  "Introduction_data":"At TX360, we take your data privacy very seriously. This privacy policy explains how we collect, use, and protect your personal information when you use our platform.",
+  "DataCollect":"The data we collect",
+  "PersonalInformation":"Personal information (name, email, job title).",
+  "PlatformLogin":"Platform login and usage data.",
+  "TheDataInput":"The data you input into the system while building strategies.",
+  "UseData":"How to use the data",
+  "FollowingPurposes":"We use the data we collect for the following purposes:",
+  "ImprovingUser":"Improving user experience and developing our services.",
+  "PersonalizingContent":"Personalizing the content and suggestions provided to you.",
+  "ContactingUpdates":"Contacting you regarding updates or technical support.",
+  "DataProtection":"Data Protection",
+  "SecurityMeasures":"We take strict security measures to protect your data from unauthorized access, alteration, disclosure, or destruction. We use advanced encryption technologies to ensure the security of your information."
+}

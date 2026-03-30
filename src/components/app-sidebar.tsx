@@ -89,7 +89,7 @@ const menuItems = [
 const menuItems2 = [
   {
     title: "sidebar.Privacy",
-    url: "/system-integration",
+    url: "/privacy policy/",
   },
   {
     title: "sidebar.Terms",

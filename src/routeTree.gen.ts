@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrivacypolicyIndexRouteImport } from './routes/privacy policy/index'
 import { Route as UsersIndexRouteImport } from './routes/Users/index'
 import { Route as CustomerTripsIndexRouteImport } from './routes/CustomerTrips/index'
 import { Route as UsersUserDetailsIndexRouteImport } from './routes/Users/UserDetails/index'
@@ -24,6 +25,11 @@ import { Route as CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacypolicyIndexRoute = PrivacypolicyIndexRouteImport.update({
+  id: '/privacy policy/',
+  path: '/privacy policy/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UsersIndexRoute = UsersIndexRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
   '/Users/': typeof UsersIndexRoute
+  '/privacy policy/': typeof PrivacypolicyIndexRoute
   '/Users/UserDetails/': typeof UsersUserDetailsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerChannels/': typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/': typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/CustomerTrips': typeof CustomerTripsIndexRoute
   '/Users': typeof UsersIndexRoute
+  '/privacy policy': typeof PrivacypolicyIndexRoute
   '/Users/UserDetails': typeof UsersUserDetailsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerChannels': typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerIdeas': typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
   '/Users/': typeof UsersIndexRoute
+  '/privacy policy/': typeof PrivacypolicyIndexRoute
   '/Users/UserDetails/': typeof UsersUserDetailsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerChannels/': typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/': typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/'
     | '/CustomerTrips/'
     | '/Users/'
+    | '/privacy policy/'
     | '/Users/UserDetails/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerChannels/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/CustomerTrips'
     | '/Users'
+    | '/privacy policy'
     | '/Users/UserDetails'
     | '/CustomerTrips/CustomerTripsCategories/CustomerChannels'
     | '/CustomerTrips/CustomerTripsCategories/CustomerIdeas'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/'
     | '/CustomerTrips/'
     | '/Users/'
+    | '/privacy policy/'
     | '/Users/UserDetails/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerChannels/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CustomerTripsIndexRoute: typeof CustomerTripsIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
+  PrivacypolicyIndexRoute: typeof PrivacypolicyIndexRoute
   UsersUserDetailsIndexRoute: typeof UsersUserDetailsIndexRoute
   CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute: typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute: typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -193,6 +206,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy policy/': {
+      id: '/privacy policy/'
+      path: '/privacy policy'
+      fullPath: '/privacy policy/'
+      preLoaderRoute: typeof PrivacypolicyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/Users/': {
@@ -272,6 +292,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CustomerTripsIndexRoute: CustomerTripsIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
+  PrivacypolicyIndexRoute: PrivacypolicyIndexRoute,
   UsersUserDetailsIndexRoute: UsersUserDetailsIndexRoute,
   CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute:
     CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute,
