@@ -93,7 +93,7 @@ const menuItems2 = [
   },
   {
     title: "sidebar.Terms",
-    url: "/system-integration",
+    url: "/TermsAndConditions/",
   },
   {
     title: "sidebar.Questions",
