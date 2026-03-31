@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacypolicyIndexRouteImport } from './routes/privacy policy/index'
 import { Route as UsersIndexRouteImport } from './routes/Users/index'
 import { Route as TermsAndConditionsIndexRouteImport } from './routes/TermsAndConditions/index'
+import { Route as FAQIndexRouteImport } from './routes/FAQ/index'
 import { Route as CustomerTripsIndexRouteImport } from './routes/CustomerTrips/index'
 import { Route as UsersUserDetailsIndexRouteImport } from './routes/Users/UserDetails/index'
 import { Route as CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRouteImport } from './routes/CustomerTrips/CustomerTripsCategories/CustomerVisions/index'
@@ -41,6 +42,11 @@ const UsersIndexRoute = UsersIndexRouteImport.update({
 const TermsAndConditionsIndexRoute = TermsAndConditionsIndexRouteImport.update({
   id: '/TermsAndConditions/',
   path: '/TermsAndConditions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FAQIndexRoute = FAQIndexRouteImport.update({
+  id: '/FAQ/',
+  path: '/FAQ/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomerTripsIndexRoute = CustomerTripsIndexRouteImport.update({
@@ -105,6 +111,7 @@ const CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
+  '/FAQ/': typeof FAQIndexRoute
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/CustomerTrips': typeof CustomerTripsIndexRoute
+  '/FAQ': typeof FAQIndexRoute
   '/TermsAndConditions': typeof TermsAndConditionsIndexRoute
   '/Users': typeof UsersIndexRoute
   '/privacy policy': typeof PrivacypolicyIndexRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
+  '/FAQ/': typeof FAQIndexRoute
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/CustomerTrips/'
+    | '/FAQ/'
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/CustomerTrips'
+    | '/FAQ'
     | '/TermsAndConditions'
     | '/Users'
     | '/privacy policy'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/CustomerTrips/'
+    | '/FAQ/'
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
@@ -199,6 +211,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CustomerTripsIndexRoute: typeof CustomerTripsIndexRoute
+  FAQIndexRoute: typeof FAQIndexRoute
   TermsAndConditionsIndexRoute: typeof TermsAndConditionsIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
   PrivacypolicyIndexRoute: typeof PrivacypolicyIndexRoute
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/TermsAndConditions'
       fullPath: '/TermsAndConditions/'
       preLoaderRoute: typeof TermsAndConditionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/FAQ/': {
+      id: '/FAQ/'
+      path: '/FAQ'
+      fullPath: '/FAQ/'
+      preLoaderRoute: typeof FAQIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/CustomerTrips/': {
@@ -311,6 +331,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CustomerTripsIndexRoute: CustomerTripsIndexRoute,
+  FAQIndexRoute: FAQIndexRoute,
   TermsAndConditionsIndexRoute: TermsAndConditionsIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
   PrivacypolicyIndexRoute: PrivacypolicyIndexRoute,

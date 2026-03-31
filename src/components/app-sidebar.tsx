@@ -97,7 +97,7 @@ const menuItems2 = [
   },
   {
     title: "sidebar.Questions",
-    url: "/system-integration",
+    url: "/FAQ/",
   },
 ]
 
