@@ -4,11 +4,15 @@ import users from './users.json'
 import customer from './customer.json'
 import privacy from './privacy.json'
 import terms from './terms.json'
+import FAQ from './FAQ.json'
+import settings from "./settings.json"
 export default{
  ...sidebar,
  ...common,
  ...users,
  ...customer,
  ...privacy,
- ...terms
+ ...terms,
+ ...FAQ,
+ ...settings
 }

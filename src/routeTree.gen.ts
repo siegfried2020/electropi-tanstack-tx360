@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacypolicyIndexRouteImport } from './routes/privacy policy/index'
 import { Route as UsersIndexRouteImport } from './routes/Users/index'
 import { Route as TermsAndConditionsIndexRouteImport } from './routes/TermsAndConditions/index'
+import { Route as SettingsIndexRouteImport } from './routes/Settings/index'
 import { Route as FAQIndexRouteImport } from './routes/FAQ/index'
 import { Route as CustomerTripsIndexRouteImport } from './routes/CustomerTrips/index'
 import { Route as UsersUserDetailsIndexRouteImport } from './routes/Users/UserDetails/index'
@@ -42,6 +43,11 @@ const UsersIndexRoute = UsersIndexRouteImport.update({
 const TermsAndConditionsIndexRoute = TermsAndConditionsIndexRouteImport.update({
   id: '/TermsAndConditions/',
   path: '/TermsAndConditions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsIndexRoute = SettingsIndexRouteImport.update({
+  id: '/Settings/',
+  path: '/Settings/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FAQIndexRoute = FAQIndexRouteImport.update({
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
   '/FAQ/': typeof FAQIndexRoute
+  '/Settings/': typeof SettingsIndexRoute
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/CustomerTrips': typeof CustomerTripsIndexRoute
   '/FAQ': typeof FAQIndexRoute
+  '/Settings': typeof SettingsIndexRoute
   '/TermsAndConditions': typeof TermsAndConditionsIndexRoute
   '/Users': typeof UsersIndexRoute
   '/privacy policy': typeof PrivacypolicyIndexRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
   '/FAQ/': typeof FAQIndexRoute
+  '/Settings/': typeof SettingsIndexRoute
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/'
     | '/CustomerTrips/'
     | '/FAQ/'
+    | '/Settings/'
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/'
     | '/CustomerTrips'
     | '/FAQ'
+    | '/Settings'
     | '/TermsAndConditions'
     | '/Users'
     | '/privacy policy'
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | '/'
     | '/CustomerTrips/'
     | '/FAQ/'
+    | '/Settings/'
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CustomerTripsIndexRoute: typeof CustomerTripsIndexRoute
   FAQIndexRoute: typeof FAQIndexRoute
+  SettingsIndexRoute: typeof SettingsIndexRoute
   TermsAndConditionsIndexRoute: typeof TermsAndConditionsIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
   PrivacypolicyIndexRoute: typeof PrivacypolicyIndexRoute
@@ -253,6 +266,13 @@ declare module '@tanstack/react-router' {
       path: '/TermsAndConditions'
       fullPath: '/TermsAndConditions/'
       preLoaderRoute: typeof TermsAndConditionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Settings/': {
+      id: '/Settings/'
+      path: '/Settings'
+      fullPath: '/Settings/'
+      preLoaderRoute: typeof SettingsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/FAQ/': {
@@ -332,6 +352,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CustomerTripsIndexRoute: CustomerTripsIndexRoute,
   FAQIndexRoute: FAQIndexRoute,
+  SettingsIndexRoute: SettingsIndexRoute,
   TermsAndConditionsIndexRoute: TermsAndConditionsIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
   PrivacypolicyIndexRoute: PrivacypolicyIndexRoute,

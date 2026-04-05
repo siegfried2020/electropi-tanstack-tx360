@@ -82,7 +82,7 @@ const menuItems = [
   {
     title: "sidebar.General",
     icon: Settings,
-    url: "/general-settings",
+    url: "/Settings/",
   }
 ]
 
