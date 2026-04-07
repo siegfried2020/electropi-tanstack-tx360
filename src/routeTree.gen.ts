@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacypolicyIndexRouteImport } from './routes/privacy policy/index'
 import { Route as UsersIndexRouteImport } from './routes/Users/index'
 import { Route as TermsAndConditionsIndexRouteImport } from './routes/TermsAndConditions/index'
+import { Route as SystemIntegrationIndexRouteImport } from './routes/SystemIntegration/index'
 import { Route as SettingsIndexRouteImport } from './routes/Settings/index'
 import { Route as FAQIndexRouteImport } from './routes/FAQ/index'
 import { Route as CustomerTripsIndexRouteImport } from './routes/CustomerTrips/index'
@@ -43,6 +44,11 @@ const UsersIndexRoute = UsersIndexRouteImport.update({
 const TermsAndConditionsIndexRoute = TermsAndConditionsIndexRouteImport.update({
   id: '/TermsAndConditions/',
   path: '/TermsAndConditions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemIntegrationIndexRoute = SystemIntegrationIndexRouteImport.update({
+  id: '/SystemIntegration/',
+  path: '/SystemIntegration/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsIndexRoute = SettingsIndexRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
   '/FAQ/': typeof FAQIndexRoute
   '/Settings/': typeof SettingsIndexRoute
+  '/SystemIntegration/': typeof SystemIntegrationIndexRoute
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/CustomerTrips': typeof CustomerTripsIndexRoute
   '/FAQ': typeof FAQIndexRoute
   '/Settings': typeof SettingsIndexRoute
+  '/SystemIntegration': typeof SystemIntegrationIndexRoute
   '/TermsAndConditions': typeof TermsAndConditionsIndexRoute
   '/Users': typeof UsersIndexRoute
   '/privacy policy': typeof PrivacypolicyIndexRoute
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   '/CustomerTrips/': typeof CustomerTripsIndexRoute
   '/FAQ/': typeof FAQIndexRoute
   '/Settings/': typeof SettingsIndexRoute
+  '/SystemIntegration/': typeof SystemIntegrationIndexRoute
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/CustomerTrips/'
     | '/FAQ/'
     | '/Settings/'
+    | '/SystemIntegration/'
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/CustomerTrips'
     | '/FAQ'
     | '/Settings'
+    | '/SystemIntegration'
     | '/TermsAndConditions'
     | '/Users'
     | '/privacy policy'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/CustomerTrips/'
     | '/FAQ/'
     | '/Settings/'
+    | '/SystemIntegration/'
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   CustomerTripsIndexRoute: typeof CustomerTripsIndexRoute
   FAQIndexRoute: typeof FAQIndexRoute
   SettingsIndexRoute: typeof SettingsIndexRoute
+  SystemIntegrationIndexRoute: typeof SystemIntegrationIndexRoute
   TermsAndConditionsIndexRoute: typeof TermsAndConditionsIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
   PrivacypolicyIndexRoute: typeof PrivacypolicyIndexRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/TermsAndConditions'
       fullPath: '/TermsAndConditions/'
       preLoaderRoute: typeof TermsAndConditionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/SystemIntegration/': {
+      id: '/SystemIntegration/'
+      path: '/SystemIntegration'
+      fullPath: '/SystemIntegration/'
+      preLoaderRoute: typeof SystemIntegrationIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/Settings/': {
@@ -353,6 +373,7 @@ const rootRouteChildren: RootRouteChildren = {
   CustomerTripsIndexRoute: CustomerTripsIndexRoute,
   FAQIndexRoute: FAQIndexRoute,
   SettingsIndexRoute: SettingsIndexRoute,
+  SystemIntegrationIndexRoute: SystemIntegrationIndexRoute,
   TermsAndConditionsIndexRoute: TermsAndConditionsIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
   PrivacypolicyIndexRoute: PrivacypolicyIndexRoute,

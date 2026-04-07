@@ -6,7 +6,7 @@ import privacy from './privacy.json'
 import terms from './terms.json'
 import FAQ from './FAQ.json'
 import settings from './settings.json'
-
+import integraion from "./integration.json"
 export default{
  ...sidebar,
  ...common,
@@ -15,5 +15,6 @@ export default{
  ...privacy,
  ...terms,
  ...FAQ,
- ...settings
+ ...settings,
+ ...integraion
 }

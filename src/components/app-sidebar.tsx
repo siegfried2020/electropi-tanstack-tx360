@@ -72,7 +72,7 @@ const menuItems = [
   {
     title: "sidebar.Integration",
     icon: PlugIcon,
-    url: "/system-integration",
+    url: "/SystemIntegration/",
   },
   {
     title: "sidebar.Corperate",
