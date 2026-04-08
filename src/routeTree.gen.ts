@@ -18,6 +18,7 @@ import { Route as SettingsIndexRouteImport } from './routes/Settings/index'
 import { Route as FAQIndexRouteImport } from './routes/FAQ/index'
 import { Route as CustomerTripsIndexRouteImport } from './routes/CustomerTrips/index'
 import { Route as UsersUserDetailsIndexRouteImport } from './routes/Users/UserDetails/index'
+import { Route as SystemIntegrationSystemIntegrationMyAppsIndexRouteImport } from './routes/SystemIntegration/SystemIntegrationMyApps/index'
 import { Route as CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRouteImport } from './routes/CustomerTrips/CustomerTripsCategories/CustomerVisions/index'
 import { Route as CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRouteImport } from './routes/CustomerTrips/CustomerTripsCategories/CustomerStakeholders/index'
 import { Route as CustomerTripsCustomerTripsCategoriesCustomerPersonalitiesIndexRouteImport } from './routes/CustomerTrips/CustomerTripsCategories/CustomerPersonalities/index'
@@ -71,6 +72,12 @@ const UsersUserDetailsIndexRoute = UsersUserDetailsIndexRouteImport.update({
   path: '/Users/UserDetails/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SystemIntegrationSystemIntegrationMyAppsIndexRoute =
+  SystemIntegrationSystemIntegrationMyAppsIndexRouteImport.update({
+    id: '/SystemIntegration/SystemIntegrationMyApps/',
+    path: '/SystemIntegration/SystemIntegrationMyApps/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute =
   CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRouteImport.update({
     id: '/CustomerTrips/CustomerTripsCategories/CustomerVisions/',
@@ -129,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
+  '/SystemIntegration/SystemIntegrationMyApps/': typeof SystemIntegrationSystemIntegrationMyAppsIndexRoute
   '/Users/UserDetails/': typeof UsersUserDetailsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerChannels/': typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/': typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -147,6 +155,7 @@ export interface FileRoutesByTo {
   '/TermsAndConditions': typeof TermsAndConditionsIndexRoute
   '/Users': typeof UsersIndexRoute
   '/privacy policy': typeof PrivacypolicyIndexRoute
+  '/SystemIntegration/SystemIntegrationMyApps': typeof SystemIntegrationSystemIntegrationMyAppsIndexRoute
   '/Users/UserDetails': typeof UsersUserDetailsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerChannels': typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerIdeas': typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -166,6 +175,7 @@ export interface FileRoutesById {
   '/TermsAndConditions/': typeof TermsAndConditionsIndexRoute
   '/Users/': typeof UsersIndexRoute
   '/privacy policy/': typeof PrivacypolicyIndexRoute
+  '/SystemIntegration/SystemIntegrationMyApps/': typeof SystemIntegrationSystemIntegrationMyAppsIndexRoute
   '/Users/UserDetails/': typeof UsersUserDetailsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerChannels/': typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/': typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
+    | '/SystemIntegration/SystemIntegrationMyApps/'
     | '/Users/UserDetails/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerChannels/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/TermsAndConditions'
     | '/Users'
     | '/privacy policy'
+    | '/SystemIntegration/SystemIntegrationMyApps'
     | '/Users/UserDetails'
     | '/CustomerTrips/CustomerTripsCategories/CustomerChannels'
     | '/CustomerTrips/CustomerTripsCategories/CustomerIdeas'
@@ -222,6 +234,7 @@ export interface FileRouteTypes {
     | '/TermsAndConditions/'
     | '/Users/'
     | '/privacy policy/'
+    | '/SystemIntegration/SystemIntegrationMyApps/'
     | '/Users/UserDetails/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerChannels/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerIdeas/'
@@ -241,6 +254,7 @@ export interface RootRouteChildren {
   TermsAndConditionsIndexRoute: typeof TermsAndConditionsIndexRoute
   UsersIndexRoute: typeof UsersIndexRoute
   PrivacypolicyIndexRoute: typeof PrivacypolicyIndexRoute
+  SystemIntegrationSystemIntegrationMyAppsIndexRoute: typeof SystemIntegrationSystemIntegrationMyAppsIndexRoute
   UsersUserDetailsIndexRoute: typeof UsersUserDetailsIndexRoute
   CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute: typeof CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute
   CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute: typeof CustomerTripsCustomerTripsCategoriesCustomerIdeasIndexRoute
@@ -316,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsersUserDetailsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/SystemIntegration/SystemIntegrationMyApps/': {
+      id: '/SystemIntegration/SystemIntegrationMyApps/'
+      path: '/SystemIntegration/SystemIntegrationMyApps'
+      fullPath: '/SystemIntegration/SystemIntegrationMyApps/'
+      preLoaderRoute: typeof SystemIntegrationSystemIntegrationMyAppsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/CustomerTrips/CustomerTripsCategories/CustomerVisions/': {
       id: '/CustomerTrips/CustomerTripsCategories/CustomerVisions/'
       path: '/CustomerTrips/CustomerTripsCategories/CustomerVisions'
@@ -377,6 +398,8 @@ const rootRouteChildren: RootRouteChildren = {
   TermsAndConditionsIndexRoute: TermsAndConditionsIndexRoute,
   UsersIndexRoute: UsersIndexRoute,
   PrivacypolicyIndexRoute: PrivacypolicyIndexRoute,
+  SystemIntegrationSystemIntegrationMyAppsIndexRoute:
+    SystemIntegrationSystemIntegrationMyAppsIndexRoute,
   UsersUserDetailsIndexRoute: UsersUserDetailsIndexRoute,
   CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute:
     CustomerTripsCustomerTripsCategoriesCustomerChannelsIndexRoute,

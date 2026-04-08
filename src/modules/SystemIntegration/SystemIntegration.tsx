@@ -31,6 +31,7 @@ import checkbox from "../../assets/fluent-color_checkbox-16.svg"
 import { Search } from "lucide-react";
 import React, { useState } from "react";
 import { useLocale } from "@/i18n/intlProviderWrapper";
+import { Link } from "@tanstack/react-router";
 
 interface Span{
   id: number;
@@ -193,14 +194,14 @@ function SystemIntegration(){
       
       <section className="px-5 md:px-16 flex flex-col sm:flex-row items-start sm:items-center sm:justify-between">
         <div className="flex flex-row items-center gap-4 border sm:w-112.5 min-w-48
-          p-3 px-5 bg-[rgba(255,255,255,1)] border-[rgba(229,231,235,1)] rounded-xl"
+          p-2 px-5 bg-[rgba(255,255,255,1)] border-[rgba(229,231,235,1)] rounded-xl"
         >
-          <Search className="h-4 w-4"/><input type="text" className="outline-0" placeholder={intl.formatMessage({ id: 'Search' })}/>
+          <Search className="h-4 w-4"/><input type="text" className="outline-0 w-full" placeholder={intl.formatMessage({ id: 'Search' })}/>
         </div>
         <div className="flex flex-row items-center gap-10 border-b border-[rgba(106,114,130)]">
-          <h5 onClick={()=>{setIsView('All')}} className={`${isView==='All'? 'text-[rgba(0,207,138,1)] outline-0 border-b-4 border-[rgba(0,207,138,1)]':'hover:outline-0 hover:border-b-4 hover:text-[rgba(0,207,138,1)] hover:border-b-[rgba(0,207,138,1)]'} 
+          <h5 onClick={()=>{setIsView('All')}} className={`cursor-pointer ${isView==='All'? 'text-[rgba(0,207,138,1)] outline-0 border-b-4 border-[rgba(0,207,138,1)]':'hover:outline-0 hover:border-b-4 hover:text-[rgba(0,207,138,1)] hover:border-b-[rgba(0,207,138,1)]'} 
               flex gap-x-3 select-none transition-all duration-300 rounded-[2px] mt-5`}><FormattedMessage id="All"/></h5>
-          <h5 onClick={()=>{setIsView('MyTools')}} className={`${isView==='MyTools'? 'text-[rgba(0,207,138,1)] outline-0 border-b-4 border-[rgba(0,207,138,1)]':'hover:outline-0 hover:border-b-4 hover:text-[rgba(0,207,138,1)] hover:border-b-[rgba(0,207,138,1)]'} 
+          <h5 onClick={()=>{setIsView('MyTools')}} className={`cursor-pointer ${isView==='MyTools'? 'text-[rgba(0,207,138,1)] outline-0 border-b-4 border-[rgba(0,207,138,1)]':'hover:outline-0 hover:border-b-4 hover:text-[rgba(0,207,138,1)] hover:border-b-[rgba(0,207,138,1)]'} 
               flex gap-x-3 select-none transition-all duration-300 rounded-[2px] mt-5`}><FormattedMessage id="Tools"/></h5>
         </div>
       </section>
@@ -220,12 +221,12 @@ function SystemIntegration(){
                 {item.Spans.map((Span)=>(
                 <span key={Span.id}>{Span.span}</span>))}
               </div>
-              <button className="bg-[rgba(0,153,102,1)] hover:bg-[rgb(21,115,84)] max-md:hidden
+              <Link to="/SystemIntegration/SystemIntegrationMyApps"><button className="bg-[rgba(0,153,102,1)] hover:bg-[rgb(21,115,84)] max-md:hidden
                 duration-300 transition-all cursor-pointer text-[rgba(255,255,255,1)] 
                 rounded-xl py-2 px-8"
               >
                 <FormattedMessage id="Discover"/>
-              </button>
+              </button></Link>
             </div>
 
             <div className="flex flex-col gap-3 justify-center items-center">
