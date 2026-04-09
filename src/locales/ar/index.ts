@@ -7,6 +7,7 @@ import terms from './terms.json'
 import FAQ from './FAQ.json'
 import settings from './settings.json'
 import integraion from "./integration.json"
+import integraionMyapps from "./integrationMyapps.json"
 export default{
  ...sidebar,
  ...common,
@@ -16,5 +17,6 @@ export default{
  ...terms,
  ...FAQ,
  ...settings,
- ...integraion
+ ...integraion,
+ ...integraionMyapps
 }

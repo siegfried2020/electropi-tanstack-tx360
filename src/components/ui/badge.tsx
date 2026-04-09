@@ -23,7 +23,7 @@ const badgeVariants = cva(
           "bg-[rgba(236,253,245,1)] text-[rgba(0,122,85,1)] border-[rgba(164,244,207,1)]",
         warning: 
           "bg-[rgba(255,251,235,1)] text-[rgba(187,77,0,1)] border-[254,230,133,1]",
-        Inactive: 
+        inactive: 
           "bg-[rgba(247,247,247)] text-[rgba(106,114,130,1)] border-[153,161,175,1]"
       },
     },
