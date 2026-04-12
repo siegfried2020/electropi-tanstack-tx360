@@ -19,6 +19,7 @@ import { Route as FAQIndexRouteImport } from './routes/FAQ/index'
 import { Route as CustomerTripsIndexRouteImport } from './routes/CustomerTrips/index'
 import { Route as UsersUserDetailsIndexRouteImport } from './routes/Users/UserDetails/index'
 import { Route as SystemIntegrationSystemIntegrationMyAppsIndexRouteImport } from './routes/SystemIntegration/SystemIntegrationMyApps/index'
+import { Route as SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRouteImport } from './routes/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/index'
 import { Route as CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRouteImport } from './routes/CustomerTrips/CustomerTripsCategories/CustomerVisions/index'
 import { Route as CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRouteImport } from './routes/CustomerTrips/CustomerTripsCategories/CustomerStakeholders/index'
 import { Route as CustomerTripsCustomerTripsCategoriesCustomerPersonalitiesIndexRouteImport } from './routes/CustomerTrips/CustomerTripsCategories/CustomerPersonalities/index'
@@ -78,6 +79,14 @@ const SystemIntegrationSystemIntegrationMyAppsIndexRoute =
     path: '/SystemIntegration/SystemIntegrationMyApps/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute =
+  SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRouteImport.update(
+    {
+      id: '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/',
+      path: '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute =
   CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRouteImport.update({
     id: '/CustomerTrips/CustomerTripsCategories/CustomerVisions/',
@@ -145,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/CustomerTrips/CustomerTripsCategories/CustomerPersonalities/': typeof CustomerTripsCustomerTripsCategoriesCustomerPersonalitiesIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerStakeholders/': typeof CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerVisions/': typeof CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute
+  '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/': typeof SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -164,6 +174,7 @@ export interface FileRoutesByTo {
   '/CustomerTrips/CustomerTripsCategories/CustomerPersonalities': typeof CustomerTripsCustomerTripsCategoriesCustomerPersonalitiesIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerStakeholders': typeof CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerVisions': typeof CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute
+  '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails': typeof SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -184,6 +195,7 @@ export interface FileRoutesById {
   '/CustomerTrips/CustomerTripsCategories/CustomerPersonalities/': typeof CustomerTripsCustomerTripsCategoriesCustomerPersonalitiesIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerStakeholders/': typeof CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRoute
   '/CustomerTrips/CustomerTripsCategories/CustomerVisions/': typeof CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute
+  '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/': typeof SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -205,6 +217,7 @@ export interface FileRouteTypes {
     | '/CustomerTrips/CustomerTripsCategories/CustomerPersonalities/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerStakeholders/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerVisions/'
+    | '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -224,6 +237,7 @@ export interface FileRouteTypes {
     | '/CustomerTrips/CustomerTripsCategories/CustomerPersonalities'
     | '/CustomerTrips/CustomerTripsCategories/CustomerStakeholders'
     | '/CustomerTrips/CustomerTripsCategories/CustomerVisions'
+    | '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails'
   id:
     | '__root__'
     | '/'
@@ -243,6 +257,7 @@ export interface FileRouteTypes {
     | '/CustomerTrips/CustomerTripsCategories/CustomerPersonalities/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerStakeholders/'
     | '/CustomerTrips/CustomerTripsCategories/CustomerVisions/'
+    | '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -263,6 +278,7 @@ export interface RootRouteChildren {
   CustomerTripsCustomerTripsCategoriesCustomerPersonalitiesIndexRoute: typeof CustomerTripsCustomerTripsCategoriesCustomerPersonalitiesIndexRoute
   CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRoute: typeof CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRoute
   CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute: typeof CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute
+  SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute: typeof SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -335,6 +351,13 @@ declare module '@tanstack/react-router' {
       path: '/SystemIntegration/SystemIntegrationMyApps'
       fullPath: '/SystemIntegration/SystemIntegrationMyApps/'
       preLoaderRoute: typeof SystemIntegrationSystemIntegrationMyAppsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/': {
+      id: '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/'
+      path: '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails'
+      fullPath: '/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/'
+      preLoaderRoute: typeof SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/CustomerTrips/CustomerTripsCategories/CustomerVisions/': {
@@ -415,6 +438,8 @@ const rootRouteChildren: RootRouteChildren = {
     CustomerTripsCustomerTripsCategoriesCustomerStakeholdersIndexRoute,
   CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute:
     CustomerTripsCustomerTripsCategoriesCustomerVisionsIndexRoute,
+  SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute:
+    SystemIntegrationSystemIntegrationMyAppsSystemIntegrationMyAppsDetailsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

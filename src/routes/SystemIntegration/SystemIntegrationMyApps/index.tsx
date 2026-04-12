@@ -1,9 +1,9 @@
-import SystemIntegraionMyApps from '@/modules/SystemIntegration/SystemIntegrationMyApps/SystemIntegraionMyApps'
+import SystemIntegrationMyApps from '@/modules/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyApps'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute(
   '/SystemIntegration/SystemIntegrationMyApps/',
 )({
-  component: SystemIntegraionMyApps,
+  component: SystemIntegrationMyApps,
 })
 

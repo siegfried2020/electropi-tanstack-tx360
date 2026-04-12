@@ -98,7 +98,7 @@ const IntegrationCard:integrationCard[]=[
 
 
 
-function SystemIntegraionMyApps() {
+function SystemIntegrationMyApps() {
   const { locale } = useLocale();
   const isRTL = locale === 'ar';
   const [isGreen, setIsGreen]=useState<"All" | "Active" | "Inactive" | "Flaw">("All");
@@ -195,4 +195,4 @@ function SystemIntegraionMyApps() {
   )
 }
 
-export default SystemIntegraionMyApps
+export default SystemIntegrationMyApps
