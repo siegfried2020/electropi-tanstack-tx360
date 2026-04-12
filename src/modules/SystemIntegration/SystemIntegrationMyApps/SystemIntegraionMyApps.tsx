@@ -102,7 +102,6 @@ function SystemIntegraionMyApps() {
   const { locale } = useLocale();
   const isRTL = locale === 'ar';
   const [isGreen, setIsGreen]=useState<"All" | "Active" | "Inactive" | "Flaw">("All");
-  const [activeFilter, setActiveFilter] = useState("all");
   const intl = useIntl();
   return (
     <div className='flex flex-col pt-5 gap-3 bg-[rgba(249,250,251)] min-h-screen' style={{fontFamily:"IBMPlexSansArabic"}}>
@@ -162,7 +161,7 @@ function SystemIntegraionMyApps() {
             <FormattedMessage id="Filter"/>
           </Button>  */}
 
-          <FilterMenu onFilterChange={setActiveFilter} />
+          <FilterMenu />
         </div>
       </section>
       <section className="bg-[rgba(255,255,255)] rounded-2xl pt-4 px-5 md:px-10 
