@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import FilterMenu from "@/components/FilterButton";
+import { Link } from "@tanstack/react-router";
 
 
 interface integrationCard{
@@ -185,7 +186,9 @@ function SystemIntegrationMyApps() {
             {item.reason===""?<div className="mt-5"></div>:<p className={`${item.reasonColor}`} style={{fontFamily:"IBMPlexSansArabicMedium"}}><FormattedMessage id={item.reason}/></p>}
           </CardContent>
           <CardFooter className="text-[14px] flex flex-col  gap-2 px-3" style={{fontFamily:"IBMPlexSansArabicMedium"}}>
-            <Button className="w-full bg-[rgba(0,153,102,1)] text-[rgba(255,255,255)] hover:bg-[rgb(40,118,92)] min-w-52"><FormattedMessage id="ViewDetails"/></Button>
+            <Link className="w-full" to="/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails">
+              <Button className="w-full bg-[rgba(0,153,102,1)] text-[rgba(255,255,255)] hover:bg-[rgb(40,118,92)] min-w-52"><FormattedMessage id="ViewDetails"/></Button>
+            </Link>
             <Button className="w-full bg-[rgba(255,255,255,1)] border-[0.8px] border-[rgba(0,0,0,0.1)] 
             text-[rgb(0,0,0)] hover:bg-[rgb(211,211,211)] min-w-52"><FormattedMessage id="CancelLink"/></Button>
           </CardFooter>
