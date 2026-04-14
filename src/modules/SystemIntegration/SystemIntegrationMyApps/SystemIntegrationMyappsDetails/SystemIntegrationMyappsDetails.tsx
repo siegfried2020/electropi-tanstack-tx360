@@ -10,7 +10,6 @@ import { FormattedMessage } from 'react-intl'
 interface syncLog{
   id:number,
   time:string,
-  logo:React.ReactElement,
   result:string,
   notes:string
 }
@@ -19,28 +18,24 @@ const syncLogSuccess:syncLog[]=[
   {
     id:1,
     time:"TodayAM",
-    logo: <CircleCheck className='w-4 h-4'/>,
     result:"Success",
     notes:"ConcurrentRecords"
   },
   {
     id:2,
     time:"TodayAM",
-    logo: <CircleCheck className='w-4 h-4'/>,
     result:"Success",
     notes:"ConcurrentRecords"
   },
   {
     id:3,
     time:"TodayAM",
-    logo: <CircleCheck className='w-4 h-4'/>,
     result:"Success",
     notes:"ConcurrentRecords"
   },
   {
     id:4,
     time:"TodayAM",
-    logo: <CircleCheck className='w-4 h-4'/>,
     result:"Success",
     notes:"ConcurrentRecords"
   }
@@ -186,8 +181,15 @@ function SystemIntegrationMyappsDetails() {
               {syncLogSuccess.map((log)=>(
                 <TableRow className='hover:bg-white'>
                   <TableCell><FormattedMessage id={log.time}/></TableCell>
-                  <TableCell className='flex flex-row gap-2 items-center text-[rgba(0,130,54,1)]'>
-                    {log.logo}<FormattedMessage id={log.result}/></TableCell>
+                  <TableCell className={status==="Success"?`flex flex-row gap-2 items-center text-[rgba(0,130,54,1)]`:`hidden`}>
+                    <CircleCheck/><FormattedMessage id={log.result}/>
+                  </TableCell>
+                  <TableCell className={status==="Failure"?`flex flex-row gap-2 items-center text-[rgba(231,0,11,1)]`:`hidden`}>
+                    <CircleX/><FormattedMessage id={log.result}/>
+                  </TableCell>
+                  <TableCell className={status==="Warning"?`flex flex-row gap-2 items-center text-[rgba(202,53,0,1)]`:`hidden`}>
+                    <CircleAlert/><FormattedMessage id={log.result}/>
+                  </TableCell>
                   <TableCell><FormattedMessage id={log.notes}/></TableCell>
                 </TableRow>
               ))}
