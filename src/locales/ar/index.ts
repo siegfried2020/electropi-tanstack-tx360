@@ -8,6 +8,7 @@ import FAQ from './FAQ.json'
 import settings from './settings.json'
 import integraion from "./integration.json"
 import integraionMyapps from "./integrationMyapps.json"
+import integraionMyappsDetails from "./integrationMyappsDetails.json"
 export default{
  ...sidebar,
  ...common,
@@ -18,5 +19,6 @@ export default{
  ...FAQ,
  ...settings,
  ...integraion,
- ...integraionMyapps
+ ...integraionMyapps,
+ ...integraionMyappsDetails
 }

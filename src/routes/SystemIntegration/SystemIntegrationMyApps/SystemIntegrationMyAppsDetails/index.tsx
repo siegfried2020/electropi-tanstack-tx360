@@ -8,11 +8,3 @@ export const Route = createFileRoute(
   component: SystemIntegrationMyappsDetails,
 })
 
-function RouteComponent() {
-  return (
-    <div>
-      Hello
-      "/SystemIntegration/SystemIntegrationMyApps/SystemIntegrationMyAppsDetails/"!
-    </div>
-  )
-}
