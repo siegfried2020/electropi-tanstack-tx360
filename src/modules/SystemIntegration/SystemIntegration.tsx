@@ -245,12 +245,15 @@ function SystemIntegration(){
                 </div>))}
               </div>
             </div>
-            <button className="bg-[rgba(0,153,102,1)] hover:bg-[rgb(21,115,84)] 
+            <Link to="/SystemIntegration/SystemIntegrationMyApps"> 
+              <button 
+                className="bg-[rgba(0,153,102,1)] hover:bg-[rgb(21,115,84)] 
                 duration-300 transition-all cursor-pointer text-[rgba(255,255,255,1)] md:hidden
                 rounded-xl py-2 px-8"
               >
                 <FormattedMessage id="Discover"/>
               </button>   
+            </Link>
           </div>
         ))}
         
