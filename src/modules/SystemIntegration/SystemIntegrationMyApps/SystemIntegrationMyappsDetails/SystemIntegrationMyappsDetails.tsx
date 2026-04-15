@@ -2,6 +2,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useLocale } from '@/i18n/intlProviderWrapper';
+import { Link } from '@tanstack/react-router';
 import { CircleAlert, CircleCheck, CircleX, Clock, Edit, RefreshCw } from 'lucide-react';
 import React, { useState } from 'react'
 import { FormattedMessage } from 'react-intl'
@@ -48,8 +49,12 @@ function SystemIntegrationMyappsDetails() {
   return (
     <div className='flex flex-col pt-5 gap-3 bg-[rgba(249,250,251)]' style={{fontFamily:"IBMPlexSansArabic"}}>
       <section className="flex flex-col px-5 md:px-10 gap-3">
-        <button className="flex gap-2 cursor-pointer text-[rgba(64,85,101,1) text-[16px]"><span>{isRTL?"<":"<"}</span><FormattedMessage id="ReturnCategories"/></button>
-        <div className='flex flex-row justify-between items-center'>
+        <Link to='/SystemIntegration/SystemIntegrationMyApps'>
+          <button  className="flex gap-2 cursor-pointer text-[rgba(64,85,101,1) text-[16px]">
+            <span>{isRTL?"<":"<"}</span><FormattedMessage id="ReturnCategories"/>
+          </button>
+        </Link>
+        <div className='flex flex-col sm:flex-row md:justify-between gap-4 sm:items-center'>
           <div className='flex flex-col'>
             <h1 className="flex text-xl items-center gap-3 text-[rgba(3,31,51,1)] sm:text-2xl" 
               style={{fontFamily:"IBMPlexSansArabicSemiBold"}}
@@ -67,23 +72,19 @@ function SystemIntegrationMyappsDetails() {
               items-center border-[rgba(255,201,201)] bg-[rgba(255,226,226)]`:`hidden`} 
               style={{fontFamily:"IBMPlexSansArabicMedium"}}
               >
-                
                 <FormattedMessage id='Failure'/>
               </span>
               
               <span className={status==="Warning"?`py-0.5 px-2 border rounded-2xl text-[rgba(202,53,0,1)] text-[12px] 
-              items-center border
-              
-              
-              -[rgba(255,214,168)] bg-[rgba(255,237,212)]`:`hidden`} 
+              items-center border-[rgba(255,214,168)] bg-[rgba(255,237,212)]`:`hidden`} 
               style={{fontFamily:"IBMPlexSansArabicMedium"}}
               >
-                
                 <FormattedMessage id='Warning'/>
               </span>
             </h1>
             <h4 className='text-[14px]'><span className='text-[rgba(74,85,101,1)]'>
-                <FormattedMessage id='Sync'/></span> <FormattedMessage id='5min'/></h4>
+              <FormattedMessage id='Sync'/></span> <FormattedMessage id='5min'/>
+            </h4>
 
           </div>
           <div className='flex gap-2' style={{fontFamily:"IBMPlexSansArabicMedium"}}>
