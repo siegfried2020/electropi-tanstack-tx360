@@ -104,15 +104,158 @@ const card_contents:cardContents[]=[
   }
 ]
 
-function Strategy() {
+interface HomeScreenProps {
+  onboardingProgress?: {
+    completed: number;
+    total: number;
+    percentage: number;
+  };
+  onResumeOnboarding?: () => void;
+  onDismissOnboarding?: () => void;
+  isOnboardingDismissed?: boolean;
+  onNavigate?: (view: 'onboarding' | 'home' | 'documents') => void;
+}
+
+function Strategy({
+  onboardingProgress,
+  onResumeOnboarding,
+  onDismissOnboarding,
+  isOnboardingDismissed,
+  onNavigate,
+}: HomeScreenProps) {
   const [isView, setIsView] = useState('grid');
   const { locale } = useLocale();
   const isRTL = locale === 'ar';
   const intl = useIntl();
+  const [showDetails, setShowDetails] = useState(false);
+
+  const isCompleted = onboardingProgress && onboardingProgress.percentage >= 100;
+  const showBanner = onboardingProgress && !isOnboardingDismissed;
+
+  const steps = [
+    { id: 1, name: 'مقدمة', completed: onboardingProgress ? onboardingProgress.completed >= 1 : false },
+    { id: 2, name: 'البيانات', completed: onboardingProgress ? onboardingProgress.completed >= 2 : false },
+    { id: 3, name: 'التحليل', completed: onboardingProgress ? onboardingProgress.completed >= 3 : false },
+    { id: 4, name: 'الرحلات', completed: onboardingProgress ? onboardingProgress.completed >= 4 : false },
+    { id: 5, name: 'الشخصيات', completed: onboardingProgress ? onboardingProgress.completed >= 5 : false },
+    { id: 6, name: 'التقييم', completed: onboardingProgress ? onboardingProgress.completed >= 6 : false },
+    { id: 7, name: 'الهيكل', completed: onboardingProgress ? onboardingProgress.completed >= 7 : false },
+    { id: 8, name: 'المستخدمين', completed: onboardingProgress ? onboardingProgress.completed >= 8 : false },
+    { id: 9, name: 'الاستراتيجية', completed: onboardingProgress ? onboardingProgress.completed >= 9 : false },
+    { id: 10, name: 'التكامل', completed: onboardingProgress ? onboardingProgress.completed >= 10 : false },
+    { id: 11, name: 'اللوحات', completed: onboardingProgress ? onboardingProgress.completed >= 11 : false },
+    { id: 12, name: 'التقارير', completed: onboardingProgress ? onboardingProgress.completed >= 12 : false },
+  ];
   return (
     <div className='px-5 min-h-screen bg-gradient-to-r from-emerald-100/70 via-emerald-50/60 to-white w-full'>
       
       <h1 className='lg:text-2xl text-xl font-bold'><FormattedMessage id="home.Strategy"/></h1>
+      {showBanner && onboardingProgress && (
+          <div
+            className="slide-down mb-5 px-5 py-4 rounded-2xl shrink-0"
+            style={{
+              backgroundColor: isCompleted ? '#E6F7F1' : '#FFF7ED',
+              border: isCompleted ? '1px solid #00C48C' : '1px solid #F59E0B',
+              boxShadow: '0 4px 20px rgba(0,0,0,0.05)'
+            }}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                {isCompleted ? (
+                  <div className="w-9 h-9 rounded-xl bg-[#00C48C] flex items-center justify-center shrink-0">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 12L10 15L17 8" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
+                ) : (
+                  <div className="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center text-orange-500 shrink-0">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </div>
+                )}
+                <div>
+                  <h3 className="font-bold text-slate-800 text-sm mb-0.5">
+                    {isCompleted ? 'تم إكمال الإعداد ✔' : 'لم يتم إكمال الإعداد بعد'}
+                  </h3>
+                  <p className="text-xs font-medium text-slate-500">
+                    لقد أكملت {onboardingProgress.completed} من {onboardingProgress.total} خطوات
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                {!isCompleted && (
+                  <button
+                    onClick={onResumeOnboarding}
+                    className="px-4 py-2 rounded-xl text-white font-bold transition-all hover:scale-105 flex items-center gap-2 bg-[#00C48C] shadow-lg shadow-[#00C48C]/20 text-xs"
+                  >
+                    <span>استكمال الإعداد</span>
+                  </button>
+                )}
+                {isCompleted && (
+                  <button
+                    onClick={() => setShowDetails(!showDetails)}
+                    className="px-4 py-2 rounded-xl font-bold transition-all hover:bg-[#00C48C]/10 text-[#00C48C] border border-[#00C48C]/30 text-xs"
+                  >
+                    {showDetails ? 'إخفاء التفاصيل' : 'عرض التفاصيل'}
+                  </button>
+                )}
+                {!isCompleted && (
+                  <button
+                    onClick={onDismissOnboarding}
+                    className="px-3 py-2 rounded-xl transition-all text-slate-400 hover:bg-white hover:text-slate-600 font-medium text-xs"
+                  >
+                    تجاهل
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {(!isCompleted || showDetails) && (
+              <div className="mt-4 pt-4 border-t border-black/5 relative">
+                <div className="flex items-center justify-between">
+                  {steps.map((step, index) => {
+                    const isActive = index === onboardingProgress.completed;
+                    const isCompletedStep = step.completed;
+                    return (
+                      <div key={step.id} className="flex items-center flex-1">
+                        <div className="flex flex-col items-center flex-1 relative z-10">
+                          <button
+                            onClick={onResumeOnboarding}
+                            className={`step-node w-6 h-6 rounded-full flex items-center justify-center mb-1 shadow-sm ${isActive ? 'pulse-glow ring-4 ring-[#00C48C]/20' : ''}`}
+                            style={{
+                              backgroundColor: isCompletedStep ? '#00C48C' : '#FFFFFF',
+                              border: isActive ? '2px solid #00C48C' : '2px solid #E6EAF0',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            {isCompletedStep ? (
+                              <svg width="9" height="9" viewBox="0 0 16 16" fill="none">
+                                <path d="M4 8L6.5 10.5L12 5" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                            ) : (
+                              <span style={{ color: isActive ? '#00C48C' : '#D0D7E2', fontSize: '9px', fontWeight: 'bold' }}>
+                                {step.id}
+                              </span>
+                            )}
+                          </button>
+                          <span className="text-[9px] font-bold text-center" style={{ color: isCompletedStep || isActive ? '#1A2B3C' : '#9AA7B6' }}>
+                            {step.name}
+                          </span>
+                        </div>
+                        {index < steps.length - 1 && (
+                          <div className="h-0.5 flex-1 relative z-0"
+                            style={{ backgroundColor: isCompletedStep ? '#00C48C' : '#E6EAF0', marginTop: '-18px', marginLeft: '-10px', marginRight: '-10px', opacity: 0.5 }}
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       <div className='flex flex-col-reverse gap-y-5 text-[14px] mt-5 xl:flex-row xl:justify-between xl:items-center'>
         <div className='categories flex max-lg:flex-col gap-x-5 text-start'>
           <h4 className='text-rgba(54,65,83,1) xl:text-[12px] p-2'><FormattedMessage id='home.Status'/>:</h4>
