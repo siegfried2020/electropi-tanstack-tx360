@@ -3,7 +3,7 @@ import { Outlet, createRootRoute } from '@tanstack/react-router'
 import { SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/app-sidebar'
 import Navbar from '@/components/navbar'
-
+import { OnboardingProvider } from '@/context/OnboardingContext';
 export const Route = createRootRoute({
   component: ()=>(
     <React.Fragment>
@@ -14,7 +14,9 @@ export const Route = createRootRoute({
         </div>
         <main className="w-full flex-1">
           <Navbar />
-          <Outlet /> {/* ← child routes render here */}
+          <OnboardingProvider>
+            <Outlet /> {/* ← child routes render here */}
+          </OnboardingProvider>
         </main>
       </div>
     </SidebarProvider>

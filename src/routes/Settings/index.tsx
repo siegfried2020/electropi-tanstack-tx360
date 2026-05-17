@@ -6,8 +6,10 @@ import "../../assets/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Medium.ttf";
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useLocale } from '@/i18n/intlProviderWrapper';
 import { useRef, useState } from "react";
-import { Globe, RefreshCw, Sun, Type, Upload } from "lucide-react";
+import { Globe, RefreshCw, RotateCcw, Sun, Type, Upload } from "lucide-react";
 import { Toggle } from '@/components/Toggle';
+import { useNavigate } from '@tanstack/react-router';
+import { useOnboarding } from '@/context/OnboardingContext';
 
 const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/svg+xml"];
 const MAX_SIZE_MB = 2;
@@ -28,6 +30,13 @@ function RouteComponent({ onFileSelect }: LogoUploadProps) {
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
 
+const { restart } = useOnboarding();
+const navigate = useNavigate();
+
+const handleRestartTour = () => {
+  restart();              // resets index, completed, dismissed, sets view to 'onboarding'
+  navigate({ to: '/' });  // bounces back to the root route
+};
   const handleFile = (file: File) => {
     setError(null);
 
@@ -66,6 +75,21 @@ function RouteComponent({ onFileSelect }: LogoUploadProps) {
       >
         <FormattedMessage id='GeneralSettings'/>
       </h1>
+    </section>
+
+    <section className='flex flex-col gap-2 px-5 border-[0.8px] border-[rgba(0,0,0,0.1)] bg-[rgba(255,255,255)] rounded-xl p-4'>
+      <h1 className='text-[14px] md:text-xl' style={{fontFamily:"IBMPlexSansArabicMedium"}}>Platform Onboarding Tour</h1>
+      <div className='flex justify-between'>
+        <p className='text-[rgba(113,113,130,1)]'>You can restart the onboarding tour at any time.</p>
+        <button 
+          onClick={handleRestartTour}
+          className={`cursor-pointer hover:bg-[rgb(211,211,211)] text-[14px] items-center duration-500 flex gap-2 
+          ${isRTL?"max-w-32":"max-w-50"} border-[0.8px] bg-[rgba(255,255,255,1)] rounded-xl p-2 border-[rgba(0,0,0,0.1)]`} 
+          style={{fontFamily:"IBMPlexSansArabicMedium"}}
+          >
+            <RotateCcw/>Restart Tour
+        </button>  
+      </div>
     </section>
 
     <section className='flex flex-col gap-2 border-[0.8px] border-[rgba(0,0,0,0.1)] bg-[rgba(255,255,255)] rounded-xl p-4'>

@@ -1,69 +1,54 @@
-import { createFileRoute } from '@tanstack/react-router'
-import Strategy from '@/modules/Strategy/Strategy'
+import { createFileRoute } from '@tanstack/react-router';
+import Strategy from '@/modules/Strategy/Strategy';
 import { OnboardingFlow } from '@/components/OnboardingFlow';
-import { useState } from 'react';
+import { useOnboarding } from '@/context/OnboardingContext';
 
 export const Route = createFileRoute('/')({
   component: RouteComponent,
-})
+});
 
-function RouteComponent(){
-  const [currentView, setCurrentView] = useState<'onboarding' | 'home' | 'documents'>('onboarding');
-  
-  // Track onboarding progress globally
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [completedSteps, setCompletedSteps] = useState(0);
-  const [isOnboardingDismissed, setIsOnboardingDismissed] = useState(false);
+function RouteComponent() {
+  const {
+    currentView, setCurrentView,
+    currentIndex, setCurrentIndex,
+    completedSteps, setCompletedSteps,
+    isOnboardingDismissed, setIsOnboardingDismissed,
+    totalSteps,
+  } = useOnboarding();
+
+  const handleNextSlide = (newIndex: number) => {
+    setCurrentIndex(newIndex);
+    if (newIndex > completedSteps) setCompletedSteps(newIndex);
+  };
+
   const handleJumpToSlide = (slideIndex: number) => {
     setCurrentIndex(slideIndex);
     setCurrentView('onboarding');
   };
-  const totalSteps = 12;
-
-  const handleNextSlide = (newIndex: number) => {
-    setCurrentIndex(newIndex);
-    if (newIndex > completedSteps) {
-      setCompletedSteps(newIndex);
-    }
-  };
-
-  const handlePrevSlide = (newIndex: number) => {
-    setCurrentIndex(newIndex);
-  };
-
-  const handleGoToHome = () => {
-    setCurrentView('home');
-  };
-
-  const handleResumeOnboarding = () => {
-    setCurrentView('onboarding');
-  };
-
-  const handleDismissOnboarding = () => {
-    setIsOnboardingDismissed(true);
-  };
 
   return (
-    <div className="min-h-screen bg-[#F0F2F5] font-sans overflow-hidden" >
+    <div className="min-h-screen bg-[#F0F2F5] font-sans overflow-hidden">
       {currentView === 'onboarding' ? (
-        <OnboardingFlow 
+        <OnboardingFlow
           currentIndex={currentIndex}
           onNext={handleNextSlide}
-          onPrev={handlePrevSlide}
-          onGoToHome={handleGoToHome}
+          onPrev={setCurrentIndex}
+          onGoToHome={() => setCurrentView('home')}
         />
-      )  : (
-        <Strategy onboardingProgress={{
+      ) : (
+        <Strategy
+          onboardingProgress={{
             completed: completedSteps,
             total: totalSteps,
-            percentage: Math.round((completedSteps / totalSteps) * 100)
+            percentage: Math.round((completedSteps / totalSteps) * 100),
           }}
-          onResumeOnboarding={handleResumeOnboarding}
-          onDismissOnboarding={handleDismissOnboarding}
+          onResumeOnboarding={() => setCurrentView('onboarding')}
+          onDismissOnboarding={() => setIsOnboardingDismissed(true)}
           isOnboardingDismissed={isOnboardingDismissed}
           onNavigate={setCurrentView}
-          onJumpToSlide={handleJumpToSlide} />
+          onJumpToSlide={handleJumpToSlide}
+        />
       )}
     </div>
-  )
+  );
 }
