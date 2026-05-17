@@ -14,7 +14,10 @@ function RouteComponent(){
   const [currentIndex, setCurrentIndex] = useState(0);
   const [completedSteps, setCompletedSteps] = useState(0);
   const [isOnboardingDismissed, setIsOnboardingDismissed] = useState(false);
-
+  const handleJumpToSlide = (slideIndex: number) => {
+    setCurrentIndex(slideIndex);
+    setCurrentView('onboarding');
+  };
   const totalSteps = 12;
 
   const handleNextSlide = (newIndex: number) => {
@@ -58,7 +61,8 @@ function RouteComponent(){
           onResumeOnboarding={handleResumeOnboarding}
           onDismissOnboarding={handleDismissOnboarding}
           isOnboardingDismissed={isOnboardingDismissed}
-          onNavigate={setCurrentView}/>
+          onNavigate={setCurrentView}
+          onJumpToSlide={handleJumpToSlide} />
       )}
     </div>
   )

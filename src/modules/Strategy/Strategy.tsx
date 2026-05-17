@@ -114,6 +114,7 @@ interface HomeScreenProps {
   onDismissOnboarding?: () => void;
   isOnboardingDismissed?: boolean;
   onNavigate?: (view: 'onboarding' | 'home' | 'documents') => void;
+  onJumpToSlide?: (slideIndex: number) => void;
 }
 
 function Strategy({
@@ -122,6 +123,7 @@ function Strategy({
   onDismissOnboarding,
   isOnboardingDismissed,
   onNavigate,
+  onJumpToSlide
 }: HomeScreenProps) {
   const [isView, setIsView] = useState('grid');
   const { locale } = useLocale();
@@ -221,7 +223,7 @@ function Strategy({
                       <div key={step.id} className="flex items-center flex-1">
                         <div className="flex flex-col items-center flex-1 relative z-10">
                           <button
-                            onClick={onResumeOnboarding}
+                            onClick={() => onJumpToSlide?.(step.id - 1)}
                             className={`step-node w-6 h-6 rounded-full flex items-center justify-center mb-1 shadow-sm ${isActive ? 'pulse-glow ring-4 ring-[#00C48C]/20' : ''}`}
                             style={{
                               backgroundColor: isCompletedStep ? '#00C48C' : '#FFFFFF',
