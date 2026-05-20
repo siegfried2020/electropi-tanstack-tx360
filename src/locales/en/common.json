@@ -1,5 +1,4 @@
 {
-  "nav.search.placeholder": "Find a strategy...",
   "nav.entity.arabic": "شعار الجهة",
   "nav.entity.english": "Entity Logo",
   "nav.profileHello":"Hello",
@@ -18,5 +17,13 @@
   "home.Click":"Click to create a new customer experience strategy",
   "home.modified":"Last modified",
   "home.percent":"Percentage of achievement of strategic goals",
-  "home.Review":"review"
+  "home.Review":"review",
+
+  "nav.search.placeholder": "Search for {target}...",
+  "nav.search.target.strategy": "strategy",
+  "nav.search.target.users": "users",
+  "nav.search.target.customer": "customer journeys",
+  "nav.search.target.integration": "integrations",
+  "nav.search.target.settings": "settings",
+  "nav.search.target.default": "..."
 }

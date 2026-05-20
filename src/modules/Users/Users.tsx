@@ -14,7 +14,7 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, Pagi
 import { useLocale } from '@/i18n/intlProviderWrapper'
 import { FilterUsers, EMPTY_FILTERS, type UserFilters } from './modals/filterUsers'
 // import { Almarai, Rubik } from 'vite/font/google';
-
+import { useSearch } from '@/context/SearchContext';
 
 // Add proper types
 interface UserRole {
@@ -85,6 +85,7 @@ function Users() {
   const { locale } = useLocale();
   const [isFilterOpen, setisFilterOpen] = useState(false);
   const isRTL = locale === 'ar';
+  const { query } = useSearch();
   const totalPages = 10;
   const handleAddUser = (userData: UserFormData) => {
     console.log('New user:', userData)
@@ -108,17 +109,32 @@ const departmentOptions = useMemo(
 const statusOptions: UserContent['Status'][] = ['Active', 'Deleted', 'Deactivated', 'Invited'];
 
 const filteredUsers = useMemo(() => {
+  const q = query.trim().toLowerCase();
   return user_contents.filter((u) => {
-    if (appliedFilters.role        && u.Role       !== appliedFilters.role)        return false;
-    if (appliedFilters.department  && u.Department !== appliedFilters.department)  return false;
-    if (appliedFilters.status      && u.Status     !== appliedFilters.status)      return false;
+    if (appliedFilters.role       && u.Role       !== appliedFilters.role)       return false;
+    if (appliedFilters.department && u.Department !== appliedFilters.department) return false;
+    if (appliedFilters.status     && u.Status     !== appliedFilters.status)     return false;
     if (appliedFilters.lastLoginAfter) {
       if (!u.LastLogin) return false;
-      if (u.LastLogin < appliedFilters.lastLoginAfter) return false; // ISO strings compare lexicographically
+      if (u.LastLogin < appliedFilters.lastLoginAfter) return false;
+    }
+    if (q) {
+      const haystack = `${u.FullName} ${u.Email} ${u.Role} ${u.Department}`.toLowerCase();
+      if (!haystack.includes(q)) return false;
     }
     return true;
   });
-}, [appliedFilters]);
+}, [appliedFilters, query]);
+
+const filteredRoles = useMemo(() => {
+  const q = query.trim().toLowerCase();
+  if (!q) return user_roles;
+  return user_roles.filter(
+    (r) =>
+      r.header.toLowerCase().includes(q) ||
+      r.desc.toLowerCase().includes(q),
+  );
+}, [query]);
 
 const activeFilterCount = Object.values(appliedFilters).filter(Boolean).length;
 
@@ -256,9 +272,9 @@ const activeFilterCount = Object.values(appliedFilters).filter(Boolean).length;
       
       <div className={isView==='Roles'?'w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-5 md:p-10 overflow-x-auto':'hidden'}>
         
-        { user_roles.map((roles)=>(
+        { filteredRoles.map((roles, i)=>(
 
-          <div className='p-3 flex flex-col gap-y-5 rounded-xl' style={{ boxShadow: '0.65px 0.65px 5.17px 0px rgba(0, 0, 0, 0.06)' }}>
+          <div key={i} className='p-3 flex flex-col gap-y-5 rounded-xl' style={{ boxShadow: '0.65px 0.65px 5.17px 0px rgba(0, 0, 0, 0.06)' }}>
             <h1 className='flex justify-start items-start text-2xl'>
               <div className='bg-[rgba(235,255,249)] text-[rgba(0,207,138)] rounded-full p-2'>
                 <User2 className='rounded-full'/>

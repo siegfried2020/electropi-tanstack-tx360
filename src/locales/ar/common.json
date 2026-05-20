@@ -1,5 +1,11 @@
 {
-  "nav.search.placeholder": "ابحث عن استراتيجية...",
+  "nav.search.placeholder": "ابحث عن {target}...",
+  "nav.search.target.strategy": "استراتيجية",
+  "nav.search.target.users": "مستخدم",
+  "nav.search.target.customer": "رحلات العملاء",
+  "nav.search.target.integration": "تكاملات",
+  "nav.search.target.settings": "إعدادات",
+  "nav.search.target.default": "...",
   "nav.entity.arabic": "شعار الجهة",
   "nav.entity.english": "Entity Logo",
   "nav.profileHello":"مرحبًا",

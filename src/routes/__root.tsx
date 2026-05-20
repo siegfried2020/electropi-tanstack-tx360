@@ -4,6 +4,7 @@ import { SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/app-sidebar'
 import Navbar from '@/components/navbar'
 import { OnboardingProvider } from '@/context/OnboardingContext';
+import { SearchProvider } from '@/context/SearchContext';
 export const Route = createRootRoute({
   component: ()=>(
     <React.Fragment>
@@ -13,10 +14,13 @@ export const Route = createRootRoute({
           <AppSidebar />
         </div>
         <main className="w-full flex-1">
-          <Navbar />
-          <OnboardingProvider>
-            <Outlet /> {/* ← child routes render here */}
-          </OnboardingProvider>
+          <SearchProvider>
+
+            <Navbar />
+            <OnboardingProvider>
+              <Outlet /> {/* ← child routes render here */}
+            </OnboardingProvider>
+          </SearchProvider>
         </main>
       </div>
     </SidebarProvider>

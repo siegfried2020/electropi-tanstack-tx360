@@ -1,32 +1,38 @@
 'use client'
-import { Bell, Headphones, Heart, Network, PlugIcon, Search, Settings } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
 import logo from '../assets/saudi-logo.svg'
 import DropdownLaguage from './Dropdown-Language';
 import DropdownProfile from './Dropdown-Profile';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { useLocale } from '@/i18n/intlProviderWrapper';
 import MobileSearch from './mobileSearch';
-import { useState } from 'react';
-import { MdOutlineRoute } from 'react-icons/md';
-import { BiNetworkChart } from 'react-icons/bi';
 import { AppSidebar } from './app-sidebar';
-
+import { useLocation } from '@tanstack/react-router';
+import { useSearch } from '@/context/SearchContext';
+import { getSearchTarget } from '@/lib/search-target';
 
 export default function Navbar() {
   const intl = useIntl();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { locale } = useLocale();
-  const isRTL = locale === 'ar';
+  const location = useLocation();
+  const { query, setQuery } = useSearch();
+
+  const target = getSearchTarget(location.pathname);
+  const placeholder = intl.formatMessage(
+    { id: 'nav.search.placeholder', defaultMessage: 'Search for {target}...' },
+    {
+      target: intl.formatMessage({
+        id: `nav.search.target.${target}`,
+        defaultMessage: target,
+      }),
+    }
+  );
 
   return (
     <div className='w-full p-5 border-b border-[rgba(229,231,235)]'>
       <div className='flex items-center gap-4 w-full'>
         <div className='xl:hidden'>
-          <AppSidebar/>
+          <AppSidebar />
         </div>
-        
 
-        {/* Logo Section - Will automatically move based on dir */}
         <div className="flex items-center gap-5">
           <img src={logo} alt="Entity Logo" className='w-12 h-12' />
           <div className="text-start">
@@ -38,44 +44,41 @@ export default function Navbar() {
             </h5>
           </div>
         </div>
-        
-        {/* Search Bar - Center */}
+
+        {/* Search Bar */}
         <div className='flex-1 flex justify-end'>
-          <MobileSearch/>
+          <MobileSearch />
           <div className='py-1 px-4 border max-lg:hidden border-[rgb(199,199,199)] rounded-xl flex items-center max-w-md w-full'>
             <Search className="text-gray-400" />
-            <input 
-              type="search" 
-              placeholder={intl.formatMessage({ 
-                id: 'nav.search.placeholder',
-                defaultMessage: 'ابحث عن استراتيجية...'
-              })} 
-              className='py-2 px-4 border-0 outline-none w-full bg-transparent' 
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={placeholder}
+              className='py-2 px-4 border-0 outline-none w-full bg-transparent'
             />
           </div>
         </div>
-        
-        {/* Actions - Will automatically move based on dir */}
+
+        {/* Actions */}
         <div className='flex items-center gap-x-2 lg:gap-4'>
           <div className='flex items-center md:gap-4 md:px-4 md:border-s md:border-e border-gray-200'>
             <button className="relative p-2 hover:bg-gray-100 rounded-lg transition-colors">
-            <Bell className='w-5 h-5 text-gray-600'/>
-            <span className="absolute top-1 end-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-semibold">
-              3
-            </span>
-          </button>
-            <DropdownLaguage/>  
+              <Bell className='w-5 h-5 text-gray-600' />
+              <span className="absolute top-1 end-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-semibold">
+                3
+              </span>
+            </button>
+            <DropdownLaguage />
           </div>
-          
-          <div className=''>
-            <DropdownProfile/>
+          <div>
+            <DropdownProfile />
           </div>
         </div>
       </div>
     </div>
   );
 }
-
 
 //   const menuItems = [
 //   {
