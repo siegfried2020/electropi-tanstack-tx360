@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Edit, Eye, UsersRound, ReplyAll, Orbit, Trash2, Plus, User2 } from 'lucide-react'
-import React, { useState } from 'react'
+import { useMemo, useState } from 'react';
 import { FormattedMessage } from 'react-intl'
 import { AddUserModal, type UserFormData, } from './modals/AddUserModal'
 import { EditUserModal } from './modals/EditUserModal'
@@ -12,47 +12,44 @@ import { AddRoleModal, type RoleFormData } from './modals/AddRoleModal'
 import { RoleDetailsModal } from './modals/RoleDetails'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 import { useLocale } from '@/i18n/intlProviderWrapper'
+import { FilterUsers, EMPTY_FILTERS, type UserFilters } from './modals/filterUsers'
 // import { Almarai, Rubik } from 'vite/font/google';
 
 
 // Add proper types
+interface UserRole {
+  header: string;
+  desc: string;
+  num_users: number;
+}
 interface UserContent {
   FullName: string;
   Email: string;
   Role: string;
   Department: string;
   Status: 'Active' | 'Deleted' | 'Deactivated' | 'Invited';
-}
-
-interface UserRole {
-  header: string;
-  desc: string;
-  num_users: number;
+  LastLogin?: string; // 'YYYY-MM-DD'
 }
 
 const user_contents: UserContent[] = [
-  {
-    FullName: "Ahmed Al-Mansouri",
-    Email: "ahmed.mansouri@company.sa",
-    Role: "System Admin",
-    Department: "Finance",
-    Status: "Deleted",
-  },
-  {
-    FullName: "Ahmed Al-Mansouri",
-    Email: "ahmed.mansouri@company.sa",
-    Role: "System Admin",
-    Department: "Finance",
-    Status: "Deactivated",
-  },
-  {
-    FullName: "Ahmed Al-Mansouri",
-    Email: "ahmed.mansouri@company.sa",
-    Role: "System Admin",
-    Department: "Finance",
-    Status: "Active",
-  }
-]
+  { FullName: "Ahmed Al-Mansouri", 
+    Email: "ahmed.mansouri@company.sa", 
+    Role: "System Admin", Department: "Finance",          
+    Status: "Deleted",  LastLogin: "2026-04-12" },
+  
+  { FullName: "Michael Smith",      
+    Email: "michael.smith@company.sa",  
+    Role: "subordinate",  Department: 
+    "computer Science", Status: "Active",   
+    LastLogin: "2026-05-17" },
+  
+  { FullName: "Samora",  
+    Email: "Samora.mansouri@company.sa",
+    Role: "Ai Specialist", 
+    Department: "computer Science", 
+    Status: "Active",   
+    LastLogin: "2026-05-19" },
+];
 
 const user_roles: UserRole[] = [
   {
@@ -84,7 +81,9 @@ function Users() {
   const [isEditOpen, setIsEditOpen]=useState(false);
   const [isAddRoleOpen, setisAddRoleOpen]=useState(false);
   const [isRoleDetailsOpen, setIsRoleDetailsOpen]=useState(false);
-  const [currentPage, setCurrentPage] = useState(1);const { locale } = useLocale();
+  const [currentPage, setCurrentPage] = useState(1);
+  const { locale } = useLocale();
+  const [isFilterOpen, setisFilterOpen] = useState(false);
   const isRTL = locale === 'ar';
   const totalPages = 10;
   const handleAddUser = (userData: UserFormData) => {
@@ -95,15 +94,34 @@ function Users() {
     console.log('New Role:', userData)
     // Add your API call here
   }
-//   const rubik = Rubik({ 
-//   subsets: ['latin'],
-//   weight: ['300', '400', '500', '600', '700', '800', '900']
-// });
 
-// const almarai = Almarai({ 
-//   subsets: ['latin'],
-//   weight: ['300', '400', '700', '800']
-// });
+  const [appliedFilters, setAppliedFilters] = useState<UserFilters>(EMPTY_FILTERS);
+
+const roleOptions = useMemo(
+  () => Array.from(new Set(user_contents.map(u => u.Role))),
+  [],
+);
+const departmentOptions = useMemo(
+  () => Array.from(new Set(user_contents.map(u => u.Department))),
+  [],
+);
+const statusOptions: UserContent['Status'][] = ['Active', 'Deleted', 'Deactivated', 'Invited'];
+
+const filteredUsers = useMemo(() => {
+  return user_contents.filter((u) => {
+    if (appliedFilters.role        && u.Role       !== appliedFilters.role)        return false;
+    if (appliedFilters.department  && u.Department !== appliedFilters.department)  return false;
+    if (appliedFilters.status      && u.Status     !== appliedFilters.status)      return false;
+    if (appliedFilters.lastLoginAfter) {
+      if (!u.LastLogin) return false;
+      if (u.LastLogin < appliedFilters.lastLoginAfter) return false; // ISO strings compare lexicographically
+    }
+    return true;
+  });
+}, [appliedFilters]);
+
+const activeFilterCount = Object.values(appliedFilters).filter(Boolean).length;
+
   return (
     <div className='text-[16px]'>
       <div className='flex max-md:flex-col-reverse md:justify-between px-5 border-y border-[rgba(194,194,194)]'>
@@ -117,14 +135,17 @@ function Users() {
               <Orbit/><FormattedMessage id='users.Roles'/>
           </h3>
         </div>
-        <Button onClick={() => setisAddUserOpen(true)} className={isView==='Users'?'flex max-w-50 hover:bg-[#118760] text-[16px] my-5 justify-between text-white gap-5 bg-[rgba(0,207,138)]':'hidden'}>
-          <Plus/>
-          <span><FormattedMessage id='users.AddUser'/></span>
-        </Button>
-        <Button onClick={() => setisAddRoleOpen(true)} className={isView==='Roles'?'flex max-w-50 hover:bg-[#118760] text-[16px] my-5 justify-between text-white gap-5 bg-[rgba(0,207,138)]':'hidden'}>
-          <Plus/>
-          <span><FormattedMessage id='users.AddRole'/></span>
-        </Button>
+        <div className='flex justify-center items-center gap-2'>
+          <Button onClick={() => setisFilterOpen(true)} className=''>
+            Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+          </Button>
+          
+          <Button onClick={() =>{isView==='Users'? setisAddUserOpen(true):setisAddRoleOpen(true)}} className={'flex max-w-50 hover:bg-[#118760] text-[16px] my-5 justify-between text-white gap-5 bg-[rgba(0,207,138)]'}>
+            <Plus/>
+            <span>{ isView==='Users'?<FormattedMessage id='users.AddUser'/>:<FormattedMessage id='users.AddRole'/>}</span>
+          </Button>
+          
+        </div>
       </div>
       
       <div className={isView==='Users'?'w-full p-4 md:p-10 overflow-x-auto':'hidden'}>
@@ -135,18 +156,20 @@ function Users() {
               <TableHead className="text-center"><FormattedMessage id="users.Email"/></TableHead>
               <TableHead className="text-center"><FormattedMessage id="users.Role"/></TableHead>
               <TableHead className="text-center"><FormattedMessage id="users.Department"/></TableHead>
+              <TableHead className="text-center">Last Login</TableHead>
               <TableHead className="text-center"><FormattedMessage id="users.Status"/></TableHead>
               <TableHead className="text-center"><FormattedMessage id="users.Actions"/></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {user_contents.map((invoice, index)=> (
+            {filteredUsers.map((invoice, index)=> (
 
               <TableRow key={index} className='text-center'>
                 <TableCell>{invoice.FullName}</TableCell>
                 <TableCell>{invoice.Email}</TableCell>
                 <TableCell>{invoice.Role}</TableCell>
                 <TableCell>{invoice.Department}</TableCell>
+                <TableCell>{invoice.LastLogin}</TableCell>
                 <TableCell>
                   <Badge className={invoice.Status==='Active' ? 'bg-[rgba(189,255,213)] font-medium text-[rgba(1,194,73)]':'hidden'}>{invoice.Status}</Badge>
                   <Badge className={invoice.Status==='Deleted' ?'bg-[rgb(255,232,233)] font-medium text-[rgba(231,0,11)]':'hidden'}>{invoice.Status}</Badge>
@@ -165,7 +188,7 @@ function Users() {
             <TableRow className='w-full'>
               {/* pagination */}
               
-               <TableCell colSpan={6} className=" bg-emerald-50">
+               <TableCell colSpan={7} className=" bg-emerald-50">
                 
                 <Pagination>
                   <PaginationContent className='flex items-center justify-end translate-x-40 lg:translate-x-70'>
@@ -261,6 +284,16 @@ function Users() {
       <EditUserModal open={isEditOpen} onClose={()=>setIsEditOpen(false)} onSubmit={handleAddUser}/>
       <AddRoleModal open={isAddRoleOpen} onClose={()=>setisAddRoleOpen(false)} onSubmit={handleAddRole}/>
       <RoleDetailsModal open={isRoleDetailsOpen} onClose={()=>setIsRoleDetailsOpen(false)} onAddNewRole={()=>setisAddRoleOpen(true)}/>
+      <FilterUsers
+        open={isFilterOpen}
+        onClose={() => setisFilterOpen(false)}
+        currentFilters={appliedFilters}
+        onApply={setAppliedFilters}
+        onClear={() => setAppliedFilters(EMPTY_FILTERS)}
+        roles={roleOptions}
+        departments={departmentOptions}
+        statuses={statusOptions}
+      />
     </div>
   )
 }
